@@ -35,7 +35,7 @@ export function Footer() {
               <span className="text-warm">.</span>
             </p>
             <p className="text-sm text-muted">
-              © {YEAR}. Designed in Figma, built with React and Tailwind.
+              © {YEAR} · Designing simple, joyful experiences, one pixel at a time.
             </p>
           </div>
           <div className="flex items-center gap-2">

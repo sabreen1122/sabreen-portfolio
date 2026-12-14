@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { Doodle, type DoodleKind } from './Doodles';
 
-const VIEW = { once: true, margin: '0px 0px -10% 0px' } as const;
+const VIEW = { once: false, margin: '0px 0px -10% 0px' } as const;
 
 /** Doodles that ride along the path: position in %, size, colour, and a handwritten note. */
 const STOPS: { kind: DoodleKind; x: number; y: number; w: string; color: string; note?: string; noteSide?: 'top' | 'bottom'; mobile?: boolean; noteDesktopOnly?: boolean }[] = [

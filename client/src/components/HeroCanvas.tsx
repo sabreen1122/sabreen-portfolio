@@ -124,7 +124,7 @@ function Satellite({ className, delay, children, float = 10 }: { className: stri
       className={`absolute z-20 ${className}`}
       initial={{ opacity: 0, scale: 0.8, y: 20 }}
       whileInView={{ opacity: 1, scale: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
+      viewport={{ once: false, amount: 0.3 }}
       transition={{ duration: 0.9, delay, ease }}
     >
       <motion.div
@@ -210,7 +210,7 @@ export function HeroCanvas() {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: false, amount: 0.3 }}
           transition={{ duration: 1.1, delay: 0.3, ease }}
           className="relative aspect-[4/3] w-[60%] sm:w-[54%]"
           style={{ transformStyle: 'preserve-3d' }}

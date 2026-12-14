@@ -6,7 +6,7 @@ const GradId = createContext('pv-grad');
 const useGrad = () => `url(#${useContext(GradId)})`;
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const VIEW = { once: true, margin: '0px 0px -15% 0px' } as const;
+const VIEW = { once: false, margin: '0px 0px -15% 0px' } as const;
 const FG = 'var(--fg)';
 const RAISED = 'var(--bg-raised)';
 const ACCENT = 'var(--accent)';

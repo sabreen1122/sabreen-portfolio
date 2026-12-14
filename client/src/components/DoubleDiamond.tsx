@@ -77,7 +77,7 @@ export function DoubleDiamond() {
           strokeLinejoin="round"
           initial={{ pathLength: 0 }}
           whileInView={{ pathLength: 1 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           transition={{ duration: 2.2, ease: 'easeInOut' }}
         />
         {/* Centre spines */}
@@ -89,7 +89,7 @@ export function DoubleDiamond() {
           { y: 248, label: 'Problem', color: '#e0579f' },
           { y: 460, label: 'Solution', color: '#10b981' },
         ].map((m, i) => (
-          <motion.g key={m.label} initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ delay: 1.6 + i * 0.3, type: 'spring', stiffness: 260, damping: 14 }} style={{ transformOrigin: `210px ${m.y}px` }}>
+          <motion.g key={m.label} initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: false }} transition={{ delay: 1.6 + i * 0.3, type: 'spring', stiffness: 260, damping: 14 }} style={{ transformOrigin: `210px ${m.y}px` }}>
             <circle cx="210" cy={m.y} r="7" fill={m.color} />
             <circle cx="210" cy={m.y} r="12" fill="none" stroke={m.color} strokeOpacity=".4" strokeWidth="2" />
           </motion.g>
@@ -112,7 +112,7 @@ export function DoubleDiamond() {
               key={p.name}
               initial={{ opacity: 0, x: left ? -10 : 10 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: false }}
               transition={{ delay: 0.6 + i * 0.2, duration: 0.6, ease }}
             >
               <text

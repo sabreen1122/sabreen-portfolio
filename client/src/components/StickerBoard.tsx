@@ -46,7 +46,7 @@ function Sticker({ x, y, rotate, delay, z, onFront, bounds, className = '', styl
       whileDrag={{ scale: 1.1, rotate: 0, cursor: 'grabbing', boxShadow: '0 28px 50px -18px rgb(16 22 46 / 0.45)' }}
       initial={reduce ? false : { opacity: 0, scale: 0.4, rotate: rotate * 3 }}
       whileInView={{ opacity: 1, scale: 1, rotate }}
-      viewport={{ once: true }}
+      viewport={{ once: false }}
       transition={{ type: 'spring', stiffness: 220, damping: 16, delay: reduce ? 0 : delay }}
       className={`absolute cursor-grab touch-none select-none ${className}`}
       style={{ left: `${x}%`, top: `${y}%`, zIndex: z, ...style }}
@@ -105,7 +105,7 @@ export function StickerBoard() {
         className="pointer-events-none absolute top-[24%] right-[4%] z-[9] flex flex-col items-end"
         initial={{ opacity: 0, x: 10 }}
         whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
+        viewport={{ once: false }}
         transition={{ delay: 1.2, duration: 0.6, ease }}
       >
         <span className="rotate-[8deg] font-hand text-[1.9rem] leading-none text-white drop-shadow-[0_2px_6px_rgb(16_22_46/0.6)]">that&apos;s me!</span>
@@ -172,7 +172,7 @@ export function StickerBoard() {
         className="absolute right-3 bottom-3 z-[60] flex items-center gap-2"
         initial={{ opacity: 0, y: 8 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
+        viewport={{ once: false }}
         transition={{ delay: 1.4, duration: 0.5, ease }}
       >
         {touched ? (

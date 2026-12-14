@@ -69,7 +69,7 @@ export function Process() {
                     <motion.span
                       initial={{ scale: 0.6, opacity: 0 }}
                       whileInView={{ scale: 1, opacity: 1 }}
-                      viewport={{ once: true, margin: '0px 0px -20% 0px' }}
+                      viewport={{ once: false, margin: '0px 0px -20% 0px' }}
                       transition={{ type: 'spring', stiffness: 260, damping: 18 }}
                       className="grid size-12 place-items-center rounded-full border-2 bg-bg font-display text-base font-extrabold"
                       style={{ borderColor: tint, color: `color-mix(in oklab, ${tint} 55%, var(--fg))`, boxShadow: `0 0 0 6px color-mix(in oklab, ${tint} 14%, transparent), 0 0 28px -2px ${tint}` }}
@@ -82,7 +82,7 @@ export function Process() {
                   <motion.div
                     initial={{ opacity: 0, x: flip ? 30 : -30 }}
                     whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, margin: '0px 0px -15% 0px' }}
+                    viewport={{ once: false, margin: '0px 0px -15% 0px' }}
                     transition={{ duration: 0.7, ease }}
                     className={`md:row-start-1 md:self-center ${flip ? 'md:col-start-3' : 'md:col-start-1 md:text-right'}`}
                   >
@@ -105,7 +105,7 @@ export function Process() {
                   <motion.div
                     initial={{ opacity: 0, y: 30, rotate: flip ? -2 : 2 }}
                     whileInView={{ opacity: 1, y: 0, rotate: 0 }}
-                    viewport={{ once: true, margin: '0px 0px -15% 0px' }}
+                    viewport={{ once: false, margin: '0px 0px -15% 0px' }}
                     transition={{ duration: 0.8, ease, delay: 0.1 }}
                     className={`col-start-2 md:row-start-1 ${flip ? 'md:col-start-1' : 'md:col-start-3'}`}
                   >

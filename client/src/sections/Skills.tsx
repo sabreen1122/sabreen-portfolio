@@ -43,7 +43,7 @@ function DesignGlyph() {
           key={i}
           initial={{ opacity: 0, x: -10 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: false }}
           transition={{ delay: 0.2 + i * 0.15, duration: 0.6, ease }}
         >
           <rect x={x as number} y={y as number} width="38" height="30" rx="4" fill={c as string} />
@@ -145,7 +145,7 @@ export function Skills() {
                   className="relative z-[2] mt-8 flex flex-wrap gap-2"
                   initial="hidden"
                   whileInView="show"
-                  viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+                  viewport={{ once: false, margin: '0px 0px -10% 0px' }}
                   variants={{ hidden: {}, show: { transition: { staggerChildren: 0.05, delayChildren: 0.15 } } }}
                 >
                   {design.items.map((item) => (
@@ -182,7 +182,7 @@ export function Skills() {
                   className="relative z-[2] mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4"
                   initial="hidden"
                   whileInView="show"
-                  viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+                  viewport={{ once: false, margin: '0px 0px -10% 0px' }}
                   variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06, delayChildren: 0.2 } } }}
                 >
                   {tools.items.map((item, i) => {

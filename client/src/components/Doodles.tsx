@@ -78,7 +78,7 @@ export function Doodle({ kind, className = '', color = 'var(--accent)', stroke =
         strokeLinejoin="round"
         initial={reduce ? false : { pathLength: 0, opacity: 0 }}
         whileInView={{ pathLength: 1, opacity: 1 }}
-        viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+        viewport={{ once: false, margin: '0px 0px -10% 0px' }}
         transition={{ duration: 1.6, delay: 0.2 + delay * 0.3, ease: 'easeInOut' }}
       />
     </motion.svg>
@@ -109,7 +109,7 @@ export function ScribbleUnderline({ color = 'var(--warm)', className = '' }: { c
         strokeLinecap="round"
         initial={reduce ? false : { pathLength: 0 }}
         whileInView={{ pathLength: 1 }}
-        viewport={{ once: true }}
+        viewport={{ once: false }}
         transition={{ duration: 0.9, delay: 0.4, ease: 'easeInOut' }}
       />
     </svg>

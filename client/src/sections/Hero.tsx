@@ -66,7 +66,7 @@ export function Hero() {
           <motion.p
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: false, amount: 0.3 }}
             transition={{ duration: 0.6, ease }}
             className="mb-6 inline-flex items-center gap-2 rounded-full border border-line bg-raised/70 py-1.5 pr-4 pl-2 text-sm font-medium backdrop-blur"
           >
@@ -78,7 +78,7 @@ export function Hero() {
           </motion.p>
 
           {/* The heading itself is watched (its lines start clipped out of view), then each line rises in. */}
-          <motion.h1 id="hero-title" className="text-display font-extrabold" initial="hidden" whileInView="shown" viewport={{ once: true, amount: 0.3 }}>
+          <motion.h1 id="hero-title" className="text-display font-extrabold" initial="hidden" whileInView="shown" viewport={{ once: false, amount: 0.3 }}>
             {['I design digital', 'experiences that', 'make everyday life', 'simpler.'].map((line, i) => (
               <span key={line} className="block overflow-hidden pb-[0.06em]">
                 <motion.span
@@ -95,7 +95,7 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: false, amount: 0.3 }}
             transition={{ duration: 0.7, delay: 0.55, ease }}
             className="mt-8 max-w-xl"
           >
@@ -111,7 +111,7 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
+            viewport={{ once: false, amount: 0.3 }}
             transition={{ duration: 0.7, delay: 0.7, ease }}
             className="mt-9 flex flex-wrap gap-3"
           >

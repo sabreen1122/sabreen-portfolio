@@ -29,7 +29,7 @@ export function Reveal({ children, className, as = 'div', delay = 0 }: RevealPro
       variants={fadeUp}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: '0px 0px -12% 0px' }}
+      viewport={{ once: false, margin: '0px 0px -12% 0px' }}
       transition={{ delay }}
     >
       {children}
@@ -46,7 +46,7 @@ export function RevealGroup({ children, className, as = 'div' }: Omit<RevealProp
       variants={stagger}
       initial="hidden"
       whileInView="show"
-      viewport={{ once: true, margin: '0px 0px -10% 0px' }}
+      viewport={{ once: false, margin: '0px 0px -10% 0px' }}
     >
       {children}
     </Component>
