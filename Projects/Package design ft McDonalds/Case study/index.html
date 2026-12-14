@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grab and Go Holder case study</title>
+<meta name="claude:search" content="An interactive six-slide packaging design case study for a cinema meal holder that carries a drink, burger and fries in one hand. Viewers move through hero, problem, solution and UX, a film, a step-by-step product build from print artwork to dieline to folded box, and a thank-you slide. Bold red and yellow fast-food styling with animated transitions, like a portfolio presentation or pitch deck.">
+<style>
+@font-face{font-family:Baloo;font-weight:800;src:url(fonts/baloo-2-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Pop;font-weight:800;src:url(fonts/poppins-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Pop;font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2) format('woff2')}
+:root{--red:#DA291C;--yel:#FFC72C;--cream:#FFF4D6;--ink:#27251F;--ink2:#34312A;--leaf:#4CAF3D;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--ink);color:var(--cream);font:16px/1.55 Pop,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Baloo,Pop,sans-serif;font-weight:800;margin:0;line-height:1}
+p{margin:0}
+#deck{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scroll-behavior:smooth}
+.slide{position:relative;min-height:100%;scroll-snap-align:start;display:flex;align-items:center;padding:96px clamp(18px,5vw,72px) 72px;overflow:hidden}
+.wrap{width:100%;max-width:1240px;margin:0 auto;position:relative;z-index:2}
+.tag{display:inline-block;padding:7px 16px;border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.06em}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.on .rv{opacity:1;transform:none}
+.on .rv:nth-child(2){transition-delay:.1s}.on .rv:nth-child(3){transition-delay:.2s}.on .rv:nth-child(4){transition-delay:.3s}.on .rv:nth-child(5){transition-delay:.4s}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#deck{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px clamp(14px,3vw,32px);pointer-events:none}
+#top>*{pointer-events:auto}
+#brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px}
+#brand img{width:38px;height:38px;border-radius:10px;border:2px solid var(--yel)}
+#fs{border:0;border-radius:999px;padding:8px 16px;min-height:40px;background:var(--yel);color:var(--ink);font-weight:800;font-size:14px;transition:transform .2s}#fs:hover{transform:scale(1.05)}
+#count{font-weight:800;font-size:14px;background:rgba(39,37,31,.6);padding:6px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+#bar{position:fixed;left:0;top:0;height:4px;background:var(--yel);z-index:21;width:0;transition:width .5s}
+#dots{position:fixed;right:clamp(10px,2vw,24px);top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:10px}
+#dots button{width:44px;height:28px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:flex-end;gap:8px;color:var(--cream)}
+#dots i{display:block;width:10px;height:10px;border-radius:50%;background:rgba(255,244,214,.45);transition:all .3s}
+#dots button.cur i{background:var(--yel);height:26px;border-radius:6px}
+#nav{position:fixed;left:clamp(12px,2vw,24px);bottom:16px;z-index:20;display:flex;gap:8px}
+#nav button{width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,244,214,.35);background:rgba(39,37,31,.6);color:var(--cream);backdrop-filter:blur(6px);font-size:20px;transition:background .2s}
+#nav button:hover{background:var(--red)}
+@media(max-width:700px){#dots{display:none}}
+</style>
+<div id="bar"></div>
+<header id="top"><div id="brand"><img src="assets/logo.webp" alt="Brand logo">Grab &amp; Go Holder</div><div style="display:flex;gap:10px;align-items:center"><span id="count">1 / 6</span><button id="fs" aria-label="Full screen" title="Full screen (F)">⛶ Full screen</button></div></header>
+<nav id="dots" aria-label="Slides"></nav>
+<div id="nav"><button id="prev" aria-label="Previous slide">↑</button><button id="next" aria-label="Next slide">↓</button></div>
+
+<main id="deck">
+
+<style>
+#s1{background:var(--red)}
+#s1 .dots{position:absolute;inset:0;opacity:.14;background-image:radial-gradient(var(--yel) 2px,transparent 2.6px);background-size:34px 34px}
+#s1 .grid{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(24px,4vw,56px)}
+#s1 .txt{flex:1 1 400px;display:flex;flex-direction:column;gap:22px}
+#s1 h1{font-size:clamp(56px,8.5vw,124px);color:#fff;line-height:.92}
+#s1 .lede{font-size:clamp(17px,1.5vw,21px);max-width:520px}
+#s1 .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;max-width:520px}
+#s1 .meta b{display:block;font-size:12px;letter-spacing:.08em;color:var(--yel)}
+#s1 .pic{flex:1 1 520px;perspective:1200px}
+#tilt{transition:transform .25s ease-out;transform-style:preserve-3d}
+#tilt img{display:block;width:100%;animation:fl 6s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px)}}
+.spark{position:absolute;width:26px;height:26px;background:var(--yel);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:tw 3s ease-in-out infinite;z-index:1}
+@keyframes tw{50%{transform:scale(.5) rotate(45deg);opacity:.5}}
+#s1 .hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:13px;font-weight:600;opacity:.8;z-index:2}
+</style>
+<section class="slide" id="s1" data-name="Hero">
+<div class="dots"></div>
+<span class="spark" style="left:8%;top:18%"></span><span class="spark" style="left:46%;top:12%;animation-delay:1s;background:#fff"></span><span class="spark" style="left:90%;top:80%;animation-delay:.5s"></span><span class="spark" style="left:52%;top:86%;animation-delay:1.6s;width:16px;height:16px"></span>
+<div class="wrap grid">
+<div class="txt">
+<span class="tag rv" style="background:var(--ink);color:var(--yel);align-self:flex-start">Package design ft. McDonald's</span>
+<h1 class="rv">Grab &amp; Go Holder</h1>
+<p class="lede rv">One die-cut board that carries a drink, a burger and fries in one hand, from the counter to the cinema seat and out the door.</p>
+<div class="meta rv"><div><b>Brand</b>McDonald's</div><div><b>Role</b>Product &amp; packaging design</div><div><b>Deliverables</b>Holder, box, print files, film</div><div><b>Year</b>2026</div></div>
+</div>
+<div class="pic rv"><div id="tilt"><img src="assets/hero.webp" alt="The holder seen from the side, with a drink cup in the round hole and a box of burger and fries in the rectangular opening"></div></div>
+</div>
+<p class="hint">Scroll, swipe or use the arrow keys</p>
+</section>
+
+<style>
+#s2{background:var(--ink)}
+#s2 .head{display:flex;flex-direction:column;gap:16px;max-width:760px;margin-bottom:40px}
+#s2 h2{font-size:clamp(44px,6vw,84px)}
+#s2 .head p{font-size:18px;color:rgba(255,244,214,.82)}
+#pains{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.pain{height:250px;perspective:1000px;border:0;background:none;padding:0;color:inherit;text-align:start}
+.pain .in{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.pain.flip .in{transform:rotateY(180deg)}
+.pain .f,.pain .b{position:absolute;inset:0;border-radius:24px;padding:28px;backface-visibility:hidden;display:flex;flex-direction:column;gap:12px}
+.pain .f{background:var(--ink2)}
+.pain .b{background:var(--yel);color:var(--ink);transform:rotateY(180deg);justify-content:center}
+.pain .ic{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center}
+.pain h3{font-size:28px}
+.pain small{margin-top:auto;font-weight:600;color:var(--yel);font-size:13px}
+</style>
+<section class="slide" id="s2" data-name="Problem">
+<div class="wrap">
+<div class="head">
+<span class="tag rv" style="background:var(--red);color:#fff;align-self:flex-start">The problem</span>
+<h2 class="rv">Two hands. Three snacks.</h2>
+<p class="rv">A drink, a burger and fries arrive as three separate things. In a dark cinema that means balancing them on knees and armrests, looking down instead of at the screen, and making two trips to carry everything out.</p>
+</div>
+<div id="pains" class="rv"></div>
+</div>
+</section>
+
+<style>
+#s3{background:var(--cream);color:var(--ink)}
+#s3 .cols{display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px);align-items:flex-start}
+#s3 .l{flex:1 1 380px;display:flex;flex-direction:column;gap:18px}
+#s3 h2{font-size:clamp(40px,5vw,72px)}
+#s3 .l p{font-size:17px;color:rgba(39,37,31,.82)}
+#s3 .chips{display:flex;flex-wrap:wrap;gap:8px}
+#s3 .chips span{padding:8px 14px;border-radius:999px;background:#fff;font-weight:600;font-size:14px;border:2px solid rgba(218,41,28,.2)}
+#s3 .r{flex:1 1 480px;background:var(--red);color:var(--cream);border-radius:28px;padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;gap:20px}
+#steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#steps button{border:0;border-radius:14px;padding:12px 6px;background:rgba(255,244,214,.14);color:var(--cream);font-weight:800;font-size:14px;min-height:56px;position:relative;overflow:hidden}
+#steps button.cur{background:var(--yel);color:var(--ink)}
+#steps button em{position:absolute;left:0;bottom:0;height:4px;background:var(--red);width:0;font-style:normal}
+#stepbody{min-height:170px;display:flex;gap:18px;align-items:center}
+#stepbody .n{flex:none;width:1.25em;font-family:Baloo;font-size:96px;line-height:.8;color:var(--yel)}
+#stepbody h3{font-size:34px;margin-bottom:8px}
+#stepbody p{font-size:16px}
+#stepbody .t{transition:opacity .35s,transform .35s}
+#stepbody.swap .t{opacity:0;transform:translateX(20px)}
+#s3 .ux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#s3 .ux div{background:rgba(39,37,31,.25);border-radius:14px;padding:12px 14px;font-size:14px}
+#s3 .ux b{display:block;color:var(--yel)}
+</style>
+<section class="slide" id="s3" data-name="Solution &amp; UX">
+<div class="wrap cols">
+<div class="l">
+<span class="tag rv" style="background:var(--ink);color:var(--yel);align-self:flex-start">Solution &amp; UX</span>
+<h2 class="rv">One holder. Everything in place.</h2>
+<p class="rv">The meal should travel as one object, not three. A die-cut board locks the cup into a round hole and a matching box into a rectangular opening. Two prongs give a natural grip, and the whole meal sits level on a lap.</p>
+<div class="chips rv"><span>Ø 100 mm drink hole</span><span>134 × 180 mm box opening</span><span>Two-prong grip</span><span>Rim-hung box</span></div>
+</div>
+<div class="r rv">
+<p style="font-weight:800;letter-spacing:.06em;font-size:13px;color:var(--yel)">The user journey · tap a step</p>
+<div id="steps" role="tablist"></div>
+<div id="stepbody"><span class="n t" id="sn">01</span><div class="t"><h3 id="sh"></h3><p id="sp"></p></div></div>
+<div class="ux">
+<div><b>One-hand use</b>The other hand stays free for tickets, phone or doors.</div>
+<div><b>Found by touch</b>Hole positions never change, so snacks are found in the dark.</div>
+<div><b>Clear cues</b>"Sip!" and "Munch!" stickers point to each hole.</div>
+<div><b>Stable on a lap</b>Flat board, low centre of weight, no tipping.</div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+#s4{background:#141210}
+#s4{padding-top:80px;padding-bottom:64px}#s4 .wrap{max-width:1500px}#s4 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+#s4 h2{font-size:clamp(34px,4vw,60px)}
+#player{position:relative;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.5);aspect-ratio:16/9;width:min(100%,calc((100vh - 290px)*16/9));margin:0 auto}#player:fullscreen{width:100%;height:100%;border-radius:0;aspect-ratio:auto}#player:fullscreen video{object-fit:contain}
+#player video{display:block;width:100%;height:100%;object-fit:cover}
+#play{position:absolute;inset:0;border:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.55));display:flex;align-items:center;justify-content:center;transition:opacity .3s}
+#play span{width:112px;height:112px;border-radius:50%;background:var(--yel);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 0 rgba(255,199,44,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 26px rgba(255,199,44,0)}}
+#player.playing #play{opacity:0;pointer-events:none}
+#ctrl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:14px 18px;background:linear-gradient(transparent,rgba(0,0,0,.7));opacity:0;transition:opacity .3s}
+#player.playing:hover #ctrl,#player.paused #ctrl,#player:fullscreen #ctrl{opacity:1}
+#ctrl button{width:44px;height:44px;border-radius:50%;border:0;background:var(--yel);color:var(--ink);font-weight:800}
+#seek{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.25);position:relative;cursor:pointer}
+#seek i{position:absolute;left:0;top:0;bottom:0;background:var(--red);border-radius:4px;width:0}
+#tm{font-weight:600;font-size:13px;min-width:84px;text-align:end}
+#chap{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
+#chap button{border:2px solid rgba(255,244,214,.25);background:none;color:var(--cream);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;min-height:44px}
+#chap button.cur{background:var(--red);border-color:var(--red)}
+</style>
+<section class="slide" id="s4" data-name="Video">
+<div class="wrap">
+<div class="head"><div style="display:flex;flex-direction:column;gap:14px"><span class="tag rv" style="background:var(--yel);color:var(--ink);align-self:flex-start">The film</span><h2 class="rv">See it in the cinema</h2></div><p class="rv" style="max-width:420px;color:rgba(255,244,214,.8)">30 seconds: the juggle, the snap-in, eyes on the screen, and out the door with one hand.</p></div>
+<div id="player" class="rv paused">
+<video id="vid" src="assets/film.mp4" poster="assets/poster.webp" preload="metadata" playsinline></video>
+<button id="play" aria-label="Play the film"><span><svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#27251F"/></svg></span></button>
+<div id="ctrl"><button id="pp" aria-label="Play or pause">▶</button><div id="seek" role="slider" aria-label="Seek" tabindex="0"><i></i></div><span id="tm">0:00 / 0:30</span><button id="mute" aria-label="Mute">♪</button><button id="vfs" aria-label="Full screen video" title="Full screen video">⛶</button></div>
+</div>
+<div id="chap" class="rv"></div>
+</div>
+</section>
+
+<style>
+#s5{background:var(--yel);color:var(--ink)}
+#s5 .cols{display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,44px);align-items:center}
+#s5 .l{flex:1 1 340px;display:flex;flex-direction:column;gap:16px}
+#s5 h2{font-size:clamp(40px,5vw,72px)}
+#build{display:flex;flex-direction:column;gap:6px}
+#build button{display:flex;align-items:center;gap:12px;text-align:start;border:0;border-radius:14px;padding:10px 14px;background:rgba(255,255,255,.45);color:var(--ink);font-weight:600;font-size:15px;min-height:48px;transition:background .25s,transform .25s}
+#build button b{width:30px;height:30px;flex:none;border-radius:50%;background:var(--ink);color:var(--yel);display:flex;align-items:center;justify-content:center;font-size:13px}
+#build button.cur{background:var(--red);color:#fff;transform:translateX(8px)}
+#build button.cur b{background:var(--yel);color:var(--ink)}
+#s5 .r{flex:1.4 1 520px;display:flex;flex-direction:column;gap:14px}
+#stage{position:relative;aspect-ratio:4/3;border-radius:28px;background:var(--cream);overflow:hidden;box-shadow:0 30px 60px rgba(39,37,31,.25)}
+#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:4%;opacity:0;transform:scale(.94) rotate(-1.5deg);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+#stage img.cur{opacity:1;transform:none}
+#stage img.full{object-fit:cover;padding:0}
+#cap{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:18px;padding:16px 20px}
+#cap h3{font-size:26px}
+#cap p{font-size:15px;color:rgba(39,37,31,.78)}
+#auto{align-self:flex-start;border:2px solid var(--ink);background:none;border-radius:999px;padding:8px 16px;font-weight:800;font-size:14px;min-height:44px;color:var(--ink)}
+.hot{position:absolute;width:40px;height:40px;border-radius:50%;border:0;background:var(--yel);color:var(--ink);font-weight:800;box-shadow:0 0 0 6px rgba(255,199,44,.35);opacity:0;transition:opacity .4s;z-index:3}
+#stage.final .hot{opacity:1}
+#tip{position:absolute;z-index:4;max-width:220px;background:var(--ink);color:var(--cream);padding:10px 14px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+</style>
+<section class="slide" id="s5" data-name="Product features">
+<div class="wrap cols">
+<div class="l">
+<span class="tag rv" style="background:var(--ink);color:var(--yel);align-self:flex-start">Product features</span>
+<h2 class="rv">From flat sheet to full meal</h2>
+<p class="rv" style="font-size:16px">Step through every cut, fold and print, ending on the finished product.</p>
+<div id="build" class="rv"></div>
+<button id="auto" class="rv">▶ Play the build</button>
+</div>
+<div class="r rv">
+<div id="stage"></div>
+<div id="cap"><div><h3 id="ct"></h3><p id="cd"></p></div></div>
+</div>
+</div>
+</section>
+
+<style>
+#s6{background:var(--red);text-align:center}
+#s6 .wrap{display:flex;flex-direction:column;align-items:center;gap:22px}
+#s6 h2{font-size:clamp(72px,13vw,190px);color:#fff;line-height:.85}
+#s6 .logo{width:120px;height:120px;border-radius:28px;border:6px solid var(--yel);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+#s6 .line{font-family:Baloo;font-size:clamp(28px,3.4vw,48px);color:var(--yel)}
+#s6 .wave{position:absolute;left:0;right:0;bottom:0;height:140px;background:var(--yel);clip-path:polygon(0 40%,10% 25%,20% 40%,30% 25%,40% 40%,50% 25%,60% 40%,70% 25%,80% 40%,90% 25%,100% 40%,100% 100%,0 100%)}
+#again{border:0;border-radius:999px;padding:14px 26px;background:var(--ink);color:var(--yel);font-weight:800;font-size:16px;min-height:48px;transition:transform .2s}
+#again:hover{transform:scale(1.05)}
+#confetti{position:absolute;inset:0;pointer-events:none;z-index:1}
+</style>
+<section class="slide" id="s6" data-name="Thank you">
+<canvas id="confetti"></canvas>
+<div class="wrap">
+<img class="logo rv" src="assets/logo.webp" alt="Brand logo">
+<h2 class="rv">Thank you</h2>
+<p class="line rv">Bite. Sip. Smile.</p>
+<p class="rv" style="max-width:520px">Grab &amp; Go Holder · Package design ft. McDonald's · 2026</p>
+<button id="again" class="rv">↺ Back to start</button>
+</div>
+<div class="wave"></div>
+</section>
+
+</main>
+
+<script>
+{
+const deck=document.getElementById('deck'),slides=[...document.querySelectorAll('.slide')];
+const dots=document.getElementById('dots'),count=document.getElementById('count'),bar=document.getElementById('bar');
+let cur=0;
+dots.innerHTML=slides.map((s,i)=>'<button aria-label="Go to '+s.dataset.name+'"><i></i></button>').join('');
+const dotBtns=[...dots.children];
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:'smooth'})};
+dotBtns.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('again').onclick=()=>go(0);
+addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea'))return;
+  if(['ArrowDown','PageDown','ArrowRight',' '].includes(e.key)){e.preventDefault();go(cur+1)}
+  if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();go(cur-1)}
+});
+const onSlide=i=>{
+  cur=i;slides.forEach((s,j)=>s.classList.toggle('on',j===i));
+  dotBtns.forEach((b,j)=>b.classList.toggle('cur',j===i));
+  count.textContent=(i+1)+' / '+slides.length;bar.style.width=((i+1)/slides.length*100)+'%';
+  if(slides[i].id==='s6')confetti();
+  if(slides[i].id!=='s4'&&!vid.paused)vid.pause();
+  if(slides[i].id==='s5'&&!started){started=true;startAuto()}
+};
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)onSlide(slides.indexOf(e.target))},{root:deck,threshold:.55});
+slides.forEach(s=>io.observe(s));
+
+/* hero tilt */
+const tilt=document.getElementById('tilt');
+document.getElementById('s1').addEventListener('pointermove',e=>{
+  const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  tilt.style.transform='rotateY('+(x*14)+'deg) rotateX('+(-y*10)+'deg)';
+});
+document.getElementById('s1').addEventListener('pointerleave',()=>tilt.style.transform='');
+
+/* problem cards */
+const pains=[
+ ['Spills in the dark','Cups held at an angle tip over the moment attention goes back to the film.','The fix: a round hole that holds the cup upright by its rim.','var(--red)','<path d="M7 4h10l-1.5 16h-7z"/><path d="M12 9v4"/>'],
+ ['Nowhere to rest it','Seat cup holders take a drink, but not a burger box or a carton of fries.','The fix: a box opening sized for burger and fries together.','var(--yel)','<path d="M3 15h18"/><path d="M6 15v5M18 15v5"/><path d="M8 11h8v4H8z"/>'],
+ ['Eyes off the screen','People look down to find each snack and miss moments of the film.','The fix: fixed positions, so every snack is found by touch.','var(--leaf)','<circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>'],
+ ['Hard to carry out','Leaving with leftovers means juggling items through crowds and doors.','The fix: the whole meal travels in one hand.','var(--cream)','<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>']
+];
+document.getElementById('pains').innerHTML=pains.map(p=>'<button class="pain" aria-label="'+p[0]+': flip to see the fix"><div class="in"><div class="f"><span class="ic" style="background:'+p[3]+'"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#27251F" stroke-width="2" stroke-linecap="round" aria-hidden="true">'+p[4]+'</svg></span><h3>'+p[0]+'</h3><p style="color:rgba(255,244,214,.78)">'+p[1]+'</p><small>Tap to see the fix →</small></div><div class="b"><h3 style="font-size:24px">'+p[2]+'</h3></div></div></button>').join('');
+document.querySelectorAll('.pain').forEach(b=>b.addEventListener('click',()=>b.classList.toggle('flip')));
+
+/* UX stepper */
+const steps=[
+ ['Order','Staff drop the cup and the box into the holder and hand over the whole meal at once.'],
+ ['Carry','One hand holds the two-prong grip; the other stays free for tickets, a phone or a door.'],
+ ['Watch','The holder sits flat on a lap, so fries and drink are found by touch, eyes on the screen.'],
+ ['Take away','Whatever is left walks out in one piece, with no extra bag.']
+];
+const stepsEl=document.getElementById('steps'),sb=document.getElementById('stepbody');
+stepsEl.innerHTML=steps.map((s,i)=>'<button role="tab">'+s[0]+'<em></em></button>').join('');
+const stepBtns=[...stepsEl.children];let si=0,stT=0,stLast=0;
+const showStep=i=>{si=i;sb.classList.add('swap');setTimeout(()=>{document.getElementById('sn').textContent='0'+(i+1);document.getElementById('sh').textContent=steps[i][0];document.getElementById('sp').textContent=steps[i][1];sb.classList.remove('swap')},250);stepBtns.forEach((b,j)=>{b.classList.toggle('cur',j===i);b.setAttribute('aria-selected',j===i)});stT=0};
+stepBtns.forEach((b,i)=>b.addEventListener('click',()=>{showStep(i);stT=-4000}));
+showStep(0);
+const tick=now=>{const dt=Math.min(100,now-(stLast||now));stLast=now;
+  if(slides[cur]&&slides[cur].id==='s3'){stT+=dt;const p=Math.max(0,stT)/4000;stepBtns[si].querySelector('em').style.width=Math.min(100,p*100)+'%';if(p>=1){stepBtns[si].querySelector('em').style.width='0';showStep((si+1)%steps.length)}}
+  requestAnimationFrame(tick)};
+requestAnimationFrame(tick);
+
+/* full screen */
+const fsBtn=document.getElementById('fs');
+const isFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const enterFs=el=>{const f=el.requestFullscreen||el.webkitRequestFullscreen;return f?Promise.resolve(f.call(el)).catch(()=>{}):Promise.resolve()};
+const exitFs=()=>{const f=document.exitFullscreen||document.webkitExitFullscreen;if(f)Promise.resolve(f.call(document)).catch(()=>{})};
+fsBtn.onclick=()=>isFs()?exitFs():enterFs(document.documentElement);
+const fsSync=()=>{fsBtn.textContent=isFs()?'✕ Exit full screen':'⛶ Full screen'};
+document.addEventListener('fullscreenchange',fsSync);document.addEventListener('webkitfullscreenchange',fsSync);
+addEventListener('keydown',e=>{if((e.key==='f'||e.key==='F')&&!e.ctrlKey&&!e.metaKey)isFs()?exitFs():enterFs(document.documentElement)});
+/* video */
+const vid=document.getElementById('vid'),player=document.getElementById('player'),seek=document.getElementById('seek'),tm=document.getElementById('tm');
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const play=()=>{vid.play().catch(()=>{})};
+document.getElementById('play').onclick=play;
+document.getElementById('pp').onclick=()=>vid.paused?play():vid.pause();
+document.getElementById('mute').onclick=e=>{vid.muted=!vid.muted;e.currentTarget.textContent=vid.muted?'✕':'♪';e.currentTarget.setAttribute('aria-label',vid.muted?'Unmute':'Mute')};
+vid.addEventListener('play',()=>{player.classList.add('playing');player.classList.remove('paused');document.getElementById('pp').textContent='❚❚'});
+vid.addEventListener('pause',()=>{player.classList.add('paused');document.getElementById('pp').textContent='▶'});
+vid.addEventListener('click',()=>vid.paused?play():vid.pause());
+document.getElementById('vfs').onclick=()=>{if(isFs()===player)return exitFs();if(player.requestFullscreen||player.webkitRequestFullscreen)enterFs(player).then(play);else if(vid.webkitEnterFullscreen){vid.webkitEnterFullscreen();play()}};
+vid.addEventListener('dblclick',()=>document.getElementById('vfs').click());
+const chaps=[['Lights down',0],['The juggle',4],['Snap in',9],['Eyes on screen',15],['Out the door',20],['End card',26]];
+const chapEl=document.getElementById('chap');
+chapEl.innerHTML=chaps.map(c=>'<button>'+c[0]+'</button>').join('');
+const chapBtns=[...chapEl.children];
+chapBtns.forEach((b,i)=>b.addEventListener('click',()=>{vid.currentTime=chaps[i][1];play()}));
+vid.addEventListener('timeupdate',()=>{const d=vid.duration||30,t=vid.currentTime;seek.firstChild.style.width=(t/d*100)+'%';tm.textContent=fmt(t)+' / '+fmt(d);let k=0;chaps.forEach((c,i)=>{if(t>=c[1])k=i});chapBtns.forEach((b,i)=>b.classList.toggle('cur',i===k))});
+const seekTo=x=>{const r=seek.getBoundingClientRect();vid.currentTime=Math.max(0,Math.min(1,(x-r.left)/r.width))*(vid.duration||30)};
+seek.addEventListener('click',e=>seekTo(e.clientX));
+seek.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.stopPropagation();vid.currentTime+=2}if(e.key==='ArrowLeft'){e.stopPropagation();vid.currentTime-=2}});
+
+/* product build */
+const build=[
+ ['Holder cut path','assets/holder-dieline.webp','The dieline: the outer shape with its two-prong grip, a 100 mm round hole and a 134 × 180 mm opening.'],
+ ['Holder proof','assets/holder-proof.webp','The printed artwork with the cut line on top: doodle border, "Sip!" and "Munch!" stickers, logo and tagline, with 3 mm bleed.'],
+ ['Box cut and fold lines','assets/box-dieline.webp','Solid magenta lines are cuts, dashed blue lines are folds. One sheet with four glue flaps, no extra parts.'],
+ ['Box proof','assets/box-proof.webp','The box artwork with cut and fold lines on top, checked so every panel faces the right way once folded.'],
+ ['Folded box','assets/box-folded.webp','131 × 177 × 70 mm with a 12 mm yellow rim that rests on the holder, so the box hangs in the opening.'],
+ ['The whole product','assets/render.webp','Cup in the round hole, burger and fries in the box: the complete meal in one hand. Tap the dots to explore.']
+];
+const stage=document.getElementById('stage'),buildEl=document.getElementById('build');
+stage.innerHTML=build.map((b,i)=>'<img src="'+b[1]+'" alt="'+b[0]+'"'+(i===build.length-1?' class="full"':'')+' loading="lazy">').join('')+
+ '<button class="hot" style="left:30%;top:26%" data-t="Drink cup sits in a 100 mm hole, held upright by its rim.">1</button><button class="hot" style="left:60%;top:42%" data-t="Burger and fries box hangs by its 12 mm rim in the rectangular opening.">2</button><button class="hot" style="left:22%;top:46%" data-t="Printed doodle border and sticker labels guide each hand to the right spot.">3</button><button class="hot" style="left:48%;top:70%" data-t="Box sides carry their own artwork, seen below the board.">4</button><div id="tip"></div>';
+buildEl.innerHTML=build.map((b,i)=>'<button><b>'+(i+1)+'</b>'+b[0]+'</button>').join('');
+const imgs=[...stage.querySelectorAll('img')],bBtns=[...buildEl.children],tip=document.getElementById('tip');
+let bi=0,auto=null,started=false;
+const showBuild=i=>{bi=i;imgs.forEach((m,j)=>m.classList.toggle('cur',j===i));bBtns.forEach((b,j)=>b.classList.toggle('cur',j===i));document.getElementById('ct').textContent=build[i][0];document.getElementById('cd').textContent=build[i][2];stage.classList.toggle('final',i===build.length-1);tip.style.opacity=0};
+const stopAuto=()=>{clearInterval(auto);auto=null;document.getElementById('auto').textContent='▶ Play the build'};
+const startAuto=()=>{stopAuto();showBuild(0);document.getElementById('auto').textContent='❚❚ Pause the build';auto=setInterval(()=>{if(bi>=build.length-1)return stopAuto();showBuild(bi+1)},2600)};
+bBtns.forEach((b,i)=>b.addEventListener('click',()=>{stopAuto();showBuild(i)}));
+document.getElementById('auto').onclick=()=>auto?stopAuto():startAuto();
+stage.querySelectorAll('.hot').forEach(h=>h.addEventListener('click',e=>{e.stopPropagation();tip.textContent=h.dataset.t;tip.style.left=Math.min(h.offsetLeft+20,stage.clientWidth-230)+'px';tip.style.top=(h.offsetTop+48)+'px';tip.style.opacity=1}));
+stage.addEventListener('click',()=>tip.style.opacity=0);
+showBuild(0);
+
+/* confetti */
+const cv=document.getElementById('confetti'),cx=cv.getContext('2d');let raf=0;
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  cancelAnimationFrame(raf);cv.width=cv.clientWidth;cv.height=cv.clientHeight;
+  const cols=['#FFC72C','#FFF4D6','#27251F','#FFFFFF'];
+  const ps=Array.from({length:140},()=>({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*.6,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:Math.random()*6.28,vr:(Math.random()-.5)*.2,w:6+Math.random()*8,c:cols[Math.floor(Math.random()*4)]}));
+  const t0=performance.now();
+  const draw=now=>{cx.clearRect(0,0,cv.width,cv.height);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.w/4,p.w,p.w/2);cx.restore()}if(now-t0<4500)raf=requestAnimationFrame(draw);else cx.clearRect(0,0,cv.width,cv.height)};
+  raf=requestAnimationFrame(draw);
+}
+}
+</script>
+</body>
+</html>

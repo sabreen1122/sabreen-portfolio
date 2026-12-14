@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finvora brand identity case study</title>
+<meta name="claude:search" content="A short, interactive graphic design portfolio case study for Finvora that opens with a clickable four-panel comic story, a brand identity for an investing app, designed in Figma. Visitors drag a slider to see the logo evolve, copy brand colours, test the Poppins typeface, and switch between flat designs and realistic mockups of a business card, tri-fold brochure, T-shirt and merchandise. White and blue design, like a Behance project page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#09132E;--blue:#1E6FE8;--sky:#41A8F5;--ice:#EEF5FF;--ice2:#DCEBFF;--muted:#55627E;--line:#D6E4F7;--f:'Poppins',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#fff;color:var(--navy);font:16px/1.65 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.08;margin:0;font-weight:700;letter-spacing:-.02em}
+img{display:block;max-width:100%}a{color:inherit}figure{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.sec{padding:96px 0}
+.kick{display:inline-block;font-size:14px;font-weight:600;color:var(--blue);background:var(--ice);border:1px solid var(--line);padding:6px 14px;border-radius:999px;margin:0 0 16px}
+.h2{font-size:clamp(30px,4vw,44px);max-width:680px;margin-bottom:40px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px/1 var(--f);text-decoration:none;border:0;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.js .rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<style>
+#bar{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--sky),var(--blue));z-index:70}
+header{position:fixed;inset:12px 0 auto;z-index:50;pointer-events:none}
+.navin{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px;padding:0 10px 0 18px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.8);box-shadow:0 10px 30px rgba(30,111,232,.12)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+.brand img{width:32px;height:auto}
+.links{display:flex;gap:2px}
+.links a{font-size:14px;font-weight:500;text-decoration:none;padding:9px 14px;border-radius:999px;color:var(--muted);transition:all .25s}
+.links a:hover{color:var(--navy)}.links a.on{background:var(--navy);color:#fff}
+.navin .btn{min-height:42px;background:var(--blue);color:#fff}
+.navin .btn:hover{box-shadow:0 8px 20px rgba(30,111,232,.35);transform:translateY(-1px)}
+@media(max-width:820px){.links{display:none}}
+</style>
+<div id="bar" aria-hidden="true"></div>
+<header><div class="wrap"><div class="navin">
+<a class="brand" href="#cover"><img src="img/logo-light.png" alt="" width="32" height="34">Finvora</a>
+<nav class="links" id="links" aria-label="Sections"><a href="#overview">Overview</a><a href="#logo">Logo</a><a href="#system">System</a><a href="#work">Work</a></nav>
+<a class="btn" href="#contact">Contact</a>
+</div></div></header>
+
+<style>
+#story{position:relative;min-height:100vh;padding:110px 0 60px;background:#fff;overflow:hidden}
+#story::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#CFE2FA 1.6px,transparent 1.6px);background-size:14px 14px;opacity:.7;pointer-events:none}
+.st-top{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+.st-top h2{font-size:clamp(28px,4vw,40px);font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:-.01em}
+.st-top h2 span{color:var(--blue)}
+.skip{font-size:14px;font-weight:600;color:var(--muted);text-decoration:none;border-bottom:2px solid var(--line);padding:6px 0}
+.skip:hover{color:var(--navy);border-color:var(--navy)}
+.page{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);grid-template-rows:300px 300px;gap:18px}
+.pn{position:relative;border:4px solid var(--navy);border-radius:6px;background:#fff;overflow:hidden;box-shadow:8px 8px 0 var(--navy);cursor:pointer;opacity:.18;filter:grayscale(1);transform:scale(.96);transition:opacity .5s,filter .5s,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.pn.show{opacity:1;filter:none;transform:none;cursor:default}
+.pn.now{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.85) rotate(-2deg)}100%{transform:none}}
+.pn:nth-child(1){rotate:-.6deg}.pn:nth-child(2){rotate:.8deg}.pn:nth-child(3){rotate:.5deg}.pn:nth-child(4){rotate:-.7deg}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.35) 2px,transparent 2px);background-size:10px 10px;pointer-events:none}
+.cap{position:absolute;left:12px;top:12px;z-index:3;background:#fff;border:3px solid var(--navy);padding:6px 12px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;max-width:70%}
+.bub{position:absolute;z-index:3;background:#fff;border:3px solid var(--navy);border-radius:22px;padding:10px 16px;font-weight:600;font-size:15px;line-height:1.35;max-width:60%;min-height:44px}
+.bub::after{content:"";position:absolute;width:18px;height:18px;background:#fff;border:3px solid var(--navy);border-top:0;border-left:0;transform:rotate(45deg)}
+.bub.think{border-radius:50%/40%;padding:14px 20px}
+.bub.think::after{width:14px;height:14px;border-radius:50%;border:3px solid var(--navy);transform:none}
+.p1{background:linear-gradient(140deg,var(--sky),var(--blue))}
+.p1 img{position:absolute;right:4%;bottom:-40%;height:150%;max-width:none;filter:drop-shadow(6px 6px 0 rgba(9,19,46,.4))}
+.p1 .bub{left:6%;top:42%}.p1 .bub::after{right:-11px;top:14px;transform:rotate(-45deg)}
+.p2{background:#FFF;display:grid;place-items:center}
+.p2 svg.ph{height:84%}
+.boom{position:absolute;z-index:2;font-weight:800;font-style:italic;color:#fff;background:var(--navy);padding:4px 10px;font-size:14px;rotate:-8deg;clip-path:polygon(0 15%,12% 0,30% 12%,50% 0,68% 12%,88% 0,100% 18%,92% 50%,100% 82%,85% 100%,65% 88%,45% 100%,28% 88%,10% 100%,0 80%,8% 50%)}
+.p2 .bub{right:5%;bottom:10%;max-width:52%}.p2 .bub::after{left:-14px;top:12px;border-radius:50%;width:12px;height:12px}
+.p3{background:var(--navy)}
+.p3 svg.sk{position:absolute;left:50%;top:54%;width:62%;translate:-50% -50%}
+.p3 .cap{background:var(--sky)}
+.p3 .bub{right:5%;bottom:8%;max-width:62%}.p3 .bub::after{left:20px;top:-12px;transform:rotate(-135deg)}
+.p4{background:repeating-conic-gradient(from 0deg at 50% 50%,#41A8F5 0 10deg,#1E6FE8 10deg 20deg);display:grid;place-items:center}
+.p4 .logo{width:34%;max-width:150px;filter:drop-shadow(5px 5px 0 #09132E);animation:wob 3s ease-in-out infinite}
+.p4 .logo-wrap{background:#fff;border:4px solid var(--navy);border-radius:50%;width:56%;max-width:230px;aspect-ratio:1;display:grid;place-items:center;box-shadow:6px 6px 0 var(--navy)}
+@keyframes wob{50%{transform:rotate(-6deg) scale(1.06)}}
+.p4 .bub{left:5%;bottom:7%;max-width:70%}.p4 .bub::after{right:30px;top:-12px;transform:rotate(-135deg)}
+.ctl{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:30px}
+.prog{display:flex;gap:8px}
+.prog i{width:34px;height:8px;border-radius:999px;background:var(--line);transition:background .3s}
+.prog i.on{background:var(--blue)}
+.ctl .btn{background:var(--navy);color:#fff;font-style:italic;font-weight:800;text-transform:uppercase;box-shadow:4px 4px 0 var(--sky)}
+.ctl .btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sky)}
+.ctl .btn.ghost{background:#fff;color:var(--navy);box-shadow:4px 4px 0 var(--line)}
+.ctl .btn:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:820px){.page{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,280px)}#story{min-height:0}.p1 img{height:118%;bottom:-20%;right:-8%}.p1 .bub{top:auto;bottom:10%;max-width:50%}.p4{place-items:start center;padding-top:56px}.p4 .logo-wrap{width:42%}.p4 .bub{bottom:6%}.bub{font-size:14px}}
+</style>
+<section id="story" aria-label="Comic story: how Finvora began">
+<div class="wrap">
+<div class="st-top">
+<div><p class="kick">Before the case study</p><h2>How <span>Finvora</span> began</h2></div>
+</div>
+<div class="page" id="page">
+<div class="pn p1 show now" data-n="0"><div class="dots"></div><span class="cap">Meet Arjun. 23. First salary.</span><img src="img/hero-model.webp" alt="Arjun, smiling"><p class="bub" data-t="Time to start investing!"></p></div>
+<div class="pn p2" data-n="1"><span class="cap">Day one on a trading app…</span>
+<svg class="ph" viewBox="0 0 120 200" fill="none" aria-hidden="true"><rect x="6" y="4" width="108" height="192" rx="18" fill="#09132E"/><rect x="14" y="18" width="92" height="164" rx="8" fill="#F4F6FA"/><g stroke-width="5"><line x1="26" y1="60" x2="26" y2="100" stroke="#E5484D"/><line x1="40" y1="50" x2="40" y2="120" stroke="#30A46C"/><line x1="54" y1="70" x2="54" y2="140" stroke="#E5484D"/><line x1="68" y1="40" x2="68" y2="96" stroke="#30A46C"/><line x1="82" y1="80" x2="82" y2="150" stroke="#E5484D"/><line x1="96" y1="56" x2="96" y2="112" stroke="#E5484D"/></g><path d="M18 150 L34 120 L46 160 L60 110 L74 150 L88 118 L102 168" stroke="#09132E" stroke-width="2"/></svg>
+<span class="boom" style="left:8%;top:30%">F&amp;O?!</span><span class="boom" style="right:8%;top:22%;rotate:6deg">MARGIN??</span><span class="boom" style="left:12%;bottom:16%;rotate:4deg">SL HIT!</span>
+<p class="bub think" data-t="Is my money even safe?"></p></div>
+<div class="pn p3" data-n="2"><span class="cap">Meanwhile, a designer wonders…</span>
+<svg class="sk" viewBox="0 0 300 110" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 96V20h44M20 56h32" stroke-opacity=".5"/><path d="M110 96V50a28 28 0 0 1 28-28h36M128 96V60a14 14 0 0 1 14-14h28" stroke-opacity=".75"/><path d="M220 80V50a28 28 0 0 1 28-28h36M238 72V60a14 14 0 0 1 14-14h28" stroke="#41A8F5"/><path d="M214 104l24-18 12 10 34-30M272 66h14v14" stroke="#41A8F5"/><path d="M84 58h12M196 58h12" stroke-opacity=".5"/></svg>
+<p class="bub" data-t="What if investing felt calm, not scary?"></p></div>
+<div class="pn p4" data-n="3"><span class="cap">And so…</span><div class="logo-wrap"><img class="logo" src="img/logo-light.png" alt="Finvora logo"></div><p class="bub" data-t="Finvora: invest with clarity. Grow forward."></p></div>
+</div>
+<div class="ctl">
+<div class="prog" id="prog"><i class="on"></i><i></i><i></i><i></i></div>
+<div style="display:flex;gap:10px"><button class="btn ghost" id="stPrev" disabled>Back</button><button class="btn" id="stNext">Next panel</button></div>
+</div>
+</div>
+</section>
+
+<style>
+#cover{position:relative;overflow:hidden;padding:130px 0 0;background:linear-gradient(180deg,#fff 0%,#F3F8FF 60%,#E4F0FF 100%)}
+#cover::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#C9DDF7 1.2px,transparent 1.2px);background-size:26px 26px;mask-image:radial-gradient(ellipse at 70% 50%,#000 20%,transparent 70%);pointer-events:none}
+.cov{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end}
+.cov .txt{padding-bottom:110px}
+.cov h1{font-size:clamp(56px,9vw,52px);font-weight:800;letter-spacing:-.03em}
+.cov h1 span{background:linear-gradient(90deg,var(--blue),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cov .kick{font-size:14px;margin:0 0 16px}
+.cov p.lead{font-size:18px;color:var(--muted);margin:16px 0 28px;max-width:400px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta .btn{background:var(--navy);color:#fff}.cta .btn:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(9,19,46,.25)}
+.cta .btn.alt{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1px var(--line)}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.dl span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--navy);background:#fff;border:1px solid var(--line);padding:8px 14px;border-radius:999px}
+.dl span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sky)}
+.hstage{position:relative;height:620px}
+.arch{position:absolute;left:12%;right:6%;bottom:0;height:78%;border-radius:999px 999px 36px 36px;background:linear-gradient(160deg,var(--sky),var(--blue));overflow:hidden;box-shadow:0 40px 80px rgba(30,111,232,.3)}
+.arch img{position:absolute;right:-12%;top:8%;width:78%;opacity:.14}
+.arch svg{position:absolute;left:0;bottom:0;width:100%}
+.model{position:absolute;z-index:1;left:50%;bottom:0;height:100%;width:auto;max-width:none;translate:-46% 0;filter:drop-shadow(0 20px 30px rgba(9,19,46,.25))}
+.fl{position:absolute;z-index:2;animation:float 6s ease-in-out infinite}
+.fl-card{z-index:0;left:-2%;top:30%;width:40%;rotate:-9deg;filter:drop-shadow(0 22px 26px rgba(9,19,46,.3))}
+.fl-chip{left:2%;bottom:12%;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:10px 16px 10px 10px;border-radius:18px;box-shadow:0 16px 34px rgba(9,19,46,.16);animation-delay:-2s}
+.fl-chip img{width:38px}.fl-chip b{display:block;font-size:14px}.fl-chip small{font-size:12px;color:var(--muted)}
+.fl-bro{right:0;bottom:8%;width:38%;background:#fff;padding:8px;border-radius:18px;box-shadow:0 20px 40px rgba(9,19,46,.2);rotate:5deg;animation-delay:-4s}
+.fl-bro img{border-radius:12px}
+.fl-bro span{display:block;font-size:12px;font-weight:600;padding:8px 4px 2px}
+@keyframes float{50%{transform:translateY(-14px)}}
+@media(max-width:900px){.cov{grid-template-columns:minmax(0,1fr)}.cov .txt{padding-bottom:20px}.hstage{height:480px}#cover{padding-top:110px}}
+@media(max-width:480px){.hstage{height:420px}.fl-card{width:46%;top:34%}.fl-bro{width:44%}.fl-chip{bottom:4%}}
+</style>
+<section id="cover">
+<div class="wrap cov">
+<div class="txt rv">
+<p class="kick">Brand identity · Concept project</p>
+<h1>Fin<span>vora</span></h1>
+<p class="lead">A calm, trustworthy identity for an investing app made for first-time investors.</p>
+<div class="cta"><a class="btn" href="#work">See the work</a><a class="btn alt" href="#logo">Logo story</a></div>
+<div class="dl"><span>Logo</span><span>Print</span><span>Apparel</span><span>Merch</span></div>
+</div>
+<div class="hstage rv" id="stack" aria-label="Model wearing the Finvora T-shirt, with the business card and brochure">
+<div class="arch" data-d="8"><img src="img/logo-dark.png" alt=""><svg viewBox="0 0 400 160" fill="none" aria-hidden="true"><path d="M-10 150 L120 70 L190 110 L420 -10" stroke="#fff" stroke-opacity=".18" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<img class="model" src="img/hero-model.webp" alt="Model wearing the navy Finvora T-shirt">
+<img class="fl fl-card" data-d="26" src="img/card-front.webp" alt="Finvora business card">
+<div class="fl fl-chip" data-d="18"><img src="img/logo-light.png" alt=""><div><b>Finvora</b><small>Grow forward</small></div></div>
+<figure class="fl fl-bro" data-d="32"><img src="img/bro-mock-out.jpg" alt="Finvora brochure mockup"><span>Tri-fold brochure</span></figure>
+</div>
+</div>
+</section>
+
+<style>
+#overview{background:linear-gradient(90deg,var(--blue),#2F86F0);color:#fff;padding:0}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.facts div{padding:30px 24px;border-left:1px solid rgba(255,255,255,.2)}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts dt{font-size:13px;opacity:.8}.facts dd{margin:4px 0 0;font-size:18px;font-weight:600}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div{border-left:0;padding:20px 0}}
+</style>
+<section id="overview">
+<dl class="wrap facts">
+<div><dt>Role</dt><dd>Logo &amp; brand identity</dd></div>
+<div><dt>Tool</dt><dd>Figma</dd></div>
+<div><dt>Typeface</dt><dd>Poppins</dd></div>
+<div><dt>Year</dt><dd>2026</dd></div>
+</dl>
+</section>
+
+<style>
+.ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ic{position:relative;padding:30px;border-radius:24px;background:var(--ice);border:1px solid var(--line);transition:transform .4s,box-shadow .4s,background .4s}
+.ic:hover{transform:translateY(-6px);background:#fff;box-shadow:0 24px 44px rgba(30,111,232,.14)}
+.ic b{font-size:13px;font-weight:600;color:var(--blue)}
+.ic p{margin:10px 0 0;font-size:19px;font-weight:500;line-height:1.45}
+.ic.sol{background:var(--navy);color:#fff;border-color:var(--navy)}.ic.sol b{color:var(--sky)}
+@media(max-width:860px){.ins{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="insight">
+<div class="wrap">
+<p class="kick">The insight</p>
+<h2 class="h2 rv">First-time investors don't need hype. They need to feel safe.</h2>
+<div class="ins">
+<div class="ic rv"><b>Problem</b><p>Trading apps are full of jargon and noise, so new investors don't know whom to trust.</p></div>
+<div class="ic rv"><b>Insight</b><p>Trust comes from calm colours and clear language.</p></div>
+<div class="ic sol rv"><b>Solution</b><p>A doubled F with a rising arrow, in navy and sky blue.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+#logo{background:linear-gradient(180deg,var(--ice),#fff)}
+.lg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.evo{background:#fff;border:1px solid var(--line);border-radius:28px;padding:28px;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(30,111,232,.08)}
+.evo .art{flex:1;min-height:300px;position:relative;display:grid;place-items:center}
+.evo .art>*{position:absolute;width:52%;max-width:260px;opacity:0;transform:scale(.9);transition:opacity .5s,transform .5s}
+.evo .art>.on{opacity:1;transform:none}
+.evo .lbl{text-align:center;font-weight:600;font-size:18px;min-height:28px}
+.evo .sub{text-align:center;color:var(--muted);font-size:14px;margin:0 0 18px}
+.evo input{width:100%;accent-color:var(--blue);height:28px}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:minmax(170px,1fr) auto;gap:14px}
+@media(max-width:560px){.sizes{gap:8px;transform:scale(.7)}}
+.use{border-radius:24px;display:grid;place-items:center;position:relative;min-height:170px;overflow:hidden;transition:transform .4s}
+.use:hover{transform:scale(1.02)}
+.use img{width:42%;max-width:130px}
+.use span{position:absolute;left:14px;bottom:12px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.85);color:var(--navy)}
+.sizes{display:flex;align-items:flex-end;gap:18px}
+.pen{grid-column:1/-1;background:var(--navy);color:#fff;padding:22px 24px;min-height:0;place-items:start;display:flex;align-items:center;gap:16px}
+.pen svg{flex:none}
+.pen p{margin:0;font-size:15px;color:#C9D6EE}.pen p b{color:#fff}
+@media(max-width:860px){.lg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="logo">
+<div class="wrap">
+<p class="kick">Logo story</p>
+<h2 class="h2 rv">A letter F that grows with you.</h2>
+<div class="lg">
+<div class="evo rv">
+<div class="art" id="art">
+<svg class="on" viewBox="0 0 100 100" fill="none" stroke="#7C8BA8" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M30 86V18h44M30 50h32"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#7C8BA8" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M22 88V38a24 24 0 0 1 24-24h34M38 88V46a14 14 0 0 1 14-14h24"/></svg>
+<svg viewBox="0 0 100 100" fill="none" stroke="#7C8BA8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 70V38a24 24 0 0 1 24-24h34M38 60V46a14 14 0 0 1 14-14h24"/><path d="M18 90l22-16 12 10 30-26M70 56h12v12"/></svg>
+<img src="img/logo-light.png" alt="Final Finvora logo">
+</div>
+<p class="lbl" id="evlbl">Plain F</p>
+<p class="sub" id="evsub">Clear, but forgettable.</p>
+<label for="ev" style="position:absolute;left:-9999px">Logo stage</label>
+<input type="range" id="ev" min="0" max="3" step="1" value="0">
+<div class="ticks"><span>Idea</span><span>Layers</span><span>Arrow</span><span>Final</span></div>
+</div>
+<div class="uses">
+<div class="use rv" style="background:#fff;border:1px solid var(--line)"><img src="img/logo-light.png" alt="Logo on white"><span>On white</span></div>
+<div class="use rv" style="background:var(--navy)"><img src="img/logo-dark.png" alt="Logo on navy"><span>On navy</span></div>
+<div class="use rv" style="background:var(--ice)"><div class="sizes"><img src="img/logo-light.png" alt="Logo at 48 pixels" style="width:48px"><img src="img/logo-light.png" alt="Logo at 32 pixels" style="width:32px"><img src="img/logo-light.png" alt="Logo at 16 pixels" style="width:16px"></div><span>16 px</span></div>
+<div class="use pen rv"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#41A8F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg><p><b>Drawn with the pen tool in Figma.</b> Every curve built from scratch, so the mark stays sharp at any size.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.sys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.pal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sw{display:flex;flex-direction:column;justify-content:flex-end;min-height:140px;border:0;border-radius:22px;padding:18px;text-align:left;font:inherit;cursor:pointer;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.sw:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 20px 36px rgba(9,19,46,.18)}
+.sw b{font-weight:600;font-size:17px}.sw small{font-size:13px;opacity:.85}
+.type{border-radius:24px;background:var(--ice);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column}
+.type .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.type .top b{font-size:20px}.type .top span{font-size:14px;color:var(--muted)}
+#spec{font-size:clamp(40px,6vw,64px);line-height:1.1;margin:20px 0;font-weight:700;letter-spacing:-.02em;word-break:break-word;transition:font-weight .2s}
+.type label{font-size:14px;color:var(--muted);display:flex;justify-content:space-between}
+.type input{width:100%;accent-color:var(--blue);height:28px}
+.wts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:13px}
+.wts span{padding:5px 10px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+@media(max-width:860px){.sys{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="sec" id="system">
+<div class="wrap">
+<p class="kick">Brand system</p>
+<h2 class="h2 rv">Two blues, one typeface, one rising line.</h2>
+<div class="sys">
+<div class="pal rv" id="pal"></div>
+<div class="type rv">
+<div class="top"><b>Poppins</b><span>The only typeface</span></div>
+<div id="spec">Grow forward.</div>
+<label for="wt"><span>Drag to change weight</span><span id="wtv">Bold 700</span></label>
+<input type="range" id="wt" min="300" max="800" step="100" value="700">
+<div class="wts"><span>Headings · Bold</span><span>Labels · Semibold</span><span>Body · Regular</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+#work{background:linear-gradient(180deg,#fff,var(--ice) 30%,var(--ice2))}
+.bar2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-bottom:22px}
+.seg{position:relative;display:inline-flex;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px;box-shadow:0 8px 24px rgba(30,111,232,.08)}
+.seg button{position:relative;z-index:1;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:500 15px var(--f);cursor:pointer;transition:color .3s,background .3s}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+.stage{position:relative;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(30,111,232,.14);aspect-ratio:16/9}
+.pane{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden;transform:scale(.97);transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1),visibility .6s}
+.pane.on{opacity:1;visibility:visible;transform:none}
+.pane .z{cursor:zoom-in}
+.p-blue{background:radial-gradient(ellipse at 50% 30%,#fff,var(--ice2))}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3%;width:90%;align-items:center}
+.duo img{width:100%;border-radius:12px}.duo img.lz{border-radius:0;cursor:none}
+.desk{perspective:1600px;width:100%;height:100%;display:grid;place-items:center}
+.plane{position:relative;width:52%;aspect-ratio:1394/811;transform:rotateX(52deg) rotateZ(-24deg);transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.desk:hover .plane{transform:rotateX(40deg) rotateZ(-16deg)}
+.plane img{position:absolute;width:100%;filter:drop-shadow(-24px 34px 24px rgba(9,19,46,.3))}
+.plane img:last-child{transform:translate(20%,-38%) rotate(14deg)}
+.lens{position:absolute;width:180px;height:180px;border-radius:50%;border:4px solid #fff;box-shadow:0 14px 40px rgba(9,19,46,.35);pointer-events:none;opacity:0;transition:opacity .2s;background-repeat:no-repeat;z-index:5}
+.hint{position:absolute;left:50%;bottom:14px;translate:-50% 0;font-size:13px;font-weight:500;background:rgba(9,19,46,.82);color:#fff;padding:7px 14px;border-radius:999px;pointer-events:none}
+.flatbro{display:grid;gap:2.5%;width:62%;position:relative}
+.flatbro img{width:100%}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;height:100%;padding:26px;scrollbar-width:none}
+.car img{flex:none;height:100%;width:auto;border-radius:20px;scroll-snap-align:center;object-fit:cover}
+.carbtn{position:absolute;top:50%;margin-top:-24px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;box-shadow:0 8px 20px rgba(9,19,46,.2);cursor:pointer;font-size:20px;z-index:3;color:var(--navy)}
+.carbtn:hover{background:var(--navy);color:#fff}
+#cp{left:14px}#cn{right:14px}
+@media(max-width:760px){.stage{aspect-ratio:4/5}.duo{grid-template-columns:minmax(0,1fr);width:86%}.plane{width:80%}.flatbro{width:88%}.car img{height:70%}}
+</style>
+<section class="sec" id="work">
+<div class="wrap">
+<p class="kick">The work</p>
+<h2 class="h2 rv">Flat on screen, real in the world.</h2>
+<div class="bar2 rv">
+<div class="seg" id="pieces" role="group" aria-label="Choose a piece"><button data-p="card" aria-pressed="true">Business card</button><button data-p="bro" aria-pressed="false">Brochure</button><button data-p="tee" aria-pressed="false">T-shirt</button><button data-p="merch" aria-pressed="false">Merch</button></div>
+<div class="seg" id="modes" role="group" aria-label="View as"><button data-m="flat" aria-pressed="false">Flat</button><button data-m="mock" aria-pressed="true">Mockup</button></div>
+</div>
+<div class="stage rv" id="stage">
+<div class="pane p-blue" data-k="card-flat"><div class="duo"><img class="z" data-i="0" src="img/card-front.webp" alt="Business card front"><img class="z" data-i="1" src="img/card-back.webp" alt="Business card back"></div></div>
+<div class="pane p-blue" data-k="card-mock"><div class="desk"><div class="plane"><img src="img/card-back.webp" alt="Card back on a desk"><img src="img/card-front.webp" alt="Card front on a desk"></div></div><span class="hint">Hover to tilt</span></div>
+<div class="pane p-blue" data-k="bro-flat"><div class="duo" id="flatbro" style="position:relative"><img class="lz" src="img/bro-out.webp" alt="Brochure outside, flat"><img class="lz" src="img/bro-in.webp" alt="Brochure inside, flat"><div class="lens" id="lens"></div></div><span class="hint">Hover to zoom in</span></div>
+<div class="pane" data-k="bro-mock" style="background:#E6E8F0"><div class="duo" style="width:96%"><img class="z" data-i="2" src="img/bro-mock-out.jpg" alt="Brochure outside mockup"><img class="z" data-i="3" src="img/bro-mock-in.jpg" alt="Brochure inside mockup"></div></div>
+<div class="pane p-blue" data-k="tee-flat"><img class="z" data-i="4" src="img/tee-flat.webp" alt="T-shirt front and back, flat" style="width:78%;filter:drop-shadow(0 24px 30px rgba(9,19,46,.25))"></div>
+<div class="pane p-blue" data-k="tee-mock"><img class="z" data-i="5" src="img/tee-model.webp" alt="T-shirt worn, front and back" style="height:96%;width:auto;align-self:end;filter:drop-shadow(0 24px 30px rgba(9,19,46,.2))"></div>
+<div class="pane p-blue" data-k="merch-mock"><div class="car" id="car"><img class="z" data-i="6" src="img/reception.jpg" alt="Reception signage"><img class="z" data-i="7" src="img/mug.jpg" alt="Mug"><img class="z" data-i="8" src="img/notebook.jpg" alt="Notebook and pen"><img class="z" data-i="9" src="img/bag.jpg" alt="Laptop bag"><img class="z" data-i="10" src="img/office.jpg" alt="Office wall"></div><button class="carbtn" id="cp" aria-label="Previous">‹</button><button class="carbtn" id="cn" aria-label="Next">›</button></div>
+</div>
+</div>
+</section>
+
+<style>
+#contact{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--blue),var(--sky));color:#fff;padding:100px 0}
+#contact .ln{position:absolute;right:-40px;bottom:-30px;width:620px;opacity:.2;pointer-events:none}
+.learn{display:inline-flex;gap:10px;align-items:center;font-size:15px;background:rgba(255,255,255,.16);padding:8px 16px;border-radius:999px;margin-bottom:22px}
+#contact h2{font-size:clamp(36px,5vw,52px);max-width:720px}
+.mailrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:30px}
+.mail{font-size:clamp(20px,2.6vw,26px);font-weight:600;text-decoration:none;border-bottom:2px solid #fff}
+#copy{background:#fff;color:var(--navy)}#copy:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(9,19,46,.25)}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.socials a{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7);text-decoration:none;font-weight:500;transition:all .25s}
+.socials a:hover{background:#fff;color:var(--navy)}
+footer{background:var(--navy);color:#A9B6CF;padding:24px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}footer a{color:#fff;text-decoration:none}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--navy);color:#fff;padding:13px 20px;border-radius:14px;opacity:0;transition:all .3s;z-index:90;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#lb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;margin:0}
+#lb::backdrop{background:rgba(9,19,46,.9);backdrop-filter:blur(6px)}
+#lb .in{position:relative;width:100%;height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;padding:64px 72px 24px}
+#lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;border-radius:12px;animation:pop .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.95)}}
+#lb .cap{color:#fff;text-align:center;padding-top:14px;font-size:15px}
+#lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;cursor:pointer;font-size:22px}
+#lb button:hover{background:#fff;color:var(--navy)}
+#lbx{top:16px;right:16px}#lbp{left:12px;top:50%;margin-top:-26px}#lbn{right:12px;top:50%;margin-top:-26px}
+@media(max-width:600px){#lb .in{padding:72px 10px 84px}#lbp,#lbn{top:auto;bottom:16px;margin:0}}
+</style>
+<section id="contact">
+<svg class="ln" viewBox="0 0 620 380" fill="none" aria-hidden="true"><path d="M10 360 L210 200 L310 265 L610 20" stroke="#fff" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="wrap" style="position:relative">
+<p class="learn rv">Key learning: one repeated graphic holds a whole brand together.</p>
+<h2 class="rv">Have a brand that needs a clear identity?</h2>
+<div class="mailrow rv"><a class="mail" href="mailto:sabreenasraf060@gmail.com">sabreenasraf060@gmail.com</a></div>
+<div class="socials rv"><a href="https://www.linkedin.com/">LinkedIn</a></div>
+</div>
+</section>
+<footer><div class="wrap"><span>© 2026 Finvora case study · Designed in Figma</span><a href="#cover">Back to top ↑</a></div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="lb" aria-label="Image viewer"><div class="in"><img id="lbimg" alt=""><div class="cap" id="lbcap"></div>
+<button id="lbx" aria-label="Close">✕</button><button id="lbp" aria-label="Previous image">‹</button><button id="lbn" aria-label="Next image">›</button></div></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* palette */
+const pal=[['Navy','#09132E','#fff'],['Sky blue','#41A8F5','#09132E'],['Royal blue','#1E6FE8','#fff'],['Ice','#EEF5FF','#09132E']];
+$('#pal').innerHTML=pal.map(([n,h,t])=>`<button class="sw" style="background:${h};color:${t};${h==='#EEF5FF'?'box-shadow:inset 0 0 0 1px #D6E4F7':''}" data-hex="${h}" aria-label="Copy ${n} ${h}"><b>${n}</b><small>${h} · click to copy</small></button>`).join('');
+
+/* reveal */
+const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';seen.observe(el)});
+
+/* progress + nav spy */
+const bar=$('#bar');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=h.scrollTop/(h.scrollHeight-h.clientHeight)*100+'%'},{passive:true});
+const links=$$('#links a');
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['overview','logo','system','work'].forEach(id=>spy.observe(document.getElementById(id)));
+
+/* comic story */
+const pns=$$('.pn'),bars=$$('#prog i'),nx=$('#stNext'),pv=$('#stPrev');let pi=0;
+const type=(el)=>{const t=el.dataset.t;if(still){el.textContent=t;return}el.textContent='';let k=0;clearInterval(el._t);el._t=setInterval(()=>{el.textContent=t.slice(0,++k);if(k>=t.length)clearInterval(el._t)},32)};
+const paint=()=>{pns.forEach((p,i)=>{p.classList.toggle('show',i<=pi);p.classList.toggle('now',i===pi)});bars.forEach((b,i)=>b.classList.toggle('on',i<=pi));pv.disabled=pi===0;nx.textContent=pi===pns.length-1?'Read the case study →':'Next panel';const bb=pns[pi].querySelector('.bub');if(bb)type(bb)};
+const adv=d=>{if(d>0&&pi===pns.length-1){$('#cover').scrollIntoView({behavior:still?'auto':'smooth'});return}pi=Math.max(0,Math.min(pns.length-1,pi+d));pns.forEach(p=>p.classList.remove('now'));void pns[pi].offsetWidth;paint()};
+nx.addEventListener('click',()=>adv(1));pv.addEventListener('click',()=>adv(-1));
+pns.forEach((p,i)=>p.addEventListener('click',()=>{if(i===pi+1)adv(1)}));
+addEventListener('keydown',e=>{if(document.querySelector('#lb[open]'))return;const r=$('#story').getBoundingClientRect();if(r.bottom<200||r.top>innerHeight/2)return;if(e.key==='ArrowRight'){adv(1)}if(e.key==='ArrowLeft'){adv(-1)}});
+paint();
+
+/* cover parallax */
+const st=$('#stack');
+$('#cover').addEventListener('pointermove',e=>{if(still||e.pointerType!=='mouse')return;const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;st.querySelectorAll('[data-d]').forEach(el=>{const d=+el.dataset.d;el.style.translate=`${-x*d}px ${-y*d}px`})});
+
+/* logo evolution */
+const evo=[['Plain F','Clear, but forgettable.'],['Doubled F','Layers add depth and stability.'],['Add the arrow','A market line cuts through the F.'],['Final mark','Bold, balanced, readable at 16 px.']];
+const ev=$('#ev'),art=$('#art').children;
+const setEv=()=>{const v=+ev.value;[...art].forEach((a,i)=>a.classList.toggle('on',i===v));$('#evlbl').textContent=evo[v][0];$('#evsub').textContent=evo[v][1]};
+ev.addEventListener('input',setEv);
+const evObs=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!still){evObs.disconnect();let v=0;const t=setInterval(()=>{if(ev.dataset.touched||v>=3){clearInterval(t);return}ev.value=++v;setEv()},900)}},{threshold:.6});
+evObs.observe($('#art'));
+ev.addEventListener('pointerdown',()=>ev.dataset.touched=1);
+
+/* type weight */
+const wt=$('#wt'),names={300:'Light',400:'Regular',500:'Medium',600:'Semibold',700:'Bold',800:'Extra bold'};
+wt.addEventListener('input',()=>{$('#spec').style.fontWeight=wt.value;$('#wtv').textContent=names[wt.value]+' '+wt.value});
+
+/* toast + copy */
+const toast=$('#toast');let tt;
+const say=m=>{toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2000)};
+const copy=async(t,m)=>{try{await navigator.clipboard.writeText(t);say(m)}catch(err){say('Copy blocked here: '+t)}};
+$('#pal').addEventListener('click',e=>{const b=e.target.closest('.sw');if(b)copy(b.dataset.hex,'Copied '+b.dataset.hex)});
+
+/* work */
+let piece='card',mode='mock';
+const render=()=>{if(piece==='merch')mode='mock';
+$$('#pieces button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===piece));
+$$('#modes button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m===mode);b.disabled=piece==='merch'&&b.dataset.m==='flat'});
+$$('.pane').forEach(p=>p.classList.toggle('on',p.dataset.k===piece+'-'+mode))};
+$('#pieces').addEventListener('click',e=>{const b=e.target.closest('button');if(b){piece=b.dataset.p;render()}});
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled){mode=b.dataset.m;render()}});
+render();
+
+/* lens */
+const fb=$('#flatbro'),lens=$('#lens');
+fb.addEventListener('pointermove',e=>{const im=e.target.closest('img.lz');if(!im){lens.style.opacity=0;return}const r=im.getBoundingClientRect(),fr=fb.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top,z=2.8;lens.style.opacity=1;lens.style.left=(e.clientX-fr.left-90)+'px';lens.style.top=(e.clientY-fr.top-90)+'px';lens.style.backgroundImage=`url(${im.getAttribute('src')})`;lens.style.backgroundSize=`${r.width*z}px ${r.height*z}px`;lens.style.backgroundPosition=`${-(x*z-90)}px ${-(y*z-90)}px`});
+fb.addEventListener('pointerleave',()=>lens.style.opacity=0);
+
+/* carousel */
+const car=$('#car');
+const go=d=>car.scrollBy({left:d*car.clientWidth*.6,behavior:still?'auto':'smooth'});
+$('#cp').addEventListener('click',()=>go(-1));$('#cn').addEventListener('click',()=>go(1));
+car.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+
+/* lightbox */
+const shots=['card-front.webp|Business card, front','card-back.webp|Business card, back','bro-mock-out.jpg|Brochure, outside','bro-mock-in.jpg|Brochure, inside','tee-flat.webp|T-shirt, front and back','tee-model.webp|T-shirt, worn','reception.jpg|Reception signage','mug.jpg|Mug','notebook.jpg|Notebook and pen','bag.jpg|Laptop bag','office.jpg|Office wall'].map(s=>s.split('|'));
+const lb=$('#lb'),li=$('#lbimg'),lc=$('#lbcap');let cur=0;
+const show=i=>{cur=(i+shots.length)%shots.length;li.style.animation='none';li.offsetHeight;li.style.animation='';li.src='img/'+shots[cur][0];li.alt=shots[cur][1];lc.textContent=`${shots[cur][1]} · ${cur+1} of ${shots.length}`};
+$('#stage').addEventListener('click',e=>{const im=e.target.closest('img.z');if(im){show(+im.dataset.i);lb.showModal()}});
+$('#lbx').addEventListener('click',()=>lb.close());
+$('#lbp').addEventListener('click',()=>show(cur-1));$('#lbn').addEventListener('click',()=>show(cur+1));
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('in'))lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+let sx=0;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
+}
+</script>
+</body>
+</html>

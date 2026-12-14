@@ -1,0 +1,598 @@
+[
+  {
+    "id": "hando",
+    "title": "Hando",
+    "tagline": "Every parcel, in trusted hands.",
+    "summary": "A mobile app that lets you hand off parcel collection to people you trust — assign a receiver, send a request, and get confirmation the moment it's picked up.",
+    "year": "2026",
+    "role": "UI/UX Designer",
+    "platform": "Mobile app (iOS)",
+    "tags": [
+      "User research",
+      "Competitor analysis",
+      "Information architecture",
+      "User flows",
+      "Figma"
+    ],
+    "theme": {
+      "accent": "#6C4CF1",
+      "surface": "#EEEAFE",
+      "surfaceDark": "#231B4A"
+    },
+    "cover": {
+      "src": "/images/hando/cover.webp",
+      "alt": "Hando home screen showing two upcoming parcels and their receiver status"
+    },
+    "images": [
+      {
+        "src": "/images/hando/splash.webp",
+        "alt": "Hando splash screen",
+        "caption": "Splash"
+      },
+      {
+        "src": "/images/hando/onboarding.webp",
+        "alt": "Hando onboarding screen",
+        "caption": "Onboarding"
+      },
+      {
+        "src": "/images/hando/dashboard.webp",
+        "alt": "Hando dashboard with upcoming parcels",
+        "caption": "Home"
+      },
+      {
+        "src": "/images/hando/parcels.webp",
+        "alt": "List of the user's parcels",
+        "caption": "My parcels"
+      },
+      {
+        "src": "/images/hando/trusted-contacts.webp",
+        "alt": "Trusted contacts screen",
+        "caption": "Trusted contacts"
+      },
+      {
+        "src": "/images/hando/request.webp",
+        "alt": "Sending a collection request to a receiver",
+        "caption": "Receiver request"
+      },
+      {
+        "src": "/images/hando/accept-decline.webp",
+        "alt": "Receiver accepting or declining a request",
+        "caption": "Accept or decline"
+      },
+      {
+        "src": "/images/hando/confirmation.webp",
+        "alt": "Collection confirmed screen",
+        "caption": "Collection confirmed"
+      },
+      {
+        "src": "/images/hando/information-architecture.webp",
+        "alt": "Hando information architecture diagram",
+        "caption": "Information architecture",
+        "wide": true
+      },
+      {
+        "src": "/images/hando/wireframes.webp",
+        "alt": "Hando low-fidelity wireframes",
+        "caption": "Wireframes",
+        "wide": true
+      }
+    ],
+    "links": {
+      "live": "",
+      "github": "",
+      "caseStudy": "/case-studies/hando/"
+    },
+    "problem": "Online shoppers often aren't home when a parcel arrives. Getting a neighbour or family member to collect it means repeated calls and messages, no clear record of who agreed to what, and uncertainty about whether the parcel was actually picked up — plus discomfort sharing order details openly.",
+    "process": [
+      "Interviewed online shoppers about delivery habits and the workarounds they use when they're away.",
+      "Built primary and secondary personas: the busy shopper and the trusted receiver.",
+      "Analysed existing parcel-tracking and delivery apps to find the gap: none coordinate the hand-off between people.",
+      "Mapped the information architecture and the core hand-off flow, then moved from low-fidelity wireframes through layout and navigation refinements to high-fidelity UI."
+    ],
+    "solution": "Hando turns the hand-off into four clear steps: organise incoming parcels in one place, assign a trusted receiver, send a collection request they can accept or decline, and receive confirmation once it's collected. Receiver permissions keep order details private.",
+    "outcome": "12 high-fidelity screens covering the full hand-off journey, from onboarding to collection confirmed. The project taught me that designing for trust means making permissions and status visible at every step.",
+    "metrics": [
+      {
+        "value": "12",
+        "label": "screens designed"
+      },
+      {
+        "value": "4",
+        "label": "steps from parcel to pickup"
+      }
+    ],
+    "category": "UI/UX"
+  },
+  {
+    "id": "medely",
+    "title": "Medely",
+    "tagline": "Simplifying everyday medication management.",
+    "summary": "An iOS app that helps patients, older adults and caregivers stay on top of medication schedules with clear reminders, one-tap dose logging and shared caregiver visibility.",
+    "year": "2026",
+    "role": "UI/UX Designer",
+    "platform": "Mobile app (iOS)",
+    "tags": [
+      "Healthcare",
+      "Accessibility",
+      "Personas",
+      "Wireframing",
+      "Figma"
+    ],
+    "theme": {
+      "accent": "#17766A",
+      "surface": "#E3F4F0",
+      "surfaceDark": "#103A35"
+    },
+    "cover": {
+      "src": "/images/medely/dashboard.webp",
+      "alt": "Medely home screen showing the next dose and today's medications"
+    },
+    "images": [
+      {
+        "src": "/images/medely/dashboard.webp",
+        "alt": "Medely home with next dose and today's medications",
+        "caption": "Home"
+      },
+      {
+        "src": "/images/medely/add-medication.webp",
+        "alt": "Adding a new medication",
+        "caption": "Add medication"
+      },
+      {
+        "src": "/images/medely/schedule.webp",
+        "alt": "Medication schedule",
+        "caption": "Schedule"
+      },
+      {
+        "src": "/images/medely/reminder.webp",
+        "alt": "Dose reminder with taken, skip and snooze actions",
+        "caption": "Reminder"
+      },
+      {
+        "src": "/images/medely/health.webp",
+        "alt": "Health tracking screen",
+        "caption": "Health"
+      },
+      {
+        "src": "/images/medely/caregiver.webp",
+        "alt": "Caregiver view of a patient's adherence",
+        "caption": "Caregiver"
+      },
+      {
+        "src": "/images/medely/information-architecture.webp",
+        "alt": "Medely information architecture",
+        "caption": "Information architecture",
+        "wide": true
+      },
+      {
+        "src": "/images/medely/wireframes.webp",
+        "alt": "Medely low-fidelity wireframes",
+        "caption": "Low-fidelity wireframes",
+        "wide": true
+      },
+      {
+        "src": "/images/medely/cover.webp",
+        "alt": "A caregiver helping an older man take his medicine",
+        "caption": "Who it's for",
+        "wide": true
+      }
+    ],
+    "links": {
+      "live": "",
+      "github": "",
+      "caseStudy": "/case-studies/medely/"
+    },
+    "problem": "People managing several medicines forget doses, lose track of what they've already taken, miss refills, and struggle to coordinate with the family members who help them. The result is health risk and daily stress for patients, older adults and caregivers alike.",
+    "process": [
+      "Researched medication routines and pain points across three groups: patients, older adults and caregivers.",
+      "Distilled four insights: scannable schedules, quick dose actions, visible progress, and caregiver visibility.",
+      "Worked through Discover, Define, Develop and Deliver — information architecture, then low-fidelity wireframes.",
+      "Designed high-fidelity iOS screens with large touch targets and reassuring language to reduce health anxiety."
+    ],
+    "solution": "Medely puts today's doses front and centre with one-tap Taken / Skip / Snooze actions, smart reminders, low-stock refill alerts, a progress dashboard, appointments, and a caregiver view so family can support remotely.",
+    "outcome": "In testing the redesigned flows, task completion rose from 58% to 75% and satisfaction from 32% to 80%. Key lesson: in healthcare, accessibility and clarity are the same thing.",
+    "metrics": [
+      {
+        "value": "75%",
+        "label": "task completion (from 58%)"
+      },
+      {
+        "value": "80%",
+        "label": "satisfaction (from 32%)"
+      }
+    ],
+    "category": "UI/UX"
+  },
+  {
+    "id": "noctra",
+    "title": "Noctra",
+    "tagline": "All your OTTs. One smart experience.",
+    "summary": "A streaming hub that brings every OTT platform into one place — unified search, AI recommendations, a single watchlist, subscription renewal tracking and Watch Together.",
+    "year": "2026",
+    "role": "UI/UX Designer",
+    "platform": "Mobile app",
+    "tags": [
+      "User interviews",
+      "Personas",
+      "Empathy mapping",
+      "Design system",
+      "Usability testing"
+    ],
+    "theme": {
+      "accent": "#C0359A",
+      "surface": "#F6E6F2",
+      "surfaceDark": "#2A1030"
+    },
+    "cover": {
+      "src": "/images/noctra/cover.webp",
+      "alt": "Three Noctra screens: entertainment hub, connect your OTTs, and the Noctra AI assistant",
+      "wide": true
+    },
+    "images": [
+      {
+        "src": "/images/noctra/home.webp",
+        "alt": "Noctra entertainment hub home",
+        "caption": "Home"
+      },
+      {
+        "src": "/images/noctra/search.webp",
+        "alt": "Connecting OTT platforms and unified search",
+        "caption": "Connect & search"
+      },
+      {
+        "src": "/images/noctra/recommendations.webp",
+        "alt": "Noctra AI assistant chat",
+        "caption": "AI recommendations"
+      },
+      {
+        "src": "/images/noctra/movie-details.webp",
+        "alt": "Movie details with where-to-watch info",
+        "caption": "Movie details"
+      },
+      {
+        "src": "/images/noctra/subscriptions.webp",
+        "alt": "Subscription and renewal tracker",
+        "caption": "Subscriptions"
+      },
+      {
+        "src": "/images/noctra/watch-together.webp",
+        "alt": "Watch Together screen",
+        "caption": "Watch Together"
+      },
+      {
+        "src": "/images/noctra/task-flow.webp",
+        "alt": "Primary user task flow",
+        "caption": "Task flow",
+        "wide": true
+      },
+      {
+        "src": "/images/noctra/wireframes.webp",
+        "alt": "Noctra wireframes from sketch to mid-fidelity",
+        "caption": "Wireframes",
+        "wide": true
+      },
+      {
+        "src": "/images/noctra/design-system.webp",
+        "alt": "Noctra design system",
+        "caption": "Design system",
+        "wide": true
+      }
+    ],
+    "links": {
+      "live": "",
+      "github": "",
+      "caseStudy": "/case-studies/noctra/"
+    },
+    "problem": "Entertainment is scattered across too many apps. People switch between four or more platforms, spend 20+ minutes finding where a title streams, forget renewal dates, keep separate watchlists, and get repetitive recommendations.",
+    "process": [
+      "Ran interviews and a survey, plus competitor analysis, to map OTT frustrations and decision fatigue.",
+      "Created personas and empathy maps — e.g. Sree, a 26-year-old software professional who opens three apps before giving up.",
+      "Designed a task flow that gets from intent to watching in under five steps.",
+      "Iterated from paper sketches to mid-fidelity wireframes to a dark, cinematic high-fidelity UI, grounded in Hick's, Fitts's and Jakob's laws."
+    ],
+    "solution": "Noctra aggregates every connected OTT into one hub: search across platforms, AI recommendations tuned to your taste, one watchlist, a subscription tracker with renewal reminders, and Watch Together for shared viewing.",
+    "outcome": "Usability testing with 5 participants: 4 of 5 completed the core task, all 5 found the required feature, average task time was 2.8 minutes, and satisfaction averaged 4.4 / 5.",
+    "metrics": [
+      {
+        "value": "5/5",
+        "label": "found the feature"
+      },
+      {
+        "value": "4.4",
+        "label": "satisfaction out of 5"
+      }
+    ],
+    "category": "UI/UX"
+  },
+  {
+    "id": "owlbee",
+    "title": "OwlBee",
+    "tagline": "Write. Share. Connect. Grow.",
+    "category": "UI/UX",
+    "summary": "A blogging web app where college students publish their ideas, get them reviewed by peers, and find each other through what they write — designed across three connected roles.",
+    "year": "2026",
+    "role": "UI/UX Designer",
+    "platform": "Web app",
+    "tags": [
+      "Information architecture",
+      "User flows",
+      "Role-based design",
+      "AI features",
+      "Dashboard design"
+    ],
+    "theme": {
+      "accent": "#2563EB",
+      "surface": "#E6EEFF",
+      "surfaceDark": "#0F1D3D"
+    },
+    "cover": {
+      "src": "/images/owlbee/cover.webp",
+      "alt": "OwlBee student and reviewer dashboards in browser windows, with the owl logo",
+      "wide": true
+    },
+    "images": [
+      {
+        "src": "/images/owlbee/student-home.webp",
+        "alt": "OwlBee student home feed with articles, recommendations and trending topics",
+        "caption": "Student home",
+        "wide": true
+      },
+      {
+        "src": "/images/owlbee/bee-ai.webp",
+        "alt": "Bee AI assistant answering a student's question",
+        "caption": "Bee AI",
+        "wide": true
+      },
+      {
+        "src": "/images/owlbee/review.webp",
+        "alt": "Reviewer reading a submission with the plagiarism report",
+        "caption": "Review a submission",
+        "wide": true
+      },
+      {
+        "src": "/images/owlbee/reviewer-home.webp",
+        "alt": "Reviewer dashboard with pending reviews and due dates",
+        "caption": "Reviewer dashboard",
+        "wide": true
+      },
+      {
+        "src": "/images/owlbee/approvals.webp",
+        "alt": "Approvals pipeline tracking a post through review",
+        "caption": "Approvals pipeline",
+        "wide": true
+      },
+      {
+        "src": "/images/owlbee/chats.webp",
+        "alt": "Student chat with connections",
+        "caption": "Chats",
+        "wide": true
+      },
+      {
+        "src": "/images/owlbee/hive.webp",
+        "alt": "Hive: following writers and their posts",
+        "caption": "Hive",
+        "wide": true
+      },
+      {
+        "src": "/images/owlbee/admin.webp",
+        "alt": "Super admin sign-in and platform dashboard",
+        "caption": "Admin dashboard",
+        "wide": true
+      }
+    ],
+    "links": {
+      "live": "",
+      "github": "",
+      "caseStudy": "/case-studies/owlbee/"
+    },
+    "problem": "Students lack one central place to publish their thoughts, explore articles and talk with fellow students, so good ideas end up scattered across notes apps, group chats and social media.",
+    "process": [
+      "Defined three connected roles — students who write and read, reviewers who keep quality high, and super admins who run the platform.",
+      "Grouped fourteen capabilities by what a person is trying to do: create, review, discover and connect.",
+      "Mapped a full journey for each role, from first sign-in through drafting, peer review, approval or revision, and publishing.",
+      "Designed the student, reviewer and admin dashboards, with AI writing help, plagiarism checks and natural-language search built into the flow."
+    ],
+    "solution": "OwlBee brings writing, peer review, discovery and conversation into one hive: an editor with AI help and grammar checks, a review pipeline with plagiarism reports, plain-language search and summaries, and chat to connect with the people behind the posts.",
+    "outcome": "A complete multi-role product: three role journeys, fourteen capabilities and 25+ designed screens covering the student, reviewer and admin experiences.",
+    "metrics": [
+      {
+        "value": "3",
+        "label": "connected user roles"
+      },
+      {
+        "value": "25+",
+        "label": "designed screens"
+      }
+    ]
+  },
+  {
+    "id": "finvora",
+    "title": "Finvora",
+    "tagline": "A calm, trustworthy identity for first-time investors.",
+    "category": "Branding",
+    "summary": "A brand identity for an investing app made for first-time investors — a logo, colour and type system, and print, apparel and merchandise that carry it into the real world.",
+    "year": "2026",
+    "role": "Logo & brand identity designer",
+    "platform": "Brand identity",
+    "tags": [
+      "Logo design",
+      "Brand system",
+      "Storytelling",
+      "Print collateral",
+      "Mockups"
+    ],
+    "theme": {
+      "accent": "#1E6FD9",
+      "surface": "#E3EEFB",
+      "surfaceDark": "#0E1F3A"
+    },
+    "cover": {
+      "src": "/images/finvora/cover.webp",
+      "alt": "Finvora business cards, front and back, in navy and sky blue",
+      "wide": true
+    },
+    "images": [
+      {
+        "src": "/images/finvora/card-front.webp",
+        "alt": "Finvora business card front with the logo and 'Grow forward'",
+        "caption": "Business card · front",
+        "wide": true
+      },
+      {
+        "src": "/images/finvora/card-back.webp",
+        "alt": "Finvora business card back with contact details",
+        "caption": "Business card · back",
+        "wide": true
+      },
+      {
+        "src": "/images/finvora/brochure.webp",
+        "alt": "Finvora tri-fold brochure mockup",
+        "caption": "Tri-fold brochure",
+        "wide": true
+      },
+      {
+        "src": "/images/finvora/tees.webp",
+        "alt": "Finvora T-shirt, front and back",
+        "caption": "Apparel",
+        "wide": true
+      },
+      {
+        "src": "/images/finvora/mug.webp",
+        "alt": "Finvora mug",
+        "caption": "Mug",
+        "wide": true
+      },
+      {
+        "src": "/images/finvora/notebook.webp",
+        "alt": "Finvora notebook and pen",
+        "caption": "Notebook",
+        "wide": true
+      },
+      {
+        "src": "/images/finvora/bag.webp",
+        "alt": "Finvora laptop bag",
+        "caption": "Laptop bag",
+        "wide": true
+      },
+      {
+        "src": "/images/finvora/office.webp",
+        "alt": "Finvora logo on an office wall",
+        "caption": "Office signage",
+        "wide": true
+      }
+    ],
+    "links": {
+      "live": "",
+      "github": "",
+      "caseStudy": "/case-studies/finvora/"
+    },
+    "problem": "Trading apps are full of jargon and noise, so new investors don't know whom to trust. First-time investors don't need hype — they need to feel safe.",
+    "process": [
+      "Opened with a comic-strip story: Arjun, 23, on his first salary, lost in F&O, margin and stop-loss jargon on day one.",
+      "Found the insight: trust comes from calm colours and clear language.",
+      "Evolved the logo from a plain F through layers and an arrow to a doubled F with a rising line, drawn from scratch with the pen tool in Figma so it stays sharp at 16 px.",
+      "Built a simple system — two blues, one typeface (Poppins), one rising line — and applied it to cards, a brochure, apparel and merchandise."
+    ],
+    "solution": "A doubled F with a rising arrow in navy and sky blue: a mark that literally grows with you, backed by a calm two-colour palette and a single typeface across every touchpoint.",
+    "outcome": "A complete identity shown flat on screen and real in the world, from business cards and a tri-fold brochure to T-shirts, mugs and office signage. Key learning: one repeated graphic holds a whole brand together.",
+    "metrics": [
+      {
+        "value": "2",
+        "label": "blues, one typeface"
+      },
+      {
+        "value": "8+",
+        "label": "brand touchpoints"
+      }
+    ]
+  },
+  {
+    "id": "grab-and-go",
+    "title": "Grab & Go Holder",
+    "tagline": "Package design ft. McDonald's — one hand, whole meal.",
+    "category": "Packaging",
+    "summary": "One die-cut board that carries a drink, a burger and fries in one hand, from the counter to the cinema seat and out the door.",
+    "year": "2026",
+    "role": "Product & packaging designer",
+    "platform": "Packaging design",
+    "tags": [
+      "Packaging design",
+      "Dielines",
+      "Print production",
+      "3D render",
+      "Product film"
+    ],
+    "theme": {
+      "accent": "#DA291C",
+      "surface": "#FFF1C9",
+      "surfaceDark": "#3A1410"
+    },
+    "cover": {
+      "src": "/images/grab-and-go/cover.webp",
+      "alt": "The Grab & Go holder carrying a drink, a burger and fries",
+      "wide": true
+    },
+    "images": [
+      {
+        "src": "/images/grab-and-go/render.webp",
+        "alt": "Final product render of the holder with a meal",
+        "caption": "Final render",
+        "wide": true
+      },
+      {
+        "src": "/images/grab-and-go/poster.webp",
+        "alt": "Poster: One hand. Whole meal.",
+        "caption": "Poster",
+        "wide": true
+      },
+      {
+        "src": "/images/grab-and-go/holder-art.webp",
+        "alt": "Holder print artwork with Sip! and Munch! cues",
+        "caption": "Holder artwork",
+        "wide": true
+      },
+      {
+        "src": "/images/grab-and-go/holder-dieline.webp",
+        "alt": "Holder dieline cut path",
+        "caption": "Holder dieline",
+        "wide": true
+      },
+      {
+        "src": "/images/grab-and-go/box-folded.webp",
+        "alt": "Folded fries and burger box",
+        "caption": "Folded box",
+        "wide": true
+      },
+      {
+        "src": "/images/grab-and-go/box-proof.webp",
+        "alt": "Box print proof with cut and fold lines",
+        "caption": "Box proof",
+        "wide": true
+      }
+    ],
+    "links": {
+      "live": "",
+      "github": "",
+      "caseStudy": "/case-studies/grab-and-go/"
+    },
+    "problem": "A drink, a burger and fries arrive as three separate things. In a dark cinema that means balancing them on knees and armrests, looking down instead of at the screen, and making two trips to carry everything out.",
+    "process": [
+      "Mapped the journey from counter to cinema seat to exit, focusing on moments when one hand is busy with tickets, a phone or a door.",
+      "Designed a single die-cut board: a Ø 100 mm hole locks the cup and a 134 × 180 mm opening holds a matching rim-hung box.",
+      "Added a two-prong grip, fixed hole positions so snacks can be found by touch in the dark, and \"Sip!\" and \"Munch!\" cues.",
+      "Produced 300 dpi print artwork, dielines and proofs, a 3D render and a 30-second film showing it in use."
+    ],
+    "solution": "The meal travels as one object instead of three. The holder sits level on a lap with a low centre of weight, keeps the other hand free, and keeps eyes on the screen.",
+    "outcome": "A production-ready package: holder and box artwork, cut-and-fold dielines and proofs at 300 dpi, a final render and a cinema film.",
+    "metrics": [
+      {
+        "value": "1",
+        "label": "hand for the whole meal"
+      },
+      {
+        "value": "300",
+        "label": "dpi print-ready files"
+      }
+    ]
+  }
+]

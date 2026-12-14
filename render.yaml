@@ -1,0 +1,21 @@
+# One-click setup for Render (render.com → New → Blueprint → pick this repository).
+# Render reads this file and creates a free web service that runs the whole portfolio:
+# the website, the API, the case-study decks and the contact form.
+services:
+  - type: web
+    name: sabreen-portfolio
+    runtime: node
+    plan: free
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: CONTACT_MODE
+        value: resend
+      - key: CONTACT_TO
+        value: sabreenasraf060@gmail.com
+      # Render asks for this when you create the service: paste your key from resend.com/api-keys
+      - key: RESEND_API_KEY
+        sync: false

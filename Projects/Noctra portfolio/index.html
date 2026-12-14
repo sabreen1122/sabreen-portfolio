@@ -1,0 +1,4031 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <meta name="description"
+    content="NOCTRA — OTT Content Discovery & Subscription Management Platform. UI/UX Case Study Presentation by Sabreen Banu.A">
+  <title>NOCTRA — OTT Discovery & Subscription Management | UI/UX Case Study</title>
+
+  <!-- Google Fonts: Poppins & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & CSS VARIABLES
+       ========================================================================== */
+    :root {
+      --bg: #050505;
+      --bg-darker: #020202;
+      --paper: #0c0914;
+      --card-bg: rgba(18, 14, 28, 0.68);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --card-border-hover: rgba(155, 81, 224, 0.4);
+
+      /* Noctra Signature Brand Colors */
+      --deep-black: #050505;
+      --dark-violet: #2a1a3d;
+      --electric-purple: #8055ff;
+      --purple-accent: #9b51e0;
+      --dark-pink: #9e3c78;
+      --dark-blue: #4d66bd;
+      --white: #ffffff;
+      --off-white: #f7f5fb;
+      --text-muted: #aaa5b3;
+      --text-dim: #736d80;
+
+      --glow-purple: rgba(128, 85, 255, 0.22);
+      --glow-blue: rgba(77, 102, 189, 0.16);
+      --glow-pink: rgba(158, 60, 120, 0.18);
+
+      --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-smooth: cubic-bezier(0.25, 0.8, 0.25, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --speed-fast: 300ms;
+      --speed-normal: 600ms;
+      --speed-slow: 850ms;
+
+      --font-primary: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-secondary: 'Montserrat', sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 36px;
+    }
+
+    /* Reset & Base */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg);
+      color: var(--off-white);
+      font-family: var(--font-primary);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      user-select: none;
+    }
+
+    /* Ambient Dynamic Mesh Lighting */
+    .ambient-mesh {
+      position: fixed;
+      inset: -30%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at var(--cursor-x, 70%) var(--cursor-y, 40%), rgba(128, 85, 255, 0.14) 0%, transparent 40%),
+        radial-gradient(circle at 20% 80%, rgba(77, 102, 189, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(158, 60, 120, 0.10) 0%, transparent 35%);
+      transition: background 0.15s ease-out;
+      will-change: transform;
+    }
+
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.022;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    .grid-lines {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-size: 80px 80px;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+    }
+
+    .app-viewport {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      isolation: isolate;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       TOPBAR & PROGRESS INDICATORS
+       ========================================================================== */
+    .top-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.05);
+      z-index: 100;
+    }
+
+    .top-progress-fill {
+      height: 100%;
+      width: 10%;
+      background: linear-gradient(90deg, var(--dark-blue), var(--electric-purple), var(--dark-pink));
+      box-shadow: 0 0 12px var(--electric-purple);
+      transition: width var(--speed-normal) var(--ease-apple);
+    }
+
+    .header-bar {
+      position: fixed;
+      top: 24px;
+      left: 6vw;
+      right: 6vw;
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: auto;
+    }
+
+    .slide-badge-counter {
+      font-family: var(--font-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .slide-badge-counter span.current {
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .utility-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-family: var(--font-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s var(--ease-apple);
+      text-decoration: none;
+    }
+
+    .utility-btn:hover {
+      background: rgba(128, 85, 255, 0.16);
+      border-color: rgba(128, 85, 255, 0.45);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .utility-btn.accent-btn {
+      background: rgba(128, 85, 255, 0.22);
+      border-color: rgba(128, 85, 255, 0.4);
+      color: #fff;
+    }
+
+    .utility-btn kbd {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 2px 5px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-family: monospace;
+      color: #ddd;
+    }
+
+    /* Persistent Slide Deck Dock (Bottom Center) */
+    .slide-deck-dock {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 96;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      padding: 6px 14px;
+      background: rgba(14, 9, 24, 0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 24px rgba(128, 85, 255, 0.2);
+      transition: all 0.3s var(--ease-apple);
+    }
+
+    .dock-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dock-pill {
+      height: 28px;
+      min-width: 28px;
+      padding: 0 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #a89bc2;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: var(--font-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s var(--ease-apple);
+    }
+
+    .dock-pill:hover {
+      background: rgba(128, 85, 255, 0.22);
+      border-color: rgba(128, 85, 255, 0.45);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .dock-pill.active {
+      background: linear-gradient(135deg, #8055ff, #9e3c78);
+      border-color: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(128, 85, 255, 0.7);
+      font-weight: 700;
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      .slide-deck-dock {
+        bottom: 12px;
+        padding: 4px 8px;
+      }
+      .dock-pill {
+        height: 24px;
+        min-width: 24px;
+        font-size: 10px;
+        padding: 0 4px;
+      }
+    }
+
+    /* ==========================================================================
+       SLIDE ENGINE & TRANSITIONS
+       ========================================================================== */
+    .slides-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 85px 6vw 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(22px) scale(0.985);
+      transition: opacity var(--speed-normal) var(--ease-apple),
+        transform var(--speed-normal) var(--ease-apple),
+        visibility var(--speed-normal);
+      background: radial-gradient(circle at 50% 50%, rgba(14, 10, 22, 0.5) 0%, rgba(5, 5, 5, 0.98) 100%);
+      overflow-y: auto;
+      overflow-x: hidden;
+      scrollbar-width: none;
+    }
+
+    .slide::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
+
+    .slide.exit-to-top {
+      transform: translateY(-26px) scale(0.985);
+      opacity: 0;
+    }
+
+    .slide.exit-to-bottom {
+      transform: translateY(26px) scale(0.985);
+      opacity: 0;
+    }
+
+    .slide-content-wrap {
+      width: 100%;
+      max-width: 1340px;
+      margin: 0 auto;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .eyebrow-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #baa4ff;
+      margin-bottom: 10px;
+    }
+
+    .eyebrow-tag::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--electric-purple);
+      box-shadow: 0 0 8px var(--electric-purple);
+    }
+
+    h1.display-title {
+      font-size: clamp(36px, 5vw, 81px);
+      font-weight: 800;
+      line-height: 0.92;
+      letter-spacing: -0.05em;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    h2.slide-heading {
+      font-size: clamp(22px, 2.8vw, 39px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    p.lead-text {
+      font-size: clamp(14px, 1.15vw, 16px);
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 680px;
+    }
+
+    .text-gradient {
+      background: linear-gradient(135deg, #ffffff 10%, #d8c8ff 50%, #9b51e0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .text-gradient-purple {
+      background: linear-gradient(135deg, #baa4ff 0%, #ec5ba9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+      transition: border-color var(--speed-fast) var(--ease-apple),
+        transform var(--speed-fast) var(--ease-apple),
+        box-shadow var(--speed-fast) var(--ease-apple),
+        translate var(--speed-fast) var(--ease-apple);
+    }
+
+    .glass-card:hover {
+      border-color: var(--card-border-hover);
+      box-shadow: 0 24px 50px rgba(128, 85, 255, 0.12);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s var(--ease-apple), transform 0.6s var(--ease-apple);
+    }
+
+    .active .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .active .delay-1 {
+      transition-delay: 80ms;
+    }
+
+    .active .delay-2 {
+      transition-delay: 160ms;
+    }
+
+    .active .delay-3 {
+      transition-delay: 240ms;
+    }
+
+    .active .delay-4 {
+      transition-delay: 320ms;
+    }
+
+    .active .delay-5 {
+      transition-delay: 400ms;
+    }
+
+    /* ==========================================================================
+       SLIDE 01: HERO / CINEMATIC OPENING
+       ========================================================================== */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 40px;
+      height: 100%;
+    }
+
+    .hero-info {
+      position: relative;
+      z-index: 5;
+    }
+
+    .hero-tagline {
+      font-size: clamp(20px, 2.3vw, 32px);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #dcd6e8;
+      margin: 12px 0 18px;
+    }
+
+    .hero-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .hero-pill {
+      font-family: var(--font-secondary);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #beb6cc;
+    }
+
+    .hero-designer-signature {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-secondary);
+      font-size: 13px;
+      color: #9f96ad;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 16px;
+      max-width: 420px;
+    }
+
+    .hero-designer-signature strong {
+      color: #fff;
+    }
+
+    .hero-visual-col {
+      position: relative;
+      height: min(65vh, 580px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1200px;
+    }
+
+    .hero-orb {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #8055ff 0%, #3b1d60 35%, rgba(12, 8, 18, 0.2) 70%, transparent 80%);
+      filter: blur(12px);
+      box-shadow: 0 0 100px rgba(128, 85, 255, 0.35);
+      animation: floatOrb 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      100% {
+        transform: translate(15px, -20px) scale(1.06);
+      }
+    }
+
+    .hero-rings {
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      border: 1px dashed rgba(155, 81, 224, 0.2);
+      transform: rotateX(72deg) rotateZ(20deg);
+      animation: spinRing 40s linear infinite;
+    }
+
+    @keyframes spinRing {
+      0% {
+        transform: rotateX(72deg) rotateZ(0deg);
+      }
+
+      100% {
+        transform: rotateX(72deg) rotateZ(360deg);
+      }
+    }
+
+    .hero-showcase {
+      position: relative;
+      z-index: 4;
+      width: min(100%, 620px);
+      transform: rotateY(-7deg) rotateX(2deg) translateY(-6px);
+      transition: transform 0.45s var(--ease-apple);
+    }
+
+    .hero-showcase-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 28px 34px rgba(0, 0, 0, .72)) drop-shadow(0 0 22px rgba(138, 43, 226, .10));
+    }
+
+    .hero-showcase:hover {
+      transform: rotateY(0) rotateX(0) translateY(-10px) scale(1.02);
+    }
+
+    .phone-notch {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 20px;
+      border-radius: 12px;
+      background: #000;
+      z-index: 10;
+    }
+
+    .phone-screen-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ==========================================================================
+       SLIDE 02: PROJECT OVERVIEW
+       ========================================================================== */
+    .overview-layout {
+      width: 100%;
+    }
+
+    .overview-intro {
+      max-width: 900px;
+      margin: -2px 0 20px;
+      color: var(--text-muted);
+      font-size: clamp(14px, 1.1vw, 16px);
+      line-height: 1.6;
+    }
+
+    .overview-intro strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #caa8ff;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .overview-grid-cards {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+      grid-auto-rows: minmax(168px, 1fr);
+    }
+
+    .overview-mini-card {
+      grid-column: span 2;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: rgba(18, 14, 28, 0.55);
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 8px;
+      min-height: 168px;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color var(--speed-fast) var(--ease-apple),
+        background var(--speed-fast) var(--ease-apple),
+        transform var(--speed-fast) var(--ease-apple),
+        box-shadow var(--speed-fast) var(--ease-apple);
+    }
+
+    .overview-mini-card:hover,
+    .overview-mini-card.is-selected {
+      border-color: rgba(155, 81, 224, 0.65);
+      background: linear-gradient(145deg, rgba(42, 26, 61, 0.78), rgba(18, 14, 28, 0.78));
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(128, 85, 255, 0.18);
+    }
+
+    .overview-mini-card:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    .overview-mini-card:focus-visible {
+      outline: 2px solid #baa4ff;
+      outline-offset: 3px;
+    }
+
+    .overview-mini-card:nth-child(4) {
+      grid-column: 2 / span 2;
+    }
+
+    .overview-mini-card:nth-child(5) {
+      grid-column: 4 / span 2;
+    }
+
+    .overview-card-topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .overview-card-icon {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: #caa8ff;
+      background: rgba(128, 85, 255, 0.16);
+      border: 1px solid rgba(128, 85, 255, 0.22);
+    }
+
+    .overview-card-icon svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .overview-mini-card .card-num {
+      font-family: var(--font-secondary);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--electric-purple);
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    .overview-mini-card h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .overview-mini-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       SLIDE 03: PROBLEM STATEMENT & SOLUTION
+       ========================================================================== */
+    .problem-solution-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: clamp(24px, 3vw, 44px);
+      height: auto;
+    }
+
+    .panel-box {
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .problem-panel {
+      background: linear-gradient(145deg, rgba(30, 20, 28, 0.65), rgba(12, 10, 16, 0.85));
+      border: 1px solid rgba(235, 87, 87, 0.22);
+    }
+
+    .solution-panel {
+      background: linear-gradient(145deg, rgba(22, 16, 38, 0.75), rgba(12, 10, 20, 0.9));
+      border: 1px solid rgba(128, 85, 255, 0.35);
+      box-shadow: 0 0 40px rgba(128, 85, 255, 0.12);
+    }
+
+    .panel-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .problem-panel .panel-badge,
+    .solution-panel .panel-badge {
+      margin-bottom: 0;
+    }
+
+    .panel-badge.red {
+      background: rgba(235, 87, 87, 0.15);
+      color: #ff8080;
+      border: 1px solid rgba(235, 87, 87, 0.3);
+    }
+
+    .panel-badge.purple {
+      background: rgba(128, 85, 255, 0.18);
+      color: #baa4ff;
+      border: 1px solid rgba(128, 85, 255, 0.35);
+    }
+
+    .panel-items-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .problem-visual-card {
+      position: relative;
+      display: block;
+      width: min(100%, 50vh);
+      height: auto;
+      aspect-ratio: 16 / 9;
+      align-self: center;
+      flex: 0 0 auto;
+      overflow: hidden;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      background: rgba(12, 9, 20, 0.8);
+      cursor: zoom-in;
+      text-align: left;
+    }
+
+    .problem-visual-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .problem-visual-card:focus-visible {
+      outline: 2px solid #baa4ff;
+      outline-offset: 3px;
+    }
+
+    .list-row-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      font-size: 12px;
+      color: #d6d0e0;
+      line-height: 1.5;
+    }
+
+    .list-row-item .icon-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    .problem-panel .icon-box {
+      background: rgba(235, 87, 87, 0.15);
+      color: #ff8080;
+    }
+
+    .solution-panel .icon-box {
+      background: rgba(128, 85, 255, 0.2);
+      color: #caa8ff;
+    }
+
+    /* ==========================================================================
+       SLIDE 04: USER RESEARCH
+       ========================================================================== */
+    .research-grid-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+      height: auto;
+    }
+
+    .research-left-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .flow-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .flow-step-box {
+      position: relative;
+      overflow: hidden;
+      padding: 12px 14px;
+      min-height: 76px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, rgba(28, 22, 42, 0.9), rgba(14, 12, 20, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.025);
+      transition: border-color 0.25s var(--ease-apple),
+        background 0.25s var(--ease-apple),
+        transform 0.25s var(--ease-apple),
+        box-shadow 0.25s var(--ease-apple);
+    }
+
+    .flow-step-box:hover {
+      background: linear-gradient(145deg, rgba(128, 85, 255, 0.18), rgba(42, 26, 61, 0.55));
+      border-color: rgba(128, 85, 255, 0.45);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(128, 85, 255, 0.12);
+    }
+
+    .flow-step-box .step-index {
+      display: grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+      font-size: 17px;
+      color: #d7c7ff;
+      background: rgba(128, 85, 255, 0.18);
+      border: 1px solid rgba(128, 85, 255, 0.25);
+      box-shadow: 0 4px 12px rgba(128, 85, 255, 0.12);
+    }
+
+    .flow-step-box .step-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .research-motion-visual {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+      min-height: 162px;
+      padding: 20px 14px;
+      overflow: visible;
+      isolation: isolate;
+    }
+
+    .research-motion-visual::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      top: 45px;
+      left: 18%;
+      right: 18%;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(128, 85, 255, 0.12), #a778ff, rgba(128, 85, 255, 0.12));
+      box-shadow: 0 0 14px rgba(128, 85, 255, 0.65);
+      animation: researchLineGlow 3s ease-in-out infinite;
+    }
+
+    .research-motion-visual::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      top: 40px;
+      left: 18%;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #e4d7ff;
+      box-shadow: 0 0 14px 4px rgba(160, 115, 255, 0.75);
+      animation: researchSignalTravel 5s ease-in-out infinite;
+    }
+
+    .research-motion-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 9px;
+      color: #d7c7ff;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .research-motion-icon {
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      border: 1px solid rgba(186, 160, 255, 0.48);
+      background: linear-gradient(145deg, rgba(128, 85, 255, 0.28), rgba(42, 26, 61, 0.72));
+      box-shadow: 0 0 22px rgba(128, 85, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      font-family: "Apple Color Emoji", "Segoe UI Emoji", sans-serif;
+      font-size: 24px;
+      animation: researchNodeFloat 3.2s ease-in-out infinite;
+    }
+
+    .research-motion-node:nth-child(2) .research-motion-icon {
+      animation-delay: -1.05s;
+    }
+
+    .research-motion-node:nth-child(3) .research-motion-icon {
+      animation-delay: -2.1s;
+    }
+
+    @keyframes researchLineGlow {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes researchSignalTravel {
+      0% { left: 18%; opacity: 0; }
+      10%, 90% { opacity: 1; }
+      100% { left: 82%; opacity: 0; }
+    }
+
+    @keyframes researchNodeFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .findings-card-panel {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 22px;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(128, 85, 255, .16), transparent 34%),
+        linear-gradient(145deg, rgba(20, 15, 31, .94), rgba(9, 8, 14, .98));
+      border-color: rgba(166, 132, 229, .26);
+    }
+
+    .findings-card-panel::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      top: -54px;
+      right: -40px;
+      width: 170px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(180, 145, 255, .15);
+      border-radius: 50%;
+      box-shadow: 0 0 0 16px rgba(180, 145, 255, .025), 0 0 0 34px rgba(180, 145, 255, .018);
+      pointer-events: none;
+    }
+
+    .findings-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .findings-header-copy {
+      min-width: 0;
+    }
+
+    .findings-card-panel h3 {
+      margin: 0;
+      font-size: clamp(18px, 2vw, 21px);
+      color: #fff;
+    }
+
+    .findings-header-visual {
+      flex: 0 0 auto;
+      width: 58px;
+      height: 58px;
+      color: #b99aff;
+      filter: drop-shadow(0 0 10px rgba(128, 85, 255, .34));
+    }
+
+    .findings-header-visual svg,
+    .finding-icon svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.5;
+    }
+
+    .findings-list {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .finding-item-row {
+      display: grid;
+      flex: 1 1 0;
+      grid-template-columns: 32px minmax(0, 1fr) 22px;
+      gap: 12px;
+      align-items: center;
+      min-height: 56px;
+      padding: 8px 11px;
+      border: 1px solid rgba(197, 165, 255, .11);
+      border-radius: 11px;
+      background: linear-gradient(110deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .015));
+      color: #cfcad6;
+      transition: border-color var(--speed-fast) var(--ease-apple),
+        background var(--speed-fast) var(--ease-apple),
+        transform var(--speed-fast) var(--ease-apple),
+        box-shadow var(--speed-fast) var(--ease-apple);
+    }
+
+    .finding-item-row:hover {
+      background: linear-gradient(110deg, rgba(128, 85, 255, .14), rgba(128, 85, 255, .045));
+      border-color: rgba(164, 125, 255, .42);
+      transform: translateX(3px);
+      box-shadow: 0 8px 24px rgba(128, 85, 255, .12);
+    }
+
+    .finding-item-row .num-badge {
+      width: 30px;
+      height: 30px;
+      border: 1px solid rgba(169, 135, 255, .22);
+      border-radius: 9px;
+      background: linear-gradient(145deg, rgba(128, 85, 255, .24), rgba(128, 85, 255, .09));
+      color: #c7b1ff;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--font-secondary);
+      box-shadow: inset 0 0 12px rgba(128, 85, 255, .12);
+    }
+
+    .finding-copy {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .finding-copy strong {
+      color: #f1ecf8;
+      font-size: 11.5px;
+      font-weight: 650;
+    }
+
+    .finding-copy span {
+      color: #aaa3b6;
+    }
+
+    .finding-icon {
+      width: 21px;
+      height: 21px;
+      color: #a992d1;
+      opacity: .76;
+      transition: color 240ms ease, opacity 240ms ease, transform 240ms ease;
+    }
+
+    .finding-item-row:hover .finding-icon {
+      color: #d5c2ff;
+      opacity: 1;
+      transform: scale(1.08);
+    }
+
+    /* ==========================================================================
+       SLIDE 05: USER PERSONAS & EMPATHY MAP
+       ========================================================================== */
+    .persona-interactive-deck {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      height: calc(100% - 40px);
+    }
+
+    .persona-cards-container {
+      position: relative;
+      flex: 1;
+    }
+
+    .persona-view-card {
+      display: none;
+      height: 100%;
+      grid-template-columns: 310px 1fr;
+      gap: 26px;
+      padding: 26px;
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+    }
+
+    .persona-view-card.active {
+      display: grid;
+      animation: fadeIn 0.4s var(--ease-apple);
+    }
+
+    .persona-profile-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .persona-avatar-box {
+      width: 100%;
+      height: 210px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #151120;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+    }
+
+    .persona-avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .persona-quote-callout {
+      font-style: italic;
+      font-size: 13px;
+      color: #ded5ed;
+      border-left: 3px solid var(--electric-purple);
+      padding-left: 12px;
+      line-height: 1.5;
+    }
+
+    .persona-details-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      justify-content: space-between;
+    }
+
+    .persona-header-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 10px;
+    }
+
+    .persona-name-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .persona-submeta {
+      font-family: var(--font-secondary);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .persona-quad-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .persona-quad-block {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .persona-quad-block h4 {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .persona-quad-block.goals h4 {
+      color: #82e0aa;
+    }
+
+    .persona-quad-block.pains h4 {
+      color: #ff8080;
+    }
+
+    .persona-quad-block.expectations h4 {
+      color: #85c1e9;
+    }
+
+    .persona-quad-block.empathy h4 {
+      color: #f8c471;
+    }
+
+    .persona-quad-block ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .persona-quad-block ul li {
+      font-size: 11.5px;
+      color: #ccc6d6;
+      line-height: 1.45;
+    }
+
+    .empathy-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .empathy-pill {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 10.5px;
+    }
+
+    .empathy-pill strong {
+      display: block;
+      color: #baa4ff;
+      margin-bottom: 2px;
+      font-size: 9.5px;
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       SLIDE 06: DESIGN PROCESS, IA & TASK FLOW
+       ========================================================================== */
+    .slide-06-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      height: calc(100% - 46px);
+    }
+
+    .process-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .card-top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+    }
+
+    .diamond-interactive-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .diamond-stage-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 14px 10px;
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.03);
+      color: #fff;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-apple);
+    }
+
+    .diamond-stage-btn .stage-phase {
+      font-family: var(--font-secondary);
+      font-size: 9.5px;
+      color: var(--electric-purple);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .diamond-stage-btn .stage-name {
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .diamond-stage-btn:hover,
+    .diamond-stage-btn.active {
+      background: rgba(128, 85, 255, 0.18);
+      border-color: #baa0ff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(128, 85, 255, 0.25);
+    }
+
+    .stage-description-panel {
+      display: flex;
+      align-items: center;
+      min-height: 54px;
+      padding: 12px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.02);
+      color: #cec7d8;
+      font-size: 12.5px;
+    }
+
+    .ia-visual-stage {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      height: clamp(240px, 40vh, 350px);
+      min-width: 0;
+      align-self: center;
+    }
+
+    .ia-visual-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .task-flow-card {
+      grid-column: span 2;
+      padding: 20px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flowchart-chain {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 10px;
+      position: relative;
+    }
+
+    .flow-node-btn {
+      min-width: 105px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      background: #08060d;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-apple);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .flow-node-btn:hover,
+    .flow-node-btn.active {
+      border-color: #baa0ff;
+      background: rgba(128, 85, 255, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(128, 85, 255, 0.35);
+    }
+
+    .flow-connector-line {
+      flex: 1;
+      position: relative;
+      min-width: 16px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .flow-connector-line::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-top: 3px solid transparent;
+      border-bottom: 3px solid transparent;
+      border-left: 6px solid #fff;
+    }
+
+    /* ==========================================================================
+       SLIDE 07: WIREFRAMES & VISUAL DESIGN
+       ========================================================================== */
+    .wire-evolution-grid {
+      display: grid;
+      grid-template-columns: 0.75fr 1.25fr;
+      gap: 26px;
+      align-items: center;
+      height: calc(100% - 46px);
+    }
+
+    .wire-editorial-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .wire-step-card {
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+    }
+
+    .wire-step-card h3 {
+      font-size: 14.5px;
+      color: #fff;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wire-step-card p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .wire-gallery-triad {
+      display: grid;
+      grid-template-columns: 1.48fr 0.5fr 0.5fr;
+      gap: 14px;
+      height: auto;
+      aspect-ratio: 2.58;
+    }
+
+    .wire-art-panel {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--card-border);
+      background: #08060c;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+      transition: transform 0.3s var(--ease-apple), border-color 0.3s var(--ease-apple);
+      cursor: pointer;
+    }
+
+    .wire-art-panel:hover {
+      transform: translateY(-4px) scale(1.01);
+      border-color: rgba(155, 81, 224, 0.4);
+    }
+
+    .wire-art-panel img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .wire-floating-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(5, 5, 5, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-secondary);
+      font-size: 10px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 0.05em;
+    }
+
+    /* ==========================================================================
+       SLIDE 08: DESIGN SYSTEM & UX ACCESSIBILITY
+       ========================================================================== */
+    .design-system-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      height: auto;
+      margin-top: 12px;
+    }
+
+    #slide-8 .slide-content-wrap {
+      height: auto;
+      min-height: 100%;
+      justify-content: flex-start;
+    }
+
+    .laws-compact-container {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .laws-compact-header {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #baa4ff;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .laws-compact-chips {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .law-chip {
+      background: rgba(128, 85, 255, 0.08);
+      border: 1px solid rgba(128, 85, 255, 0.2);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 12px;
+      color: #e2d9f3;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: all 0.2s var(--ease-apple);
+    }
+
+    .law-chip:hover {
+      background: rgba(128, 85, 255, 0.18);
+      border-color: rgba(128, 85, 255, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .law-chip strong {
+      color: #baa4ff;
+      font-size: 13px;
+    }
+
+    .law-chip span {
+      line-height: 1.45;
+    }
+
+    .design-showcase-column {
+      width: 100%;
+    }
+
+    .design-image-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: center;
+      gap: 28px;
+    }
+
+    .design-card-img {
+      width: 100%;
+      height: clamp(400px, 65vh, 600px);
+      object-fit: contain;
+      display: block;
+      cursor: zoom-in;
+      transition: transform 0.25s var(--ease-apple);
+    }
+
+    .design-card-img:hover {
+      transform: scale(1.02);
+    }
+
+        /* ======================================================================
+       SLIDE 09: FINAL UI SHOWCASE
+       ====================================================================== */
+    #slide-9 .slide-content-wrap {
+      width: min(100%, 1120px);
+      height: auto;
+      min-height: 100%;
+      justify-content: center;
+      padding: 18px 24px;
+    }
+
+    .carousel-showcase-wrap {
+      width: min(100%, 960px);
+      margin: 0 auto;
+    }
+
+    .coverflow-viewport {
+      position: relative;
+      height: clamp(360px, 52vh, 520px);
+      overflow: hidden;
+      perspective: 1500px;
+      isolation: isolate;
+    }
+
+    .phone-stage-deck {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+    }
+
+    .phone-stage-deck.is-sliding-next {
+      animation: carousel-slide-next 420ms cubic-bezier(.22, .72, .24, 1) both;
+    }
+
+    .phone-stage-deck.is-sliding-prev {
+      animation: carousel-slide-prev 420ms cubic-bezier(.22, .72, .24, 1) both;
+    }
+
+    @keyframes carousel-slide-next {
+      from { transform: translateX(34px); opacity: .78; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    @keyframes carousel-slide-prev {
+      from { transform: translateX(-34px); opacity: .78; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    .coverflow-phone {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: clamp(185px, 20vw, 245px);
+      height: clamp(350px, 48vh, 460px);
+      padding: 0;
+      overflow: visible;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      cursor: pointer;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(.62);
+      transition: transform 450ms var(--ease-apple), opacity 450ms var(--ease-apple), box-shadow 300ms ease, filter 300ms ease;
+      backface-visibility: hidden;
+    }
+
+    .coverflow-phone img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .coverflow-phone:focus-visible,
+    .carousel-arrow-btn:focus-visible,
+    .carousel-dot:focus-visible {
+      outline: 2px solid #c9a9ff;
+      outline-offset: 4px;
+    }
+
+    .coverflow-phone.is-center {
+      z-index: 4;
+      opacity: 1;
+      cursor: default;
+      transform: translate(-50%, -50%) scale(1) rotateY(0);
+      box-shadow: none;
+    }
+
+    .coverflow-phone.is-left {
+      z-index: 3;
+      opacity: .68;
+      transform: translate(calc(-50% - 190px), -50%) scale(.78) rotateY(26deg);
+    }
+
+    .coverflow-phone.is-right {
+      z-index: 3;
+      opacity: .68;
+      transform: translate(calc(-50% + 190px), -50%) scale(.78) rotateY(-26deg);
+    }
+
+    .coverflow-phone.is-far-left {
+      z-index: 2;
+      opacity: .28;
+      transform: translate(calc(-50% - 330px), -50%) scale(.62) rotateY(34deg);
+    }
+
+    .coverflow-phone.is-far-right {
+      z-index: 2;
+      opacity: .28;
+      transform: translate(calc(-50% + 330px), -50%) scale(.62) rotateY(-34deg);
+    }
+
+    .carousel-arrow-btn {
+      position: absolute;
+      top: 50%;
+      z-index: 6;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      color: #e8ddff;
+      border: 1px solid rgba(179, 145, 255, .26);
+      border-radius: 50%;
+      background: rgba(15, 10, 25, .78);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, .35);
+      cursor: pointer;
+      transform: translateY(-50%);
+      transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+
+    .carousel-arrow-btn:hover {
+      border-color: rgba(190, 156, 255, .65);
+      background: rgba(95, 55, 155, .72);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .carousel-arrow-btn.prev-btn { left: 8px; }
+    .carousel-arrow-btn.next-btn { right: 8px; }
+
+    .carousel-meta-footer {
+      display: grid;
+      justify-items: center;
+      gap: 5px;
+      margin: 6px auto 0;
+      text-align: center;
+    }
+
+    .screen-index-badge {
+      color: #bda2ff;
+      font-family: var(--font-secondary);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .15em;
+    }
+
+    .screen-title-text {
+      color: #fff;
+      font-size: clamp(16px, 1.8vw, 20px);
+      font-weight: 700;
+    }
+
+    .screen-desc-text {
+      max-width: 560px;
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .carousel-dots-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 3px;
+    }
+
+    .carousel-dot {
+      width: 6px;
+      height: 6px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(201, 185, 225, .35);
+      cursor: pointer;
+      transition: width 180ms ease, background 180ms ease;
+    }
+
+    .carousel-dot.is-active {
+      width: 19px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #9a6cff, #db76c1);
+    }
+
+    /* ======================================================================
+       SLIDE 10: PROJECT IMPACT
+       ====================================================================== */
+    #slide-10 .slide-content-wrap {
+      width: min(100%, 1120px);
+      height: auto;
+      min-height: 100%;
+      justify-content: center;
+      padding: 20px 24px;
+    }
+
+    .impact-section {
+      width: min(100%, 900px);
+      flex: 0 0 auto;
+      margin: 0 auto;
+      padding: clamp(24px, 4vw, 48px);
+      overflow: hidden;
+      border: 1px solid rgba(187, 157, 255, .16);
+      border-radius: 28px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(128, 85, 255, .12), transparent 58%),
+        linear-gradient(145deg, rgba(20, 15, 31, .96), rgba(8, 7, 13, .98));
+      box-shadow: 0 28px 80px rgba(0, 0, 0, .34), inset 0 1px rgba(255, 255, 255, .035);
+      text-align: center;
+    }
+
+    .impact-header {
+      margin-bottom: clamp(24px, 4vh, 38px);
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 650ms var(--ease-apple), transform 650ms var(--ease-apple);
+    }
+
+    .impact-heading {
+      color: #f7f3ff;
+      font-size: clamp(30px, 4vw, 42px);
+      font-weight: 700;
+      letter-spacing: -.045em;
+      line-height: 1.1;
+      text-shadow: 0 4px 24px rgba(152, 108, 255, .2);
+    }
+
+    .impact-subtitle {
+      margin-top: 10px;
+      color: #b9afc9;
+      font-family: var(--font-secondary);
+      font-size: clamp(11px, 1.4vw, 13px);
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(12px, 2vw, 20px);
+      text-align: left;
+    }
+
+    .impact-card {
+      min-width: 0;
+      min-height: 158px;
+      padding: clamp(18px, 2.4vw, 26px);
+      border: 1px solid rgba(196, 177, 229, .12);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .015));
+      box-shadow: inset 0 1px rgba(255, 255, 255, .025);
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 600ms var(--ease-apple),
+        transform 600ms var(--ease-apple),
+        border-color 260ms ease,
+        background-color 260ms ease,
+        box-shadow 260ms ease;
+      transition-delay: calc(var(--card-order) * 110ms);
+    }
+
+    .impact-value {
+      display: flex;
+      align-items: baseline;
+      gap: .08em;
+      color: #cfb8ff;
+      font-size: clamp(36px, 5vw, 54px);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -.045em;
+      line-height: 1.05;
+      text-shadow: 0 0 24px rgba(176, 137, 255, .3);
+    }
+
+    .impact-count {
+      background: linear-gradient(105deg, #f1e8ff 8%, #c7a6ff 56%, #a777f2);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .impact-suffix {
+      color: #c8b3ee;
+      font-size: .48em;
+      font-weight: 500;
+      letter-spacing: -.01em;
+    }
+
+    .impact-title {
+      margin-top: 12px;
+      color: #f7f5fb;
+      font-size: clamp(14px, 1.7vw, 17px);
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .impact-description {
+      margin-top: 5px;
+      color: #aaa2b7;
+      font-size: clamp(11px, 1.3vw, 13px);
+      line-height: 1.5;
+    }
+
+    .impact-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      margin-top: clamp(22px, 3vw, 30px);
+      color: #a9a0b7;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    .impact-divider {
+      height: 1px;
+      margin-top: 18px;
+      transform: scaleX(0);
+      transform-origin: left center;
+      background: linear-gradient(90deg, rgba(171, 126, 255, .8), rgba(171, 126, 255, .08));
+      transition: transform 900ms var(--ease-apple);
+    }
+
+    .impact-section.is-visible .impact-header,
+    .impact-section.is-visible .impact-card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .impact-section.is-visible .impact-divider {
+      transform: scaleX(1);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .impact-card:hover {
+        border-color: rgba(196, 177, 229, .34);
+        background-color: rgba(128, 85, 255, .035);
+        box-shadow: 0 14px 34px rgba(35, 18, 68, .28), inset 0 1px rgba(255, 255, 255, .04);
+        transform: translateY(-3px);
+        transition-delay: 0ms;
+      }
+
+      .impact-card:hover .impact-value {
+        text-shadow: 0 0 30px rgba(176, 137, 255, .46);
+      }
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 768px) {
+      #slide-10 .slide-content-wrap {
+        padding: 10px 0;
+      }
+
+      .impact-section {
+        padding: clamp(20px, 5vw, 32px);
+        border-radius: 22px;
+      }
+
+      .impact-card {
+        min-height: 144px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .impact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .impact-card {
+        min-height: 0;
+        padding: 12px 16px;
+      }
+
+      .impact-header {
+        margin-bottom: 16px;
+      }
+
+      .impact-grid {
+        gap: 10px;
+      }
+
+      .impact-value {
+        font-size: clamp(34px, 9vw, 40px);
+      }
+
+      .impact-title {
+        margin-top: 8px;
+      }
+
+      .impact-footer {
+        gap: 4px;
+        margin-top: 14px;
+      }
+
+      .impact-divider {
+        margin-top: 12px;
+      }
+
+    }
+/* ==========================================================================
+       SLIDE 11: THANK YOU
+       ========================================================================== */
+    #slide-11 .slide-content-wrap {
+      height: auto;
+      min-height: 100%;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .thankyou-panel {
+      position: relative;
+      width: min(100%, 900px);
+      padding: clamp(32px, 6vw, 72px);
+      overflow: hidden;
+      border: 1px solid rgba(168, 126, 238, 0.24);
+      border-radius: 24px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(121, 71, 204, 0.2), transparent 60%),
+        linear-gradient(145deg, rgba(22, 16, 34, 0.82), rgba(5, 4, 9, 0.94));
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), 0 0 42px rgba(128, 85, 255, 0.11);
+      text-align: center;
+    }
+
+    .thankyou-title {
+      margin: 14px 0;
+      color: #fff;
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      line-height: 0.95;
+    }
+
+    .thankyou-title span {
+      background: linear-gradient(100deg, #c3a2ff, #aa70ff 55%, #ec88c9);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .thankyou-promise {
+      margin: 0 auto 28px;
+      color: #e3dbea;
+      font-size: clamp(15px, 2vw, 21px);
+      line-height: 1.5;
+    }
+
+    .thankyou-rule {
+      width: 72px;
+      height: 1px;
+      margin: 0 auto 22px;
+      background: linear-gradient(90deg, transparent, #b27bff, transparent);
+    }
+
+    .thankyou-byline {
+      color: #d8d0e1;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .thankyou-byline strong {
+      color: #fff;
+    }
+
+    .thankyou-connect {
+      margin: 22px 0 14px;
+      color: #c9b2ff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .thankyou-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+      color: #b9adca;
+      font-size: 12px;
+    }
+
+    .thankyou-links a {
+      color: #d7c6f4;
+      text-decoration: none;
+      transition: color 0.25s var(--ease-apple);
+    }
+
+    .thankyou-links a:hover {
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       SPEAKER NOTES MODAL / DRAWER
+       ========================================================================== */
+    .speaker-notes-drawer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(12, 9, 20, 0.95);
+      border-top: 1px solid rgba(155, 81, 224, 0.3);
+      backdrop-filter: blur(24px);
+      z-index: 120;
+      padding: 24px 6vw;
+      transform: translateY(100%);
+      transition: transform 0.4s var(--ease-apple);
+      box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .speaker-notes-drawer.open {
+      transform: translateY(0);
+    }
+
+    .notes-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .notes-header h4 {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #caa8ff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .close-notes-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 18px;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .close-notes-btn:hover {
+      color: #fff;
+    }
+
+    .notes-body-text {
+      font-size: 13px;
+      color: #d6d0e0;
+      line-height: 1.6;
+      max-width: 900px;
+    }
+
+    /* ==========================================================================
+       LIGHTBOX MODAL FOR EXPANDABLE ORIGINAL ASSETS
+       ========================================================================== */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(4, 2, 8, 0.92);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 4vw;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease-apple);
+    }
+
+    .lightbox-modal.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lightbox-content-box {
+      position: relative;
+      max-width: 92vw;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.9), 0 0 60px rgba(128, 85, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #000;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 76vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .lightbox-caption-bar {
+      width: 100%;
+      padding: 12px 20px;
+      background: rgba(14, 10, 24, 0.95);
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-secondary);
+      font-size: 13px;
+      color: #d6d0e0;
+    }
+
+    .close-lightbox-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(18, 14, 28, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(12px);
+      transition: all 0.2s var(--ease-apple);
+      z-index: 10;
+    }
+
+    .close-lightbox-btn:hover {
+      background: var(--electric-purple);
+      transform: scale(1.08);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1080px) {
+      #slide-3 .slide-content-wrap,
+      #slide-4 .slide-content-wrap,
+      #slide-7 .slide-content-wrap,
+      #slide-8 .slide-content-wrap,
+      #slide-9 .slide-content-wrap {
+        height: auto;
+        min-height: 100%;
+        justify-content: flex-start;
+      }
+
+      .coverflow-viewport {
+        height: clamp(360px, 52vh, 450px);
+      }
+
+      .coverflow-phone {
+        width: clamp(175px, 21vw, 210px);
+        height: clamp(340px, 44vh, 410px);
+      }
+
+      .coverflow-phone.is-left {
+        transform: translate(calc(-50% - 155px), -50%) scale(.75) rotateY(26deg);
+      }
+
+      .coverflow-phone.is-right {
+        transform: translate(calc(-50% + 155px), -50%) scale(.75) rotateY(-26deg);
+      }
+
+      .coverflow-phone.is-far-left {
+        transform: translate(calc(-50% - 275px), -50%) scale(.58) rotateY(34deg);
+      }
+
+      .coverflow-phone.is-far-right {
+        transform: translate(calc(-50% + 275px), -50%) scale(.58) rotateY(-34deg);
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr;
+        position: relative;
+      }
+
+      .hero-visual-col {
+        display: flex;
+        position: absolute;
+        top: 50%;
+        right: 0;
+        width: min(48vw, 460px);
+        height: 54vh;
+        transform: translateY(-50%);
+        opacity: .20;
+        pointer-events: none;
+      }
+
+      .overview-layout {
+        height: auto;
+      }
+
+      .overview-grid-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .overview-mini-card {
+        grid-column: auto;
+      }
+
+      .overview-mini-card:nth-child(4),
+      .overview-mini-card:nth-child(5) {
+        grid-column: auto;
+      }
+
+      .overview-mini-card:last-child {
+        grid-column: 1 / -1;
+        width: calc(50% - 7px);
+        justify-self: center;
+      }
+
+      .problem-solution-grid {
+        grid-template-columns: 1fr;
+        height: auto;
+        gap: 18px;
+      }
+
+      .panel-items-list {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .design-showcase-column {
+        height: auto;
+      }
+
+      .research-grid-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .persona-view-card {
+        grid-template-columns: 1fr;
+      }
+
+      .persona-avatar-box {
+        height: 160px;
+      }
+
+      .slide-06-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .task-flow-card {
+        grid-column: span 1;
+      }
+
+      .flowchart-chain {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .wire-evolution-grid {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .wire-gallery-triad {
+        grid-template-columns: 1fr;
+        height: auto;
+        aspect-ratio: auto;
+      }
+
+      .wire-art-panel {
+        height: auto;
+        aspect-ratio: 855 / 578;
+      }
+
+      .wire-art-panel:nth-child(2) {
+        aspect-ratio: 290 / 576;
+        max-height: 360px;
+      }
+
+      .wire-art-panel:nth-child(3) {
+        aspect-ratio: 388 / 776;
+        max-height: 360px;
+      }
+
+      .design-system-grid {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .design-showcase-column {
+        height: auto;
+      }
+
+      .design-image-cards-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        align-items: start;
+        height: auto;
+        min-height: 0;
+      }
+
+    }
+
+    @media (max-width: 768px) {
+      .slide {
+        padding: 76px 18px 65px;
+      }
+
+      .design-card-img {
+        height: auto;
+      }
+
+      .header-bar {
+        left: 18px;
+        right: 18px;
+        top: 16px;
+      }
+
+      .utility-btn.keyboard-help {
+        display: none;
+      }
+
+      h1.display-title {
+        font-size: 30px;
+      }
+
+      h2.slide-heading {
+        font-size: 19px;
+      }
+
+      .hero-visual-col {
+        right: -5vw;
+        width: 58vw;
+        height: 42vh;
+        opacity: .14;
+      }
+
+      .overview-mini-card {
+        min-height: 140px;
+        padding: 14px;
+      }
+
+      .panel-box {
+        padding: 16px;
+      }
+
+      .persona-quad-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .coverflow-viewport {
+        height: 390px;
+      }
+
+      .coverflow-phone {
+        width: 180px;
+        height: 360px;
+      }
+
+      .coverflow-phone.is-far-left,
+      .coverflow-phone.is-far-right {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .coverflow-phone.is-left {
+        transform: translate(calc(-50% - 128px), -50%) scale(.72) rotateY(22deg);
+      }
+
+      .coverflow-phone.is-right {
+        transform: translate(calc(-50% + 128px), -50%) scale(.72) rotateY(-22deg);
+      }
+
+      .carousel-arrow-btn {
+        width: 36px;
+        height: 36px;
+      }
+
+    }
+
+    @media (max-width: 560px) {
+      .overview-grid-cards {
+        grid-template-columns: 1fr;
+      }
+
+      .overview-mini-card:last-child {
+        grid-column: auto;
+        width: auto;
+      }
+
+      #slide-9 .slide-content-wrap {
+        padding: 8px 0 0;
+      }
+
+      .coverflow-viewport {
+        height: 320px;
+      }
+
+      .coverflow-phone {
+        width: 155px;
+        height: 310px;
+      }
+
+      .coverflow-phone.is-left {
+        transform: translate(calc(-50% - 104px), -50%) scale(.68) rotateY(20deg);
+      }
+
+      .coverflow-phone.is-right {
+        transform: translate(calc(-50% + 104px), -50%) scale(.68) rotateY(-20deg);
+      }
+
+      .carousel-arrow-btn.prev-btn { left: 1px; }
+      .carousel-arrow-btn.next-btn { right: 1px; }
+
+      .screen-desc-text {
+        max-width: 290px;
+      }
+
+    }
+
+    #slide-4 .slide-heading {
+      margin-bottom: 26px;
+    }
+
+    #slide-5 .persona-interactive-deck {
+      height: auto;
+    }
+
+    #slide-5 .persona-cards-container {
+      flex: 0 0 auto;
+    }
+
+    #slide-5 .persona-view-card {
+      width: 100%;
+      height: auto;
+    }
+
+    #slide-5 .persona-details-col {
+      justify-content: flex-start;
+      gap: 16px;
+    }
+
+    #slide-6 .process-card {
+      align-self: center;
+      height: auto;
+    }
+
+    @media (max-width: 1080px) {
+      #slide-5 .slide-content-wrap {
+        justify-content: flex-start;
+      }
+
+      #slide-5 .persona-view-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      #slide-5 .persona-view-card > *,
+      #slide-5 .persona-details-col {
+        min-width: 0;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #slide-4 .slide-heading {
+        margin-bottom: 20px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      #slide-5 .empathy-sub-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Deck-wide entrance and interaction polish */
+    .slide.active .slide-content-wrap > :not(.reveal) {
+      animation: slide-content-enter 560ms var(--ease-apple) both;
+    }
+
+    .slide.active .slide-content-wrap > :not(.reveal):nth-child(2) {
+      animation-delay: 70ms;
+    }
+
+    .slide.active .slide-content-wrap > :not(.reveal):nth-child(3) {
+      animation-delay: 140ms;
+    }
+
+    .slide.active .slide-content-wrap > :not(.reveal):nth-child(4) {
+      animation-delay: 210ms;
+    }
+
+    @keyframes slide-content-enter {
+      from {
+        opacity: 0;
+        translate: 0 12px;
+      }
+
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    .slide .problem-visual-card,
+    .slide .persona-view-card,
+    .slide .wire-step-card,
+    .slide .empathy-pill,
+    .slide .thankyou-panel {
+      transition: border-color 280ms var(--ease-apple),
+        box-shadow 280ms var(--ease-apple),
+        background-color 280ms var(--ease-apple),
+        translate 280ms var(--ease-apple);
+    }
+
+    .slide .persona-avatar-box img {
+      transition: transform 420ms var(--ease-apple);
+    }
+
+    .slide .problem-visual-card img,
+    .slide .ia-visual-image {
+      transition: filter 280ms var(--ease-apple);
+    }
+
+    .slide .research-motion-icon {
+      transition: scale 280ms var(--ease-apple), filter 280ms var(--ease-apple);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .slide .glass-card:hover {
+        translate: 0 -3px;
+      }
+
+      .slide .problem-visual-card:hover,
+      .slide .persona-view-card.active:hover,
+      .slide .wire-step-card:hover,
+      .slide .empathy-pill:hover,
+      .slide .thankyou-panel:hover {
+        border-color: rgba(190, 156, 255, .62);
+        box-shadow: 0 16px 34px rgba(128, 85, 255, .16);
+        translate: 0 -3px;
+      }
+
+      .slide .persona-avatar-box:hover img {
+        transform: scale(1.035);
+      }
+
+      .slide .problem-visual-card:hover img {
+        filter: brightness(1.06);
+      }
+
+      .slide .ia-visual-stage:hover .ia-visual-image {
+        filter: drop-shadow(0 0 18px rgba(155, 110, 255, .24));
+      }
+
+      .slide .research-motion-node:hover .research-motion-icon {
+        scale: 1.07;
+        filter: brightness(1.12) drop-shadow(0 0 10px rgba(155, 110, 255, .45));
+      }
+
+      .slide .coverflow-phone:hover {
+        filter: drop-shadow(0 0 18px rgba(155, 110, 255, .28));
+      }
+
+      .slide .thankyou-links a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+    }
+
+    /* Accessibility: Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Ambient Dynamic Lighting & Grid Elements -->
+  <div class="ambient-mesh" id="ambientMesh"></div>
+  <div class="noise-overlay"></div>
+  <div class="grid-lines"></div>
+
+  <!-- Top Progress Bar -->
+  <div class="top-progress-track">
+    <div class="top-progress-fill" id="topProgress"></div>
+  </div>
+
+  <!-- Header Navigation Bar -->
+  <header class="header-bar">
+    <div class="slide-badge-counter" id="slideBadgeCounter" aria-live="polite">
+      SLIDE <span class="current" id="currentSlideNum">01</span> / <span id="totalSlidesNum">10</span>
+    </div>
+
+    <div class="top-actions">
+      <button class="utility-btn keyboard-help" id="notesToggleBtn" aria-label="Toggle speaker notes">
+        <span>Notes</span> <kbd>N</kbd>
+      </button>
+      <button class="utility-btn" id="fullscreenToggleBtn" aria-label="Toggle fullscreen mode">
+        <span>Fullscreen</span> <kbd>F</kbd>
+      </button>
+    </div>
+  </header>
+
+  <!-- Slide Deck Main Viewport -->
+  <div class="app-viewport">
+    <main class="slides-container" id="slidesDeck" aria-live="polite">
+
+      <!-- ======================================================================
+           SLIDE 01: HERO / INTRODUCTION
+           ====================================================================== -->
+      <section class="slide active" id="slide-1" data-title="Hero / Introduction"
+        data-notes="Opening hook: Introduce Noctra as a cinematic, AI-powered platform solving streaming chaos. Highlight Sabreen Banu's role as UI/UX designer.">
+        <div class="slide-content-wrap">
+          <div class="hero-grid">
+            <div class="hero-info">
+              <div class="eyebrow-tag reveal delay-1">UI/UX Case Study · Product Launch</div>
+              <h1 class="display-title reveal delay-2">
+                <span class="text-gradient">NOCTRA</span>
+              </h1>
+              <div class="hero-tagline reveal delay-3">
+                All Your OTTs. <span class="text-gradient-purple">One Smart Experience.</span>
+              </div>
+              <div class="hero-pill-row reveal delay-4">
+                <span class="hero-pill">OTT Content Discovery</span>
+                <span class="hero-pill">AI Recommendations</span>
+                <span class="hero-pill">Subscription Tracker</span>
+                <span class="hero-pill">Unified Watchlist</span>
+                <span class="hero-pill">Watch Together</span>
+              </div>
+              <p class="lead-text reveal delay-4" style="margin-bottom: 24px;">
+                Noctra is a next-generation entertainment management platform that aggregates fragmented streaming
+                platforms into a centralized, effortless discovery experience.
+              </p>
+              <div class="hero-designer-signature reveal delay-5">
+                <div>Designed by <strong>Sabreen Banu.A</strong> · UI/UX Designer</div>
+              </div>
+            </div>
+
+            <div class="hero-visual-col reveal delay-2">
+              <div class="hero-rings"></div>
+              <div class="hero-orb"></div>
+              <div class="hero-showcase" aria-label="Noctra app screens">
+                <img class="hero-showcase-img" src="assets/noctra-hero-transparent.png"
+                  alt="Three Noctra app screens showing the home dashboard, OTT discovery, and AI assistant">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SLIDE 02: PROJECT OVERVIEW
+           ====================================================================== -->
+      <section class="slide" id="slide-2" data-title="Project Overview"
+        data-notes="Project overview: Entertainment is fragmented across OTT services. My role covered the complete UX and visual design process, with the goal of creating one unified, personalized experience for viewers and families.">
+        <div class="slide-content-wrap">
+          <div class="eyebrow-tag reveal delay-1">02 · Project Overview</div>
+          <h2 class="slide-heading reveal delay-1">
+            One platform for a <span class="text-gradient-purple">simpler OTT experience.</span>
+          </h2>
+          <p class="overview-intro reveal delay-1">
+            <strong>01 · Project Background</strong>
+            Entertainment is spread across multiple OTT platforms, making content discovery and subscription management difficult for users.
+          </p>
+          <div class="overview-layout">
+            <div class="overview-grid-cards reveal delay-2">
+              <button class="overview-mini-card" type="button" aria-pressed="false">
+                <span class="overview-card-topline">
+                  <span class="card-num">02 · MY ROLE</span>
+                  <span class="overview-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.7-3.5 3.2-5.5 7-5.5s6.3 2 7 5.5"/></svg></span>
+                </span>
+                <div><h3>UI/UX Designer</h3>
+                  <p>User research, competitor analysis, information architecture, wireframing, prototyping and visual design.</p></div>
+              </button>
+              <button class="overview-mini-card" type="button" aria-pressed="false">
+                <span class="overview-card-topline">
+                  <span class="card-num">03 · PROJECT GOAL</span>
+                  <span class="overview-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg></span>
+                </span>
+                <div><h3>Unified OTT Experience</h3>
+                  <p>To create a unified OTT experience that simplifies content discovery, personalizes recommendations and makes subscription management effortless.</p></div>
+              </button>
+              <button class="overview-mini-card" type="button" aria-pressed="false">
+                <span class="overview-card-topline">
+                  <span class="card-num">TOOLS USED</span>
+                  <span class="overview-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5 12 3l8 2.5v13L12 21l-8-2.5z"/><path d="m4 5.5 8 3 8-3M12 8.5V21"/></svg></span>
+                </span>
+                <div><h3>Design Toolkit</h3>
+                  <p>Figma · FigJam · ChatGPT · Miro</p></div>
+              </button>
+              <button class="overview-mini-card" type="button" aria-pressed="false">
+                <span class="overview-card-topline">
+                  <span class="card-num">TARGET AUDIENCE</span>
+                  <span class="overview-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3.5 20v-1.5A4.5 4.5 0 0 1 8 14h2a4.5 4.5 0 0 1 4.5 4.5V20M16 5.5a3 3 0 0 1 0 5.8M17 14h1a3 3 0 0 1 3 3v3"/></svg></span>
+                </span>
+                <div><h3>OTT Users &amp; Families</h3>
+                  <p>Working professionals and families managing multiple streaming platforms.</p></div>
+              </button>
+              <button class="overview-mini-card" type="button" aria-pressed="false">
+                <span class="overview-card-topline">
+                  <span class="card-num">PROJECT SCOPE</span>
+                  <span class="overview-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/><circle cx="8" cy="6.5" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="10" cy="17.5" r="1.5"/></svg></span>
+                </span>
+                <div><h3>Connected Features</h3>
+                  <p>Content discovery · AI recommendations · Subscription tracking · Renewal reminders · Unified watchlist · Social viewing</p></div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SLIDE 03: PROBLEM STATEMENT & SOLUTION
+           ====================================================================== -->
+      <section class="slide" id="slide-3" data-title="Problem &amp; Solution"
+        data-notes="The problem: multiple streaming apps fragment discovery, subscriptions, and watchlists. Noctra brings discovery, recommendations, subscription tracking, and shared viewing into one entertainment hub.">
+        <div class="slide-content-wrap">
+          <div class="eyebrow-tag reveal delay-1">03 · Problem Statement &amp; Proposed Solution</div>
+          <h2 class="slide-heading reveal delay-1">
+            Bridging friction with <span class="text-gradient-purple">intelligent simplicity.</span>
+          </h2>
+
+          <div class="problem-solution-grid">
+            <!-- Left: Problem Panel -->
+            <div class="panel-box problem-panel glass-card reveal delay-2">
+              <div class="panel-header" style="display:flex; flex-direction:column; gap:6px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="panel-badge red">The Problem</span>
+                </div>
+                <h3 style="font-size:22px; font-weight:700; color:#fff; margin-bottom:4px;">Entertainment Across Too Many Apps
+                </h3>
+                <p style="font-size:13px; color:var(--text-muted); line-height:1.5;">
+                  Managing multiple OTT platforms makes finding and enjoying content unnecessarily difficult.
+                </p>
+              </div>
+              <button class="problem-visual-card" type="button" data-lightbox="assets/Problem.png"
+                aria-label="Open full-size problem illustration"
+                data-caption="The friction of managing content and subscriptions across multiple OTT apps">
+                <img src="assets/Problem.png" alt="">
+              </button>
+              <div class="panel-items-list">
+                <div class="list-row-item">
+                  <div class="icon-box">01</div>
+                  <div><strong>App Switching:</strong> Jumping between platforms.</div>
+                </div>
+                <div class="list-row-item">
+                  <div class="icon-box">02</div>
+                  <div><strong>Discovery Issues:</strong> Difficulty finding where movies stream.</div>
+                </div>
+                <div class="list-row-item">
+                  <div class="icon-box">03</div>
+                  <div><strong>Missed Renewals:</strong> Forgetting subscription dates.</div>
+                </div>
+                <div class="list-row-item">
+                  <div class="icon-box">04</div>
+                  <div><strong>Scattered Watchlists:</strong> Saved content across different apps.</div>
+                </div>
+                <div class="list-row-item">
+                  <div class="icon-box">05</div>
+                  <div><strong>Irrelevant Suggestions:</strong> Repetitive recommendations.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Solution Panel -->
+            <div class="panel-box solution-panel glass-card reveal delay-4">
+              <div class="panel-header" style="display:flex; flex-direction:column; gap:6px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span class="panel-badge purple">The Solution</span>
+                </div>
+                <h3 style="font-size:22px; font-weight:700; color:#fff; margin-bottom:4px;">Noctra — One Smart Entertainment Hub</h3>
+                <p style="font-size:13px; color:var(--text-muted); line-height:1.5;">
+                  A unified OTT experience designed to make entertainment simpler and smarter.
+                </p>
+              </div>
+              <button class="problem-visual-card" type="button" data-lightbox="assets/Solution (1).png"
+                aria-label="Open full-size Noctra solution illustration"
+                data-caption="Noctra brings viewers into one connected entertainment experience">
+                <img src="assets/Solution (1).png" alt="">
+              </button>
+              <div class="panel-items-list">
+                <div class="list-row-item">
+                  <div class="icon-box">✦</div>
+                  <div><strong>Unified Search:</strong> Discover content across OTTs.</div>
+                </div>
+                <div class="list-row-item">
+                  <div class="icon-box">✦</div>
+                  <div><strong>AI Recommendations:</strong> Find content that matches your interests.</div>
+                </div>
+                <div class="list-row-item">
+                  <div class="icon-box">✦</div>
+                  <div><strong>Smart Tracking:</strong> Manage subscriptions and renewals.</div>
+                </div>
+                <div class="list-row-item">
+                  <div class="icon-box">✦</div>
+                  <div><strong>One Watchlist:</strong> Keep saved content together.</div>
+                </div>
+                <div class="list-row-item">
+                  <div class="icon-box">✦</div>
+                  <div><strong>Watch Together:</strong> Enjoy shared streaming experiences.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SLIDE 04: USER RESEARCH
+           ====================================================================== -->
+      <section class="slide" id="slide-4" data-title="User Research"
+        data-notes="Research process: Explain how qualitative interviews shaped our understanding of subscription fatigue and decision paralysis.">
+        <div class="slide-content-wrap">
+          <div class="eyebrow-tag reveal delay-1">04 · User Research Methodology</div>
+          <h2 class="slide-heading reveal delay-1">
+            Listening with empathy <span class="text-gradient-purple">before drafting solutions.</span>
+          </h2>
+
+          <div class="research-grid-wrap">
+            <div class="research-left-flow reveal delay-2">
+              <div class="flow-steps-grid">
+                <div class="flow-step-box">
+                  <span class="step-index">🎯</span>
+                  <span class="step-title">Research Goal</span>
+                </div>
+                <div class="flow-step-box">
+                  <span class="step-index">👥</span>
+                  <span class="step-title">Target Users</span>
+                </div>
+                <div class="flow-step-box">
+                  <span class="step-index">🎙️</span>
+                  <span class="step-title">Interviews &amp; Survey</span>
+                </div>
+                <div class="flow-step-box">
+                  <span class="step-index">🔎</span>
+                  <span class="step-title">Competitor Analysis</span>
+                </div>
+                <div class="flow-step-box">
+                  <span class="step-index">📊</span>
+                  <span class="step-title">Findings</span>
+                </div>
+                <div class="flow-step-box">
+                  <span class="step-index">⚠️</span>
+                  <span class="step-title">Pain Points</span>
+                </div>
+                <div class="flow-step-box">
+                  <span class="step-index">💡</span>
+                  <span class="step-title">Insights</span>
+                </div>
+                <div class="flow-step-box">
+                  <span class="step-index">✨</span>
+                  <span class="step-title">UX Opportunities</span>
+                </div>
+                <div class="flow-step-box">
+                  <span class="step-index">🎨</span>
+                  <span class="step-title">Design Decisions</span>
+                </div>
+              </div>
+
+              <div class="research-motion-visual" role="img"
+                aria-label="Animated research journey from listening to users, finding patterns, and shaping the user experience">
+                <div class="research-motion-node">
+                  <span class="research-motion-icon" aria-hidden="true">👂</span>
+                  <span>Listen</span>
+                </div>
+                <div class="research-motion-node">
+                  <span class="research-motion-icon" aria-hidden="true">🔍</span>
+                  <span>Find patterns</span>
+                </div>
+                <div class="research-motion-node">
+                  <span class="research-motion-icon" aria-hidden="true">✨</span>
+                  <span>Shape the UX</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Validated Findings -->
+            <div class="findings-card-panel glass-card reveal delay-3">
+            <div class="findings-header">
+              <div class="findings-header-copy">
+                <span class="eyebrow-tag" style="margin-bottom:6px;">Key Qualitative Insights</span>
+                <h3>What Users Actually Told Us</h3>
+              </div>
+              <div class="findings-header-visual" aria-hidden="true">
+                <svg viewBox="0 0 64 64">
+                  <path d="M17 18 29 29M47 18 35 29M17 46l12-11m18 11L35 35" />
+                  <circle cx="32" cy="32" r="8" />
+                  <circle cx="14" cy="15" r="4" />
+                  <circle cx="50" cy="15" r="4" />
+                  <circle cx="14" cy="49" r="4" />
+                  <circle cx="50" cy="49" r="4" />
+                </svg>
+                </div>
+              </div>
+
+            <div class="findings-list">
+              <div class="finding-item-row">
+                <span class="num-badge">01</span>
+                <div class="finding-copy">
+                  <strong>High Platform Fragmentation</strong>
+                  <span>Multiple streaming services before deciding what to watch.</span>
+                </div>
+                <span class="finding-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32"><rect x="4" y="6" width="10" height="10" rx="2" /><rect x="18" y="16" width="10" height="10" rx="2" /><path d="M14 11h3a3 3 0 0 1 3 3v2" /></svg>
+                </span>
+              </div>
+              <div class="finding-item-row">
+                <span class="num-badge">02</span>
+                <div class="finding-copy">
+                  <strong>Search Exhaustion</strong>
+                  <span>Repeated searches across apps make choosing content tiring.</span>
+                </div>
+                <span class="finding-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32"><circle cx="13.5" cy="13.5" r="8" /><path d="m19.5 19.5 7 7M10 13.5h7" /></svg>
+                </span>
+              </div>
+              <div class="finding-item-row">
+                <span class="num-badge">03</span>
+                <div class="finding-copy">
+                  <strong>Forgotten Renewal Dates</strong>
+                  <span>Renewals are easy to miss across multiple services.</span>
+                </div>
+                <span class="finding-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="20" rx="3" /><path d="M10 4v6M22 4v6M5 13h22M11 18h3m4 0h3m-10 5h3" /></svg>
+                </span>
+              </div>
+              <div class="finding-item-row">
+                <span class="num-badge">04</span>
+                <div class="finding-copy">
+                  <strong>Scattered Watchlists</strong>
+                  <span>Saved titles are split between platform-specific lists.</span>
+                </div>
+                <span class="finding-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32"><path d="M8 5h16a2 2 0 0 1 2 2v20l-10-6-10 6V7a2 2 0 0 1 2-2Z" /><path d="M12 11h8" /></svg>
+                </span>
+              </div>
+              <div class="finding-item-row">
+                <span class="num-badge">05</span>
+                <div class="finding-copy">
+                  <strong>Demand for Smart Personalization</strong>
+                  <span>Users want suggestions shaped around their tastes.</span>
+                </div>
+                <span class="finding-icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32"><path d="m16 4 2.8 8.2L27 15l-8.2 2.8L16 26l-2.8-8.2L5 15l8.2-2.8L16 4Z" /><path d="m25 22 1.2 3.3L29.5 26.5l-3.3 1.2L25 31l-1.2-3.3-3.3-1.2 3.3-1.2L25 22Z" /></svg>
+                </span>
+              </div>
+              </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SLIDE 05: USER PERSONAS & EMPATHY MAP
+           ====================================================================== -->
+      <section class="slide" id="slide-5" data-title="Personas &amp; Empathy"
+        data-notes="Persona: Sree, a software professional and single viewer seeking a faster way to discover content.">
+        <div class="slide-content-wrap">
+          <div class="eyebrow-tag reveal delay-1">05 · User Personas &amp; Empathy Mapping</div>
+          <div class="persona-interactive-deck">
+            <div class="persona-cards-container reveal delay-2">
+              <!-- SREE PERSONA -->
+              <div class="persona-view-card active" id="cardPersonaSree">
+                <div class="persona-profile-col">
+                  <div class="persona-avatar-box">
+                    <img src="assets/Sree (1).png" alt="Persona Sree photo">
+                  </div>
+                </div>
+
+                <div class="persona-details-col">
+                  <div class="persona-header-meta">
+                    <div>
+                      <div class="persona-name-title">Sree</div>
+                      <div class="persona-submeta">26 Years · Software Professional · Bengaluru</div>
+                    </div>
+                    <span class="panel-badge purple">Individual Streamer</span>
+                  </div>
+                  <div class="persona-quote-callout">
+                    “I want one place to find movies easily and quickly choose something good to watch after a long
+                    workday.”
+                  </div>
+
+                  <div class="persona-quad-grid">
+                    <div class="persona-quad-block goals">
+                      <h4>🎯 Goals</h4>
+                      <ul>
+                        <li>• Find movies quickly without app switching.</li>
+                        <li>• Receive smart, tailored AI recommendations.</li>
+                        <li>• Maintain one centralized watchlist across all OTTs.</li>
+                      </ul>
+                    </div>
+
+                    <div class="persona-quad-block pains">
+                      <h4>😣 Pain Points</h4>
+                      <ul>
+                        <li>• Constantly switches between 4+ streaming apps.</li>
+                        <li>• Wastes 20+ minutes trying to find where a movie streams.</li>
+                        <li>• Irrelevant, repetitive algorithmic recommendations.</li>
+                      </ul>
+                    </div>
+
+                    <div class="persona-quad-block expectations">
+                      <h4>💭 Expectations</h4>
+                      <ul>
+                        <li>• Clean, intuitive, clutter-free dashboard.</li>
+                        <li>• Natural language AI conversational search.</li>
+                        <li>• Effortless one-click add to unified watchlist.</li>
+                      </ul>
+                    </div>
+
+                    <div class="persona-quad-block empathy">
+                      <h4>🧠 Empathy Snapshot</h4>
+                      <div class="empathy-sub-grid">
+                        <div class="empathy-pill"><strong>Says</strong> “Searching takes too long.”</div>
+                        <div class="empathy-pill"><strong>Thinks</strong> “Is this on Prime or Netflix?”</div>
+                        <div class="empathy-pill"><strong>Does</strong> Opens 3 apps before giving up.</div>
+                        <div class="empathy-pill"><strong>Feels</strong> Decision fatigue and frustration.</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SLIDE 06: DESIGN PROCESS, INFORMATION ARCHITECTURE & TASK FLOW
+           ====================================================================== -->
+      <section class="slide" id="slide-6" data-title="Process &amp; Task Flow"
+        data-notes="Double Diamond framework, research-led information architecture, and the streamlined user task flow from opening the app to streaming.">
+        <div class="slide-content-wrap">
+          <div class="eyebrow-tag reveal delay-1">06 · Design Process &amp; System Architecture</div>
+          <div class="slide-06-grid">
+            <div class="process-card glass-card reveal delay-2">
+              <div>
+                <div class="card-top-header">
+                  <div>
+                    <span class="card-num"
+                      style="font-size:11px; font-weight:700; color:var(--electric-purple);">FRAMEWORK</span>
+                    <h3 style="font-size:18px; font-weight:700; color:#fff;"></h3>
+                  </div>
+                </div>
+                <p style="font-size:12px; color:var(--text-muted);">Click a phase to explore the design decisions at
+                  each stage:</p>
+
+                <div class="diamond-interactive-bar" role="tablist">
+                  <button class="diamond-stage-btn active" data-stage="discover" role="tab" aria-selected="true">
+                    <span class="stage-phase">Phase 01</span>
+                    <span class="stage-name">Discover</span>
+                  </button>
+                  <button class="diamond-stage-btn" data-stage="define" role="tab" aria-selected="false">
+                    <span class="stage-phase">Phase 02</span>
+                    <span class="stage-name">Define</span>
+                  </button>
+                  <button class="diamond-stage-btn" data-stage="develop" role="tab" aria-selected="false">
+                    <span class="stage-phase">Phase 03</span>
+                    <span class="stage-name">Develop</span>
+                  </button>
+                  <button class="diamond-stage-btn" data-stage="deliver" role="tab" aria-selected="false">
+                    <span class="stage-phase">Phase 04</span>
+                    <span class="stage-name">Deliver</span>
+                  </button>
+                </div>
+
+                <div class="stage-description-panel" id="stageDescPanel">
+                  <strong></strong> Conducted qualitative interviews and surveys to map OTT frustration points,
+                  decision paralysis, and recurring renewal confusion.
+                </div>
+              </div>
+            </div>
+
+            <div class="ia-visual-stage reveal delay-3">
+              <img src="assets/research.webp"
+                alt="Five-stage design process: Empathize, Define, Ideate, Prototype and Test"
+                class="ia-visual-image">
+            </div>
+
+            <div class="task-flow-card glass-card reveal delay-4">
+              <div>
+                <div class="card-top-header">
+                  <div>
+                    <span class="card-num"
+                      style="font-size:11px; font-weight:700; color:var(--electric-purple);">OPTIMIZED JOURNEY</span>
+                    <h3 style="font-size:18px; font-weight:700; color:#fff;">Primary User Task Flow</h3>
+                  </div>
+                  <button class="utility-btn" data-lightbox="assets/user flow.png"
+                    data-caption="Noctra Complete User Task Flow: Search to Stream">
+                    <span>Expand Full Flowchart</span>
+                  </button>
+                </div>
+                <p style="font-size:12px; color:var(--text-muted);">From intent to watching in fewer than 5 steps:</p>
+
+                <div class="flowchart-chain" id="taskFlowChain">
+                  <button class="flow-node-btn active" data-flow="open">1. Open App</button>
+                  <div class="flow-connector-line"></div>
+                  <button class="flow-node-btn" data-flow="home">2. Home Hub</button>
+                  <div class="flow-connector-line"></div>
+                  <button class="flow-node-btn" data-flow="search">3. Search Title</button>
+                  <div class="flow-connector-line"></div>
+                  <button class="flow-node-btn" data-flow="details">4. Movie Details</button>
+                  <div class="flow-connector-line"></div>
+                  <button class="flow-node-btn" data-flow="ott">5. OTT Check</button>
+                  <div class="flow-connector-line"></div>
+                  <button class="flow-node-btn" data-flow="select">6. Select Service</button>
+                  <div class="flow-connector-line"></div>
+                  <button class="flow-node-btn" data-flow="watch">7. Start Watching</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SLIDE 07: WIREFRAMES & VISUAL DESIGN EVOLUTION
+           ====================================================================== -->
+      <section class="slide" id="slide-7" data-title="Wireframes &amp; Visual Evolution"
+        data-notes="Wireframe progression: Show how low-fidelity hand-drawn sketches progressed to mid-fidelity structure and final high-fidelity cinematic UI.">
+        <div class="slide-content-wrap">
+          <div class="eyebrow-tag reveal delay-1">07 · Wireframes &amp; Visual Design Progression</div>
+          <h2 class="slide-heading reveal delay-1">
+            Iterating from rough paper <span class="text-gradient-purple">to cinematic precision.</span>
+          </h2>
+
+          <div class="wire-evolution-grid">
+            <div class="wire-editorial-copy reveal delay-2">
+              <div class="wire-step-card">
+                <h3><span>01</span> Low-Fidelity Paper Sketches</h3>
+                <p>Initial conceptual hand sketches mapped out screen zones, core interaction patterns, and bottom-bar
+                  navigation hierarchy.</p>
+              </div>
+              <div class="wire-step-card">
+                <h3><span>02</span> Mid-Fidelity Wireframes</h3>
+                <p>Digital structural grids validated content density, spacing rhythms, clear CTA positioning, and
+                  scanning paths.</p>
+              </div>
+              <div class="wire-step-card">
+                <h3><span>03</span> High-Fidelity UI</h3>
+                <p>Layered deep black backgrounds, neon ambient violet glows, glassmorphic containers, and realistic
+                  movie artwork for theater immersion.</p>
+              </div>
+            </div>
+
+            <div class="wire-gallery-triad reveal delay-3">
+              <div class="wire-art-panel" data-lightbox="assets/low.png"
+                data-caption="Noctra Low-Fidelity Hand-Drawn Paper Prototypes">
+                <img src="assets/low.png" alt="Low-Fidelity Paper Prototypes">
+                <span class="wire-floating-badge">Low-Fidelity Sketches 🔍</span>
+              </div>
+              <div class="wire-art-panel" data-lightbox="assets/mid.png"
+                data-caption="Noctra Mid-Fidelity Structural Exploration">
+                <img src="assets/mid.png" alt="Mid-Fidelity Structural Layouts">
+                <span class="wire-floating-badge">Mid-Fidelity Wireframes 🔍</span>
+              </div>
+              <div class="wire-art-panel" data-lightbox="assets/high.png"
+                data-caption="Noctra High-Fidelity Multi-Screen Overview">
+                <img src="assets/high.png" alt="High-Fidelity Interface Showcase">
+                <span class="wire-floating-badge">High-Fidelity Mobile UI 🔍</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SLIDE 08: DESIGN SYSTEM & UX ACCESSIBILITY
+           ====================================================================== -->
+      <section class="slide" id="slide-8" data-title="Design System &amp; Accessibility"
+        data-notes="UX laws and supporting Noctra design-system visuals.">
+        <div class="slide-content-wrap">
+          <div class="eyebrow-tag reveal delay-1">08 · Design System &amp; UX Principles</div>
+          <h2 class="slide-heading reveal delay-1">
+            A cohesive language built on <span class="text-gradient-purple">ergonomics &amp; rigor.</span>
+          </h2>
+
+          <div class="design-system-grid">
+            <div class="laws-compact-container reveal delay-2">
+              <div class="laws-compact-header">
+                <span>UX Laws &amp; Behavioral Principles</span>
+                <span>Applied</span>
+              </div>
+              <div class="laws-compact-chips">
+                <div class="law-chip">
+                  <strong>Hick's Law</strong>
+                  <span>Curated choices minimize cognitive load.</span>
+                </div>
+                <div class="law-chip">
+                  <strong>Fitts's Law</strong>
+                  <span>Large CTAs anchored in thumb zone.</span>
+                </div>
+                <div class="law-chip">
+                  <strong>Jakob's Law</strong>
+                  <span>Familiar OTT patterns reduce learning curve.</span>
+                </div>
+                <div class="law-chip">
+                  <strong>Gestalt Proximity</strong>
+                  <span>Badges &amp; metadata grouped with titles.</span>
+                </div>
+                <div class="law-chip">
+                  <strong>Visual Hierarchy</strong>
+                  <span>High-contrast neon accents drive focus.</span>
+                </div>
+                <div class="law-chip">
+                  <strong>Recognition over Recall</strong>
+                  <span>Prominent badges eliminate memorization.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="design-showcase-column reveal delay-3">
+              <div class="design-image-cards-grid">
+                <img src="assets/Ux (1).png" alt="Noctra design system and component library"
+                  class="design-card-img" data-lightbox="assets/Ux (1).png"
+                  data-caption="Noctra Design System &amp; Reusable Component Library Specs">
+                <img src="assets/Ux (2).png" alt="Noctra typography hierarchy and editorial scale"
+                  class="design-card-img" data-lightbox="assets/Ux (2).png"
+                  data-caption="Noctra Typography Hierarchy &amp; Editorial Scale">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+            <!-- ======================================================================
+           SLIDE 09: FINAL UI SHOWCASE — 3D COVERFLOW MOBILE SCREEN CAROUSEL
+           ====================================================================== -->
+      <section class="slide" id="slide-9" data-title="Final UI Showcase"
+        data-notes="Hero Interactive Showcase: Present the 10 core Noctra screens using the 3D Apple-style Coverflow Carousel. Click side phones, press arrow keys, or swipe to explore all authentic mobile screens.">
+        <div class="slide-content-wrap">
+          <div class="eyebrow-tag reveal delay-1" style="justify-content: center; margin-bottom: 4px;">09 · Interactive
+            Product Gallery</div>
+          <h2 class="slide-heading reveal delay-1" style="text-align: center; margin-bottom: 8px;">
+            The Noctra Mobile Experience in <span class="text-gradient-purple">Full 3D Depth.</span>
+          </h2>
+
+          <div class="carousel-showcase-wrap reveal delay-2">
+            <div class="coverflow-viewport" id="coverflowViewport" aria-label="Interactive 3D Phone Showcase">
+              <button class="carousel-arrow-btn prev-btn" id="coverflowPrevBtn" aria-label="Previous mobile screen">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+              </button>
+              <div class="phone-stage-deck" id="phoneStageDeck"></div>
+              <button class="carousel-arrow-btn next-btn" id="coverflowNextBtn" aria-label="Next mobile screen">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+            </div>
+            <div class="carousel-meta-footer">
+              <div class="screen-index-badge" id="screenBadgeText">01 — 10</div>
+              <div class="screen-title-text" id="screenTitleText">Splash Screen</div>
+              <p class="screen-desc-text" id="screenDescText">An elegant introduction that establishes the Noctra brand experience.</p>
+              <div class="carousel-dots-row" id="carouselDotsRow" role="tablist" aria-label="Carousel pagination"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+           SLIDE 10: PROJECT IMPACT
+           ====================================================================== -->
+      <section class="slide" id="slide-10" data-title="Project Impact"
+        data-notes="Usability testing with five real participants evaluated task completion, navigation success, average task time, and user satisfaction.">
+        <div class="slide-content-wrap">
+          <section class="impact-section" id="impact-section" aria-labelledby="impactHeading">
+            <header class="impact-header">
+              <h2 class="impact-heading" id="impactHeading">Project Impact</h2>
+              <p class="impact-subtitle">Usability Testing · 5 Real Participants</p>
+            </header>
+
+            <div class="impact-grid">
+              <article class="impact-card" style="--card-order: 0;">
+                <p class="impact-value" aria-label="4 out of 5">
+                  <span class="impact-count" data-target="4" data-decimals="0">0</span>
+                  <span class="impact-suffix">/5</span>
+                </p>
+                <h3 class="impact-title">Task Completion</h3>
+                <p class="impact-description">80% completed successfully</p>
+              </article>
+              <article class="impact-card" style="--card-order: 1;">
+                <p class="impact-value" aria-label="5 out of 5">
+                  <span class="impact-count" data-target="5" data-decimals="0">0</span>
+                  <span class="impact-suffix">/5</span>
+                </p>
+                <h3 class="impact-title">Navigation Success</h3>
+                <p class="impact-description">All users found the required feature</p>
+              </article>
+              <article class="impact-card" style="--card-order: 2;">
+                <p class="impact-value" aria-label="2.8 minutes">
+                  <span class="impact-count" data-target="2.8" data-decimals="1">0.0</span>
+                  <span class="impact-suffix">min</span>
+                </p>
+                <h3 class="impact-title">Average Task Time</h3>
+                <p class="impact-description">Average time taken to complete the task</p>
+              </article>
+              <article class="impact-card" style="--card-order: 3;">
+                <p class="impact-value" aria-label="4.4 out of 5">
+                  <span class="impact-count" data-target="4.4" data-decimals="1">0.0</span>
+                  <span class="impact-suffix">/5</span>
+                </p>
+                <h3 class="impact-title">User Satisfaction</h3>
+                <p class="impact-description">Average satisfaction rating</p>
+              </article>
+            </div>
+
+            <footer class="impact-footer">
+              <p>Evaluated through usability testing with real users</p>
+            </footer>
+            <div class="impact-divider" aria-hidden="true"></div>
+          </section>
+        </div>
+      </section>
+<!-- ======================================================================
+           SLIDE 11: THANK YOU
+           ====================================================================== -->
+      <section class="slide" id="slide-11" data-title="Thank You"
+        data-notes="Thank the audience and share contact details for future collaboration.">
+        <div class="slide-content-wrap">
+          <div class="thankyou-panel">
+            <div class="eyebrow-tag" style="justify-content:center;">NOCTRA · UI/UX CASE STUDY</div>
+            <h2 class="thankyou-title">THANK <span>YOU!</span></h2>
+            <p class="thankyou-promise">Making Entertainment Discovery Smarter, Simpler &amp; Seamless.</p>
+            <div class="thankyou-rule"></div>
+            <p class="thankyou-byline">Designed by <strong>Sabreen Banu.A</strong><br>UI/UX Designer</p>
+            <p class="thankyou-connect">Let's Connect &amp; Create Meaningful Experiences.</p>
+            <div class="thankyou-links">
+              <a href="mailto:sabreenasraf060@gmail.com">sabreenasraf060@gmail.com</a>
+              <span aria-hidden="true">|</span>
+              <a href="https://www.linkedin.com/in/sabreenasraf060" target="_blank" rel="noopener noreferrer">
+                www.linkedin.com/in/sabreenasraf060
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Numbered Bottom Slide Navigation -->
+    <nav class="slide-deck-dock" id="slideDeckDock" aria-label="Quick Slide Navigation">
+      <div class="dock-pills-row" id="dockPillsRow" role="tablist">
+        <!-- Numbered slide buttons are rendered dynamically -->
+      </div>
+    </nav>
+  </div>
+
+  <!-- Speaker Notes Drawer -->
+  <aside class="speaker-notes-drawer" id="speakerNotesDrawer" aria-label="Speaker notes">
+    <div class="notes-header">
+      <h4><span>🎙️</span> Speaker Notes &amp; Talking Points</h4>
+      <button class="close-notes-btn" id="closeNotesBtn" aria-label="Close notes">&times;</button>
+    </div>
+    <div class="notes-body-text" id="speakerNotesText">
+      Welcome to the Noctra UI/UX case study. Use keyboard arrows or swipe gestures to navigate through the 11 slides.
+    </div>
+  </aside>
+
+  <!-- Interactive Lightbox Modal -->
+  <div class="lightbox-modal" id="lightboxModal" aria-modal="true" role="dialog" aria-hidden="true">
+    <div class="lightbox-content-box" id="lightboxContentBox">
+      <button class="close-lightbox-btn" id="closeLightboxBtn" aria-label="Close modal">&times;</button>
+      <img src="" alt="" class="lightbox-img" id="lightboxImg">
+      <div class="lightbox-caption-bar">
+        <span id="lightboxCaption">Diagram Inspection</span>
+        <span style="font-size:11px; color:#baa4ff;">Click outside or press Esc to close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       VANILLA JAVASCRIPT: SLIDE CONTROLLER & INTERACTIONS
+       ========================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------------
+         1. PRESENTATION SLIDE CONTROLLER
+         ------------------------------------------------------------------------ */
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentSlideIndex = 0;
+      let isTransitioning = false;
+
+      const topProgress = document.getElementById('topProgress');
+      const currentSlideNumEl = document.getElementById('currentSlideNum');
+      const totalSlidesNumEl = document.getElementById('totalSlidesNum');
+      const speakerNotesDrawer = document.getElementById('speakerNotesDrawer');
+      const speakerNotesText = document.getElementById('speakerNotesText');
+      const notesToggleBtn = document.getElementById('notesToggleBtn');
+      const closeNotesBtn = document.getElementById('closeNotesBtn');
+      const fullscreenToggleBtn = document.getElementById('fullscreenToggleBtn');
+      const dockPillsRow = document.getElementById('dockPillsRow');
+
+      document.querySelectorAll('.overview-mini-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.overview-mini-card').forEach(otherCard => {
+            const isSelected = otherCard === card;
+            otherCard.classList.toggle('is-selected', isSelected);
+            otherCard.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          });
+        });
+      });
+
+      totalSlidesNumEl.textContent = String(totalSlides).padStart(2, '0');
+
+      function updateNavigationState() {
+        dockPillsRow.querySelectorAll('.dock-pill').forEach((pill, index) => {
+          const isActive = index === currentSlideIndex;
+          pill.classList.toggle('active', isActive);
+          pill.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          pill.tabIndex = isActive ? 0 : -1;
+        });
+      }
+
+      slides.forEach((slide, index) => {
+        const pill = document.createElement('button');
+        const slideTitle = slide.getAttribute('data-title') || `Slide ${index + 1}`;
+
+        pill.type = 'button';
+        pill.className = 'dock-pill';
+        pill.textContent = String(index + 1).padStart(2, '0');
+        pill.setAttribute('role', 'tab');
+        pill.setAttribute('aria-label', `Go to slide ${index + 1}: ${slideTitle}`);
+        pill.addEventListener('click', () => updateSlide(index));
+        dockPillsRow.appendChild(pill);
+      });
+
+      let impactSection = null;
+      let impactObserver = null;
+      let hasAnimatedImpact = false;
+      let impactAnimationRun = 0;
+      const impactStartTimers = [];
+
+      function refreshImpactObservation() {
+        if (!impactSection || !impactObserver || hasAnimatedImpact
+          || !slides[9].classList.contains('active')) {
+          return;
+        }
+
+        impactObserver.disconnect();
+        requestAnimationFrame(() => impactObserver.observe(impactSection));
+      }
+
+      function resetImpactAnimation() {
+        hasAnimatedImpact = false;
+        impactAnimationRun++;
+        impactStartTimers.forEach(timer => window.clearTimeout(timer));
+        impactStartTimers.length = 0;
+        impactSection.classList.remove('is-visible');
+        impactCounts.forEach(element => {
+          element.textContent = Number(0).toFixed(Number(element.dataset.decimals));
+        });
+      }
+
+      function updateSlide(targetIndex) {
+        if (targetIndex < 0 || targetIndex >= totalSlides || targetIndex === currentSlideIndex || isTransitioning) {
+          return;
+        }
+
+        isTransitioning = true;
+        const previousIndex = currentSlideIndex;
+        const goingForward = targetIndex > previousIndex;
+
+        const currentSlide = slides[previousIndex];
+        const nextSlide = slides[targetIndex];
+
+        if (currentSlide.id === 'slide-10') resetImpactAnimation();
+        currentSlide.classList.remove('active');
+        currentSlide.classList.add(goingForward ? 'exit-to-top' : 'exit-to-bottom');
+
+        nextSlide.classList.remove('exit-to-top', 'exit-to-bottom');
+        requestAnimationFrame(() => {
+          nextSlide.classList.add('active');
+          if (nextSlide.id === 'slide-10') refreshImpactObservation();
+        });
+
+        setTimeout(() => {
+          currentSlide.classList.remove('exit-to-top', 'exit-to-bottom');
+          isTransitioning = false;
+        }, 650);
+
+        currentSlideIndex = targetIndex;
+
+        const progressPercent = ((currentSlideIndex + 1) / totalSlides) * 100;
+        topProgress.style.width = `${progressPercent}%`;
+        currentSlideNumEl.textContent = String(currentSlideIndex + 1).padStart(2, '0');
+        updateNavigationState();
+
+        if (window.location.hash !== `#${nextSlide.id}`) {
+          history.replaceState(null, '', `#${nextSlide.id}`);
+        }
+
+        const notes = nextSlide.getAttribute('data-notes') || 'No specific notes for this slide.';
+        speakerNotesText.textContent = notes;
+      }
+
+      function nextSlide() {
+        if (currentSlideIndex < totalSlides - 1) {
+          updateSlide(currentSlideIndex + 1);
+        }
+      }
+
+      function prevSlide() {
+        if (currentSlideIndex > 0) {
+          updateSlide(currentSlideIndex - 1);
+        }
+      }
+
+      window.addEventListener('hashchange', () => {
+        const hashSlideIndex = slides.findIndex(slide => `#${slide.id}` === window.location.hash);
+        if (hashSlideIndex >= 0) {
+          updateSlide(hashSlideIndex);
+        }
+      });
+
+      const initialHashIndex = slides.findIndex(slide => `#${slide.id}` === window.location.hash);
+      if (initialHashIndex > 0) {
+        updateSlide(initialHashIndex);
+      } else {
+        updateNavigationState();
+      }
+
+      /* ------------------------------------------------------------------------
+         2. KEYBOARD NAVIGATION & SHORTCUTS
+         ------------------------------------------------------------------------ */
+      document.addEventListener('keydown', (e) => {
+        const lightboxModal = document.getElementById('lightboxModal');
+        if (lightboxModal.classList.contains('open')) {
+          if (e.key === 'Escape') closeLightbox();
+          return;
+        }
+
+        if (e.key === 'ArrowRight') {
+          if (document.getElementById('slide-9').classList.contains('active')) moveCarousel(1);
+          else nextSlide();
+        } else if (e.key === 'ArrowLeft') {
+          if (document.getElementById('slide-9').classList.contains('active')) moveCarousel(-1);
+          else prevSlide();
+        } else if (e.key.toLowerCase() === 'f') {
+          toggleFullscreen();
+        } else if (e.key.toLowerCase() === 'n') {
+          toggleSpeakerNotes();
+        } else if (e.key === 'Escape') {
+          speakerNotesDrawer.classList.remove('open');
+        }
+      });
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+      fullscreenToggleBtn.addEventListener('click', toggleFullscreen);
+
+      function toggleSpeakerNotes() {
+        speakerNotesDrawer.classList.toggle('open');
+      }
+      notesToggleBtn.addEventListener('click', toggleSpeakerNotes);
+      closeNotesBtn.addEventListener('click', () => {
+        speakerNotesDrawer.classList.remove('open');
+      });
+
+      /* ------------------------------------------------------------------------
+         3. MOUSE-FOLLOWING AMBIENT MESH LIGHTING
+         ------------------------------------------------------------------------ */
+      window.addEventListener('pointermove', (e) => {
+        const xPercent = (e.clientX / window.innerWidth) * 100;
+        const yPercent = (e.clientY / window.innerHeight) * 100;
+        document.documentElement.style.setProperty('--cursor-x', `${xPercent.toFixed(1)}%`);
+        document.documentElement.style.setProperty('--cursor-y', `${yPercent.toFixed(1)}%`);
+      }, { passive: true });
+
+      /* ------------------------------------------------------------------------
+         4. MOBILE SWIPE GESTURES FOR DECK
+         ------------------------------------------------------------------------ */
+      let touchStartX = 0;
+      let touchStartY = 0;
+      document.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
+      }, { passive: true });
+
+      document.addEventListener('touchend', (e) => {
+        const deltaX = e.changedTouches[0].clientX - touchStartX;
+        const deltaY = e.changedTouches[0].clientY - touchStartY;
+
+        if (Math.abs(deltaX) > 60 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
+          const carousel = e.target.closest && e.target.closest('#coverflowViewport');
+          if (carousel && document.getElementById('slide-9').classList.contains('active')) {
+            moveCarousel(deltaX < 0 ? 1 : -1);
+            return;
+          }
+          if (deltaX < 0) nextSlide();
+          else prevSlide();
+        }
+      }, { passive: true });
+
+      /* ------------------------------------------------------------------------
+         6. SLIDE 06: INTERACTIVE DOUBLE DIAMOND & TASK FLOW
+         ------------------------------------------------------------------------ */
+      const diamondBtns = document.querySelectorAll('.diamond-stage-btn');
+      const stageDescPanel = document.getElementById('stageDescPanel');
+
+      const stageDescriptions = {
+        discover: '<strong></strong> Conducted qualitative user interviews and competitive audits to uncover pain points around scattered watchlists and recurring renewal confusion.',
+        define: '<strong></strong> Synthesized research data into personas, empathy maps, and core problem statements highlighting content discovery paralysis.',
+        develop: '<strong></strong> Explored paper prototypes, wireframes, and alternative dashboard architectures to achieve frictionless unified navigation.',
+        deliver: '<strong></strong> Crafted an accessible design system, high-fidelity dark-mode UI, and interactive prototypes for cross-device mobile experiences.'
+      };
+
+      diamondBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          diamondBtns.forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          const stage = btn.getAttribute('data-stage');
+          stageDescPanel.innerHTML = stageDescriptions[stage] || '';
+        });
+      });
+
+      const flowNodeBtns = document.querySelectorAll('.flow-node-btn');
+      flowNodeBtns.forEach(node => {
+        node.addEventListener('click', () => {
+          flowNodeBtns.forEach(n => n.classList.remove('active'));
+          node.classList.add('active');
+        });
+      });
+
+            /* ------------------------------------------------------------------------
+         7. SLIDE 09: 3D COVERFLOW MOBILE SCREEN CAROUSEL
+         ------------------------------------------------------------------------ */
+      const carouselScreens = [
+        { title: 'Splash Screen', description: 'An elegant introduction that establishes the Noctra brand experience.', src: 'assets/Splash (2).png' },
+        { title: 'Onboarding', description: 'A clear first step into a more connected entertainment experience.', src: 'assets/Onboard.png' },
+        { title: 'Login', description: 'A simple, streamlined sign-in experience for returning viewers.', src: 'assets/Login pge.png' },
+        { title: 'Home', description: 'A personalized home for discovering movies and series.', src: 'assets/Home page.png' },
+        { title: 'OTT Connections', description: 'Connect streaming services and explore them in one place.', src: 'assets/Ott.png' },
+        { title: 'Subscriptions', description: 'Review plans and manage subscriptions from one screen.', src: 'assets/subs.png' },
+        { title: 'Watch Together', description: 'Choose content and enjoy a shared viewing experience.', src: 'assets/Wat.png' },
+        { title: 'Social Chat', description: 'Share reactions and stay connected while watching together.', src: 'assets/Chat.png' },
+        { title: 'Noctra AI', description: 'Personalized recommendations shaped around viewing preferences.', src: 'assets/AI.png' },
+        { title: 'Profile & Settings', description: 'Manage account details, connected services and preferences.', src: 'assets/Set.png' }
+      ];
+      const phoneStageDeck = document.getElementById('phoneStageDeck');
+      const screenBadgeText = document.getElementById('screenBadgeText');
+      const screenTitleText = document.getElementById('screenTitleText');
+      const screenDescText = document.getElementById('screenDescText');
+      const carouselDotsRow = document.getElementById('carouselDotsRow');
+      let activeCarouselIndex = 0;
+      let carouselAnimationTimer = 0;
+
+      function setCarouselScreen(index) {
+        const previousIndex = activeCarouselIndex;
+        const nextIndex = (index + carouselScreens.length) % carouselScreens.length;
+        const forwardDistance = (nextIndex - previousIndex + carouselScreens.length) % carouselScreens.length;
+        const backwardDistance = (previousIndex - nextIndex + carouselScreens.length) % carouselScreens.length;
+        const direction = nextIndex === previousIndex ? 0 : (forwardDistance <= backwardDistance ? 1 : -1);
+        activeCarouselIndex = nextIndex;
+
+        window.clearTimeout(carouselAnimationTimer);
+        phoneStageDeck.classList.remove('is-sliding-next', 'is-sliding-prev');
+        phoneStageDeck.innerHTML = '';
+
+        for (let offset = -2; offset <= 2; offset++) {
+          const screenIndex = (activeCarouselIndex + offset + carouselScreens.length) % carouselScreens.length;
+          const screen = carouselScreens[screenIndex];
+          const phone = document.createElement('button');
+          const positionClass = ['is-far-left', 'is-left', 'is-center', 'is-right', 'is-far-right'][offset + 2];
+          phone.type = 'button';
+          phone.className = `coverflow-phone ${positionClass}`;
+          phone.setAttribute('aria-label', `${screen.title}${offset === 0 ? ', current screen' : ', show screen'}`);
+          phone.setAttribute('aria-current', offset === 0 ? 'true' : 'false');
+          phone.addEventListener('click', () => setCarouselScreen(screenIndex));
+
+          const image = document.createElement('img');
+          image.src = screen.src;
+          image.alt = `${screen.title} mobile application screen`;
+          image.draggable = false;
+          phone.appendChild(image);
+          phoneStageDeck.appendChild(phone);
+        }
+
+        screenBadgeText.textContent = `${String(activeCarouselIndex + 1).padStart(2, '0')} — ${String(carouselScreens.length).padStart(2, '0')}`;
+        screenTitleText.textContent = carouselScreens[activeCarouselIndex].title;
+        screenDescText.textContent = carouselScreens[activeCarouselIndex].description;
+        carouselDotsRow.innerHTML = '';
+
+        carouselScreens.forEach((screen, index) => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = `carousel-dot${index === activeCarouselIndex ? ' is-active' : ''}`;
+          dot.setAttribute('role', 'tab');
+          dot.setAttribute('aria-label', `Show ${screen.title}`);
+          dot.setAttribute('aria-selected', index === activeCarouselIndex ? 'true' : 'false');
+          dot.addEventListener('click', () => setCarouselScreen(index));
+          carouselDotsRow.appendChild(dot);
+        });
+
+        if (direction !== 0) {
+          void phoneStageDeck.offsetWidth;
+          const animationClass = direction > 0 ? 'is-sliding-next' : 'is-sliding-prev';
+          phoneStageDeck.classList.add(animationClass);
+          carouselAnimationTimer = window.setTimeout(() => {
+            phoneStageDeck.classList.remove(animationClass);
+          }, 450);
+        }
+      }
+
+      function moveCarousel(direction) {
+        setCarouselScreen(activeCarouselIndex + direction);
+      }
+
+      document.getElementById('coverflowPrevBtn').addEventListener('click', () => moveCarousel(-1));
+      document.getElementById('coverflowNextBtn').addEventListener('click', () => moveCarousel(1));
+      setCarouselScreen(0);
+
+      impactSection = document.getElementById('impact-section');
+      const impactCounts = impactSection.querySelectorAll('.impact-count');
+      const impactSlide = document.getElementById('slide-10');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      function animateImpactCount(element, animationRun) {
+        const target = Number(element.dataset.target);
+        const decimals = Number(element.dataset.decimals);
+        const duration = prefersReducedMotion.matches ? 0 : 1750;
+
+        if (animationRun !== impactAnimationRun) return;
+        if (duration === 0) {
+          element.textContent = target.toFixed(decimals);
+          return;
+        }
+
+        let startTime = null;
+        function updateCount(timestamp) {
+          if (animationRun !== impactAnimationRun) return;
+          if (startTime === null) startTime = timestamp;
+          const progress = Math.min((timestamp - startTime) / duration, 1);
+          const easedProgress = 1 - Math.pow(1 - progress, 3);
+          element.textContent = (target * easedProgress).toFixed(decimals);
+
+          if (progress < 1) requestAnimationFrame(updateCount);
+          else element.textContent = target.toFixed(decimals);
+        }
+
+        requestAnimationFrame(updateCount);
+      }
+
+      impactObserver = new IntersectionObserver((entries, observer) => {
+        const slideIsActive = impactSlide.classList.contains('active');
+        if (!hasAnimatedImpact && slideIsActive && entries.some(entry => entry.isIntersecting)) {
+          hasAnimatedImpact = true;
+          const animationRun = ++impactAnimationRun;
+          impactSection.classList.add('is-visible');
+          impactCounts.forEach((element, index) => {
+            impactStartTimers.push(window.setTimeout(() => animateImpactCount(element, animationRun), index * 120));
+          });
+          observer.disconnect();
+        }
+      }, {
+        root: impactSlide,
+        threshold: 0.15
+      });
+      impactObserver.observe(impactSection);
+      requestAnimationFrame(() => requestAnimationFrame(refreshImpactObservation));
+
+/* ------------------------------------------------------------------------
+         9. LIGHTBOX MODAL CONTROLLER
+         ------------------------------------------------------------------------ */
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+
+      function openLightbox(src, caption) {
+        lightboxImg.src = src;
+        lightboxImg.alt = caption || 'Enlarged design artifact';
+        lightboxCaption.textContent = caption || 'Diagram Inspection';
+        lightboxModal.classList.add('open');
+        lightboxModal.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.remove('open');
+        lightboxModal.setAttribute('aria-hidden', 'true');
+        setTimeout(() => {
+          lightboxImg.src = '';
+        }, 300);
+      }
+
+      document.querySelectorAll('[data-lightbox]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          const src = el.getAttribute('data-lightbox');
+          const caption = el.getAttribute('data-caption');
+          openLightbox(src, caption);
+        });
+      });
+
+      closeLightboxBtn.addEventListener('click', closeLightbox);
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) {
+          closeLightbox();
+        }
+      });
+
+    })();
+  </script>
+</body>
+</html>
