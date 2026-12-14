@@ -196,7 +196,7 @@ export function Contact() {
                 className="btn mt-6 border border-white/20 bg-white/10 text-white hover:border-white/40 hover:bg-white/15"
               >
                 <FileDown className="size-4" aria-hidden />
-                Download résumé (PDF)
+                Download resume (PDF)
               </a>
 
               <ul className="mt-8 flex flex-col gap-3" aria-label="Other ways to reach me">

@@ -130,7 +130,7 @@ export function Hero() {
               className="btn border border-line bg-raised/60 backdrop-blur hover:border-fg/30"
             >
               <FileDown className="size-4" aria-hidden />
-              Résumé
+              Resume
               <span className="sr-only">(PDF)</span>
             </a>
           </motion.div>
