@@ -10,6 +10,8 @@ export const profile = {
   email: 'sabreenasraf060@gmail.com',
   phone: '+91 86106 96720',
   phoneHref: 'tel:+918610696720',
+  /** One-page résumé PDF in client/public/resume/. Replace the file to update it. */
+  resume: '/resume/Sabreen-Banu-Resume.pdf',
   roles: ['UI/UX designer', 'vibe coder', 'user researcher', 'prototyper'],
   headline: 'I design digital experiences that make everyday life simpler.',
   intro:

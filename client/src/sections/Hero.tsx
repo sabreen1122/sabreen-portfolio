@@ -1,6 +1,6 @@
 import { DoodleLayer } from '../components/Doodles';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, FileDown } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { HeroCanvas } from '../components/HeroCanvas';
 import { profile } from '../data/site';
@@ -49,7 +49,7 @@ export function Hero() {
           { kind: 'sparkle', className: 'top-[16%] left-[3%] w-8 hidden sm:block', color: '#f0a23b' },
           { kind: 'squiggle', className: 'bottom-[10%] left-[6%] w-28 hidden md:block', color: 'var(--accent)', delay: 1 },
           { kind: 'star', className: 'top-[14%] left-[44%] w-7 hidden lg:block', color: '#e0579f', delay: 2 },
-          { kind: 'arrow', className: 'bottom-[18%] left-[38%] w-24 hidden lg:block', color: '#10b981', delay: 1.5 },
+          { kind: 'arrow', className: 'bottom-[18%] left-[45%] w-24 hidden xl:block', color: '#10b981', delay: 1.5 },
         ]}
       />
       {/* Gradient mesh */}
@@ -121,6 +121,17 @@ export function Hero() {
             </a>
             <a href="#contact" className="btn border border-line bg-raised/60 backdrop-blur hover:border-fg/30">
               Contact me
+            </a>
+            <a
+              href={profile.resume}
+              target="_blank"
+              rel="noreferrer"
+              download="Sabreen-Banu-Resume.pdf"
+              className="btn border border-line bg-raised/60 backdrop-blur hover:border-fg/30"
+            >
+              <FileDown className="size-4" aria-hidden />
+              Résumé
+              <span className="sr-only">(PDF)</span>
             </a>
           </motion.div>
         </div>

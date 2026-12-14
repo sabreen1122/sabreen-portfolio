@@ -1,4 +1,4 @@
-import { Check, Copy, LoaderCircle, Send } from 'lucide-react';
+import { Check, Copy, FileDown, LoaderCircle, Send } from 'lucide-react';
 import { useEffect, useId, useState, type ChangeEvent, type FormEvent } from 'react';
 import { DoodleLayer } from '../components/Doodles';
 import { Reveal } from '../components/Reveal';
@@ -159,7 +159,7 @@ export function Contact() {
       />
       <div className="container-page">
         <div className="contact-glow relative overflow-hidden rounded-[2.25rem] bg-ink text-white dark:bg-raised">
-          <div className="relative grid gap-12 p-7 sm:p-12 lg:grid-cols-[1fr_1.15fr] lg:gap-16 lg:p-16">
+          <div className="relative grid grid-cols-[minmax(0,1fr)] gap-12 p-7 sm:p-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-16 lg:p-16">
             <div aria-hidden className="pointer-events-none absolute -top-32 -left-24 size-96 rounded-full bg-violet/40 blur-[90px]" />
             <div aria-hidden className="pointer-events-none absolute -right-20 -bottom-40 size-96 rounded-full bg-marigold/25 blur-[90px]" />
 
@@ -188,6 +188,17 @@ export function Contact() {
                 </span>
               </div>
 
+              <a
+                href={profile.resume}
+                target="_blank"
+                rel="noreferrer"
+                download="Sabreen-Banu-Resume.pdf"
+                className="btn mt-6 border border-white/20 bg-white/10 text-white hover:border-white/40 hover:bg-white/15"
+              >
+                <FileDown className="size-4" aria-hidden />
+                Download résumé (PDF)
+              </a>
+
               <ul className="mt-8 flex flex-col gap-3" aria-label="Other ways to reach me">
                 {visibleSocials.map((s) => {
                   const local = s.kind === 'email' || s.kind === 'phone';
@@ -198,14 +209,14 @@ export function Contact() {
                         href={s.href}
                         target={local ? undefined : '_blank'}
                         rel={local ? undefined : 'noreferrer'}
-                        className="flex min-h-11 flex-1 items-center gap-3 rounded-xl text-white/90 outline-offset-4 after:absolute after:inset-0 after:rounded-2xl hover:text-white"
+                        className="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-xl text-white/90 outline-offset-4 after:absolute after:inset-0 after:rounded-2xl hover:text-white"
                       >
                         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-accent/80 to-[#e0579f]/80 text-white shadow-[0_8px_24px_-8px] shadow-accent transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-6">
                           <SocialIcon kind={s.kind} className="size-[1.125rem]" />
                         </span>
                         <span className="min-w-0">
                           <span className="block text-xs font-semibold tracking-wide text-white/55 uppercase">{s.label}</span>
-                          <span className="block truncate font-medium">{value}</span>
+                          <span className="block font-medium [overflow-wrap:anywhere]">{value}</span>
                         </span>
                         {!local ? <span className="sr-only">(opens in a new tab)</span> : null}
                       </a>
