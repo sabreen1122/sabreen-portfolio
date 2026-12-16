@@ -71,7 +71,7 @@ export const skillGroups: SkillGroup[] = [
   {
     title: 'Tools',
     description: 'What I reach for every day.',
-    items: ['Figma', 'FigJam', 'Canva', 'Miro', 'Maze', 'Claude', 'ChatGPT', 'Gemini AI'],
+    items: ['Figma', 'FigJam', 'Canva', 'Miro', 'Maze', 'Claude', 'ChatGPT', 'Gemini AI', 'HTML', 'CSS'],
   },
 ];
 

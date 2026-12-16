@@ -10,6 +10,8 @@ import { useSpotlight } from '../hooks/useSpotlight';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 const TOOL_COLORS = ['#6c4cf1', '#e0579f', '#00a3ff', '#f0a23b', '#10b981', '#d97757', '#14b8a6', '#4f7cff'];
+/** Colours for tiles that have their own (HTML orange, CSS blue). */
+const TOOL_COLOR_OVERRIDES: Record<string, string> = { HTML: '#e8623d', CSS: '#2f6fde' };
 /** What each tool is for, shown under its name. */
 const TOOL_USES: Record<string, string> = {
   Figma: 'UI design',
@@ -20,7 +22,11 @@ const TOOL_USES: Record<string, string> = {
   Claude: 'AI research',
   ChatGPT: 'AI research',
   'Gemini AI': 'AI research',
+  HTML: 'Page structure',
+  CSS: 'Styling & layout',
 };
+/** Tiles that show a symbol instead of the first letter. */
+const TOOL_GLYPHS: Record<string, string> = { HTML: '</>', CSS: '{ }' };
 
 /** Small looping diagram: research notes feeding a screen, to give the Design card some life. */
 function DesignGlyph() {
@@ -186,7 +192,7 @@ export function Skills() {
                   variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06, delayChildren: 0.2 } } }}
                 >
                   {tools.items.map((item, i) => {
-                    const c = TOOL_COLORS[i % TOOL_COLORS.length]!;
+                    const c = TOOL_COLOR_OVERRIDES[item] ?? TOOL_COLORS[i % TOOL_COLORS.length]!;
                     return (
                       <motion.li
                         key={item}
@@ -201,7 +207,7 @@ export function Skills() {
                           className="grid size-10 place-items-center rounded-xl font-display text-lg font-extrabold text-white transition-shadow duration-300 group-hover:shadow-[0_0_24px_2px_var(--c)]"
                           style={{ background: `linear-gradient(135deg, ${c}, color-mix(in oklab, ${c} 55%, #10162e))` }}
                         >
-                          {item.charAt(0)}
+                          {TOOL_GLYPHS[item] ? <span className="text-[0.95rem] tracking-tight">{TOOL_GLYPHS[item]}</span> : item.charAt(0)}
                         </span>
                         <span className="text-sm leading-tight font-semibold">{item}</span>
                         {TOOL_USES[item] ? <span className="-mt-1 text-[0.7rem] leading-tight text-muted">{TOOL_USES[item]}</span> : null}
