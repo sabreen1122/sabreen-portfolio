@@ -46,16 +46,10 @@ const TEASER = [
  * `sm: 'only'` ones show on phones only; the rest on larger screens. They fade away with the project clips when the light comes on.
  */
 const NIGHT_DOODLES = [
-  { kind: 'sparkle', x: 40, y: 5, w: 'w-8', c: '#ffd98a', sm: false },
   { kind: 'star', x: 69, y: 4, w: 'w-7', c: '#ff9ec7', sm: false },
   { kind: 'star', x: 86, y: 13, w: 'w-7', c: '#ff9ec7', sm: 'only' },
-  { kind: 'sparkle', x: 8, y: 6, w: 'w-6', c: '#7ee0c3', sm: 'only' },
   { kind: 'spiral', x: 28, y: 86, w: 'w-10', c: '#7ee0c3', sm: false },
-  { kind: 'heart', x: 6, y: 88, w: 'w-8', c: '#ff9ec7', sm: false },
-  { kind: 'squiggle', x: 88, y: 71, w: 'w-24', c: '#a99cff', sm: false },
   { kind: 'sparkle', x: 92, y: 33, w: 'w-6', c: '#7ee0c3', sm: false },
-  { kind: 'cloud', x: 58, y: 89, w: 'w-12', c: '#c3b8ff', sm: false },
-  { kind: 'star', x: 94, y: 90, w: 'w-6', c: '#ffd98a', sm: false },
 ] as const;
 
 /** Soft colour glows in the night sky (size in px, centre in %). */
@@ -69,26 +63,22 @@ const NEBULAE = [
 
 /** Shooting stars: where they start, how far they fall, and how long the sky waits between them. */
 const SHOOTING = [
-  { x: 22, y: 6, r: 28, dx: 260, dy: 140, delay: 2.5, wait: 9 },
-  { x: 72, y: 3, r: 152, dx: -240, dy: 130, delay: 7.5, wait: 11 },
   { x: 8, y: 60, r: 20, dx: 220, dy: 80, delay: 13, wait: 14 },
 ] as const;
 
 /** Glowing question marks floating near the hidden clips (desktop). */
 const QUESTION_MARKS = [
   { x: 94, y: 5, r: 12, c: '#ffd98a' },
-  { x: 95, y: 38, r: -10, c: '#ff9ec7' },
   { x: 90, y: 92, r: 8, c: '#7ee0c3' },
-  { x: 42, y: 22, r: -8, c: '#a99cff' },
 ] as const;
 
 /** Tiny stars that twinkle across the wall (deterministic positions). */
 const TWINKLE_COLOURS = ['#ffffff', '#ffffff', '#ffffff', '#ffd98a', '#ff9ec7', '#7ee0c3', '#c3b8ff'];
-const TWINKLES = Array.from({ length: 48 }, (_, i) => ({
+const TWINKLES = Array.from({ length: 24 }, (_, i) => ({
   c: TWINKLE_COLOURS[i % TWINKLE_COLOURS.length]!,
   id: i,
   x: (i * 37.9 + 7) % 100,
-  y: (i * 23.3 + 4 + (i > 25 ? 11 : 0)) % 100,
+  y: (i * 23.3 + 4) % 100,
   s: i % 5 === 0 ? 3 : 2,
   d: (i % 7) * 0.6,
   dur: 2.6 + (i % 4) * 0.8,
