@@ -7,8 +7,8 @@ import { processSteps } from '../data/site';
 import { useSpotlight } from '../hooks/useSpotlight';
 
 const ease = [0.22, 1, 0.36, 1] as const;
-const STEP_DOODLES: DoodleKind[] = ['sparkle', 'heart', 'cursor', 'circle', 'pencil', 'star', 'bulb', 'smile'];
-const TINTS = ['#6c4cf1', '#f97316', '#e0579f', '#f0a23b', '#3b82f6', '#8b5cf6', '#10b981', '#ef4444'];
+const STEP_DOODLES: DoodleKind[] = ['sparkle', 'heart', 'cursor', 'circle', 'pencil', 'star', 'bulb', 'smile', 'sparkle'];
+const TINTS = ['#6c4cf1', '#f97316', '#e0579f', '#f0a23b', '#3b82f6', '#8b5cf6', '#10b981', '#ef4444', '#4f7cff'];
 
 export function Process() {
   const listRef = useRef<HTMLOListElement>(null);
@@ -46,7 +46,7 @@ export function Process() {
               </span>
             </>
           } eyebrow="03 · Process" align="split">
-          Eight stages, in order — though real projects loop back. Each one has an example from my case studies.
+          Nine stages, in order — though real projects loop back. Each one is shown through Medely, my medication reminder app.
         </SectionHeading>
 
         <div className="relative">

@@ -31,7 +31,8 @@ export const ProjectSchema = z.object({
   platform: z.string(),
   tags: z.array(z.string()),
   theme: z.object({ accent: z.string(), surface: z.string(), surfaceDark: z.string() }),
-  category: z.string().optional(),
+  /** Work tabs this project appears under (a project can be in more than one). */
+  categories: z.array(z.string().min(1)).optional(),
   cover: z.object({ src: z.string(), alt: z.string(), wide: z.boolean().optional() }),
   images: z.array(ImageSchema),
   links: z.object({ live: z.string(), github: z.string(), caseStudy: z.string() }),

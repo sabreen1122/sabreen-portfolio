@@ -13,9 +13,11 @@ import { Process } from './sections/Process';
 import { Contact } from './sections/Contact';
 import { Footer } from './sections/Footer';
 import { useHashScroll } from './hooks/useHashScroll';
+import { useScrollFx } from './hooks/useScrollFx';
 
 export default function App() {
   useHashScroll();
+  useScrollFx();
   return (
     <MotionConfig reducedMotion="user" transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}>
       <ToastProvider>

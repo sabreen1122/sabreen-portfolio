@@ -213,8 +213,10 @@ export function Projects() {
   const projects = state.status === 'ready' ? state.projects : [];
   const quickProject = projects.find((p) => p.id === quickId) ?? null;
   const [filter, setFilter] = useState('All');
-  const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category).filter((c): c is string => Boolean(c))))];
-  const shown = filter === 'All' ? projects : projects.filter((p) => p.category === filter);
+  // Tabs come from the projects' categories, in the order they first appear (UI/UX, Web design, Graphics).
+  const categories = ['All', ...Array.from(new Set(projects.flatMap((p) => p.categories ?? [])))];
+  const inTab = (p: Project, tab: string) => tab === 'All' || (p.categories ?? []).includes(tab);
+  const shown = projects.filter((p) => inTab(p, filter));
   const viewProject = projects.find((p) => p.id === route.id && p.links.caseStudy) ?? null;
 
   return (
@@ -305,7 +307,7 @@ export function Projects() {
           <div role="tablist" aria-label="Filter projects" className="flex flex-wrap gap-2">
             {categories.map((c) => {
               const active = c === filter;
-              const count = c === 'All' ? projects.length : projects.filter((p) => p.category === c).length;
+              const count = projects.filter((p) => inTab(p, c)).length;
               return (
                 <button
                   key={c}

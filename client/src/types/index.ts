@@ -34,7 +34,8 @@ export interface Project {
   tags: string[];
   theme: ProjectTheme;
   /** Used by the Work section's filter tabs, e.g. "UI/UX", "Branding", "Packaging". */
-  category?: string;
+  /** Work tabs this project appears under (a project can be in more than one). */
+  categories?: string[];
   /** wide: a landscape composition rather than phone screens. */
   cover: { src: string; alt: string; wide?: boolean };
   images: ProjectImage[];

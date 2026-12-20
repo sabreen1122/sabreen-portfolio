@@ -101,7 +101,10 @@
         "label": "steps from parcel to pickup"
       }
     ],
-    "category": "UI/UX"
+    "categories": [
+      "UI/UX",
+      "Web design"
+    ]
   },
   {
     "id": "medely",
@@ -201,7 +204,10 @@
         "label": "satisfaction (from 32%)"
       }
     ],
-    "category": "UI/UX"
+    "categories": [
+      "UI/UX",
+      "Web design"
+    ]
   },
   {
     "id": "noctra",
@@ -302,13 +308,18 @@
         "label": "satisfaction out of 5"
       }
     ],
-    "category": "UI/UX"
+    "categories": [
+      "UI/UX",
+      "Web design"
+    ]
   },
   {
     "id": "owlbee",
     "title": "OwlBee",
     "tagline": "Write. Share. Connect. Grow.",
-    "category": "UI/UX",
+    "categories": [
+      "Web design"
+    ],
     "summary": "A blogging web app where college students publish their ideas, get them reviewed by peers, and find each other through what they write — designed across three connected roles.",
     "year": "2026",
     "role": "UI/UX Designer",
@@ -409,7 +420,9 @@
     "id": "finvora",
     "title": "Finvora",
     "tagline": "A calm, trustworthy identity for first-time investors.",
-    "category": "Branding",
+    "categories": [
+      "Graphics"
+    ],
     "summary": "A brand identity for an investing app made for first-time investors — a logo, colour and type system, and print, apparel and merchandise that carry it into the real world.",
     "year": "2026",
     "role": "Logo & brand identity designer",
@@ -510,7 +523,9 @@
     "id": "grab-and-go",
     "title": "Grab & Go Holder",
     "tagline": "Package design ft. McDonald's — one hand, whole meal.",
-    "category": "Packaging",
+    "categories": [
+      "Graphics"
+    ],
     "summary": "One die-cut board that carries a drink, a burger and fries in one hand, from the counter to the cinema seat and out the door.",
     "year": "2026",
     "role": "Product & packaging designer",

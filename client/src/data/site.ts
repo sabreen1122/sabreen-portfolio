@@ -12,7 +12,7 @@ export const profile = {
   phoneHref: 'tel:+918610696720',
   /** One-page résumé PDF in client/public/resume/. Replace the file to update it. */
   resume: '/resume/Sabreen-Banu-Resume.pdf',
-  roles: ['UI/UX designer', 'vibe coder', 'user researcher', 'prototyper'],
+  roles: ['AI-powered UI/UX designer', 'prototyper', 'vibe coder', 'interaction designer', 'brand designer', 'user researcher'],
   headline: 'I design digital experiences that make everyday life simpler.',
   intro:
     'I combine creativity, research, and problem-solving to transform ideas into meaningful designs that make technology easier and more enjoyable to use.',
@@ -39,7 +39,7 @@ export const navItems: NavItem[] = [
 export const stats: Stat[] = [
   { value: 6, label: 'end-to-end case studies' },
   { value: 36, suffix: '+', label: 'high-fidelity screens' },
-  { value: 8, label: 'stage design process' },
+  { value: 9, label: 'stage design process' },
 ];
 
 /** Leave href empty to hide a link until you add it. */
@@ -65,6 +65,7 @@ export const skillGroups: SkillGroup[] = [
       'High-fidelity UI',
       'Prototyping',
       'Usability testing',
+      'Accessibility',
     ],
   },
 
@@ -79,42 +80,47 @@ export const processSteps: ProcessStep[] = [
   {
     title: 'Research',
     description: 'Interviews, surveys and competitor reviews to understand the real problem before proposing anything.',
-    example: 'Noctra: users opened three apps before giving up on finding a film.',
+    example: 'Medely: patients, older adults and caregivers kept asking "Did I take my medicine or not?"',
   },
   {
     title: 'Storytelling',
     description: 'Turn the research into a story with a real person at its centre, so everyone feels the problem before seeing a solution.',
-    example: 'Finvora: a comic strip of Arjun, 23, lost in trading jargon on his first day investing.',
+    example: 'Medely: the story of Meera, 58, who manages 2–3 daily medicines from memory.',
   },
   {
     title: 'Journey mapping',
     description: 'Map each step, feeling and workaround so the pain points become visible and specific.',
-    example: 'Hando: the repeated calls and texts around a missed delivery.',
+    example: 'Medely: a day of doses mapped step by step, down to the missed dose and the forgotten refill.',
   },
   {
     title: 'Information architecture',
     description: 'Organise content and navigation so people find things where they expect them.',
-    example: 'Medely: reminders, health and caregiver tools grouped by daily routine.',
+    example: 'Medely: everything grouped into Reminders, Health, Caregiver and Shop.',
   },
   {
     title: 'Wireframes',
     description: 'Low-fidelity layouts to test structure and flow quickly, without visual polish getting in the way.',
-    example: 'Noctra: paper sketches to mid-fidelity grids.',
+    example: 'Medely: low-fidelity screens to settle the home and dose flow before any colour.',
   },
   {
     title: 'High-fidelity design',
     description: 'Type, colour, components and real content — built as a consistent system.',
-    example: 'Hando: 12 screens built on one component set.',
+    example: 'Medely: 14 calm, consistent screens, from splash and onboarding to caregiver and shop.',
   },
   {
     title: 'Prototype',
     description: 'Clickable flows in Figma that feel close enough to real to test honestly.',
-    example: 'Hando: the full request, accept and confirm hand-off.',
+    example: 'Medely: the reminder flow with one-tap Taken, Skip and Snooze.',
   },
   {
     title: 'Testing',
     description: 'Watch real people use it, measure what happens, and iterate on what trips them up.',
-    example: 'Noctra: 5 participants, 4.4 / 5 average satisfaction.',
+    example: 'Medely: task completion rose from 58% to 75%, satisfaction from 32% to 80%.',
+  },
+  {
+    title: 'AI-Assisted Product Development',
+    description: 'Use AI tools like Claude and ChatGPT to speed up research synthesis, explore ideas and turn tested designs into working code, with a designer checking every output.',
+    example: 'Medely: tested screens turned into a coded, interactive case study with AI-assisted development.',
   },
 ];
 

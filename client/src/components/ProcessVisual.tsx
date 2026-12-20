@@ -14,20 +14,23 @@ const PINK = '#e0579f';
 const WARM = 'var(--warm)';
 const MINT = '#10b981';
 
-/** Research: interview bubbles appear while a magnifier scans them. */
+/** Research (Medely): the questions people asked themselves appear while a magnifier scans them. */
 function Research({ reduce }: { reduce: boolean }) {
   return (
     <>
       {[
-        { x: 18, y: 18, w: 96, c: ACCENT },
-        { x: 92, y: 52, w: 104, c: PINK },
-        { x: 30, y: 86, w: 84, c: WARM },
+        { x: 14, y: 16, w: 104, c: ACCENT, t: 'Did I take it?' },
+        { x: 96, y: 50, w: 108, c: PINK, t: 'Refill again?' },
+        { x: 26, y: 84, w: 98, c: WARM, t: 'Is Mum okay?' },
       ].map((b, i) => (
         <motion.g key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={VIEW} transition={{ delay: 0.15 + i * 0.25, duration: 0.5, ease }}>
           <rect x={b.x} y={b.y} width={b.w} height="26" rx="13" fill={b.c} opacity=".16" />
-          <circle cx={b.x + 13} cy={b.y + 13} r="6" fill={b.c} />
-          <rect x={b.x + 25} y={b.y + 9} width={b.w - 40} height="3.5" rx="1.75" fill={FG} opacity=".45" />
-          <rect x={b.x + 25} y={b.y + 15} width={(b.w - 40) * 0.6} height="3.5" rx="1.75" fill={FG} opacity=".25" />
+          {/* a little capsule instead of an avatar dot */}
+          <rect x={b.x + 6} y={b.y + 9} width="15" height="8" rx="4" fill={b.c} />
+          <line x1={b.x + 13.5} y1={b.y + 9} x2={b.x + 13.5} y2={b.y + 17} stroke="#fff" strokeWidth="1.4" />
+          <text x={b.x + 27} y={b.y + 16.5} fontSize="8.5" fontWeight="700" fill={FG} opacity=".75">
+            {b.t}
+          </text>
         </motion.g>
       ))}
       <motion.g
@@ -41,7 +44,7 @@ function Research({ reduce }: { reduce: boolean }) {
   );
 }
 
-/** Storytelling: a three-panel storyboard draws in, panel by panel — confusion, jargon, relief. */
+/** Storytelling (Medely): Meera's three-panel story — a forgotten pill, a gentle reminder, relief. */
 function Storytelling({ reduce }: { reduce: boolean }) {
   const ORANGE = '#f97316';
   const panels = [8, 79, 150];
@@ -63,60 +66,61 @@ function Storytelling({ reduce }: { reduce: boolean }) {
         </motion.g>
       ))}
 
-      {/* Panel 1: a person with a question */}
+      {/* Panel 1: Meera, unsure whether she took her pill */}
       <motion.g initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={VIEW} transition={{ delay: 0.45 }}>
         <circle cx="39" cy="66" r="9" fill={ORANGE} />
         <path d="M24 104 C 24 86, 54 86, 54 104 Z" fill={ORANGE} opacity=".85" />
-        <path d="M18 36 h28 a6 6 0 0 1 6 6 v6 a6 6 0 0 1 -6 6 h-16 l-6 5 v-5 h-6 a6 6 0 0 1 -6 -6 v-6 a6 6 0 0 1 6 -6 z" fill={FG} opacity=".1" />
+        <path d="M18 30 h28 a6 6 0 0 1 6 6 v12 a6 6 0 0 1 -6 6 h-16 l-6 5 v-5 h-6 a6 6 0 0 1 -6 -6 v-12 a6 6 0 0 1 6 -6 z" fill={FG} opacity=".1" />
+        <rect x="21" y="36" width="16" height="8" rx="4" fill={PINK} />
+        <line x1="29" y1="36" x2="29" y2="44" stroke="#fff" strokeWidth="1.4" />
         <motion.g animate={reduce ? undefined : { y: [0, -3, 0] }} transition={{ duration: 1.4, repeat: Infinity }}>
-          <text x="28" y="50" fontSize="12" fontWeight="900" fill={FG}>
+          <text x="40" y="45" fontSize="12" fontWeight="900" fill={FG}>
             ?
           </text>
         </motion.g>
       </motion.g>
 
-      {/* Panel 2: phone shouting jargon */}
+      {/* Panel 2: the phone gently reminds her */}
       <motion.g initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={VIEW} transition={{ delay: 0.8 }}>
         <rect x="96" y="40" width="28" height="52" rx="5" fill={FG} />
         <rect x="99" y="46" width="22" height="38" rx="2" fill={RAISED} />
         <motion.g
           animate={reduce ? undefined : { rotate: [-4, 4, -4] }}
-          transition={{ duration: 0.5, repeat: Infinity }}
+          transition={{ duration: 0.6, repeat: Infinity }}
           style={{ transformOrigin: '110px 36px' }}
         >
-          <rect x="86" y="28" width="48" height="15" rx="4" fill={PINK} />
-          <text x="110" y="39" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#fff">
-            F&amp;O?!
+          <rect x="88" y="27" width="44" height="15" rx="4" fill={MINT} />
+          <text x="110" y="38" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#fff">
+            8:00 AM
           </text>
         </motion.g>
-        {[54, 62, 70].map((y, k) => (
-          <rect key={y} x="102" y={y} width={[16, 12, 14][k]} height="3" rx="1.5" fill={FG} opacity=".3" />
-        ))}
-        <path d="M89 98 l4 -6 M131 98 l-4 -6 M110 102 v-6" stroke={PINK} strokeWidth="2" strokeLinecap="round" />
+        <rect x="102" y="56" width="16" height="8" rx="4" fill={PINK} />
+        <line x1="110" y1="56" x2="110" y2="64" stroke="#fff" strokeWidth="1.4" />
+        <rect x="102" y="70" width="16" height="6" rx="3" fill={MINT} />
+        <path d="M89 98 l4 -6 M131 98 l-4 -6 M110 102 v-6" stroke={MINT} strokeWidth="2" strokeLinecap="round" />
       </motion.g>
 
-      {/* Panel 3: relief, and things rising */}
+      {/* Panel 3: dose taken, and a smile */}
       <motion.g initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={VIEW} transition={{ delay: 1.15 }}>
         <circle cx="181" cy="66" r="9" fill={MINT} />
         <path d="M177 67 q4 4 8 0" stroke="#fff" strokeWidth="1.6" fill="none" strokeLinecap="round" />
         <path d="M166 104 C 166 86, 196 86, 196 104 Z" fill={MINT} opacity=".85" />
         <motion.path
-          d="M160 52 L172 44 L180 48 L198 32"
+          d="M170 40 L178 48 L194 30"
           fill="none"
           stroke={ACCENT}
-          strokeWidth="2.5"
+          strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
           initial={{ pathLength: 0 }}
           whileInView={{ pathLength: 1 }}
           viewport={VIEW}
-          transition={{ delay: 1.35, duration: 0.8 }}
+          transition={{ delay: 1.35, duration: 0.6 }}
         />
-        <path d="M191 31 L198 32 L197 39" fill="none" stroke={ACCENT} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
         {!reduce ? (
           <motion.circle
-            cx="198"
-            cy="32"
+            cx="194"
+            cy="30"
             r="3"
             fill={WARM}
             animate={{ r: [3, 9], opacity: [0.8, 0] }}
@@ -128,7 +132,7 @@ function Storytelling({ reduce }: { reduce: boolean }) {
   );
 }
 
-/** Journey map: an emotion line draws itself across stages, dipping at the pain point. */
+/** Journey map (Medely): a day of doses as an emotion line, dipping at the missed dose. */
 function Journey({ reduce }: { reduce: boolean }) {
   const grad = useGrad();
   const pts = [
@@ -182,22 +186,32 @@ function Journey({ reduce }: { reduce: boolean }) {
         />
       ) : null}
       <motion.text x="132" y="112" fontSize="10" fontWeight="700" fill={PINK} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={VIEW} transition={{ delay: 1.3 }}>
-        pain point
+        missed dose
       </motion.text>
     </>
   );
 }
 
-/** Information architecture: a sitemap tree grows from the root. */
+/** Information architecture (Medely): the app's sections grow from Home. */
 function Architecture() {
-  const kids = [40, 110, 180];
+  const kids = [
+    { x: 31, label: 'Reminders', c: ACCENT },
+    { x: 85, label: 'Health', c: PINK },
+    { x: 139, label: 'Caregiver', c: MINT },
+    { x: 193, label: 'Shop', c: WARM },
+  ];
   return (
     <>
-      <motion.rect x="86" y="10" width="48" height="22" rx="6" fill={ACCENT} initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={VIEW} transition={{ duration: 0.4, ease }} style={{ transformOrigin: '110px 21px' }} />
-      {kids.map((x, i) => (
-        <g key={x}>
+      <motion.g initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={VIEW} transition={{ duration: 0.4, ease }} style={{ transformOrigin: '110px 21px' }}>
+        <rect x="84" y="8" width="52" height="22" rx="6" fill={FG} />
+        <text x="110" y="22.5" textAnchor="middle" fontSize="9" fontWeight="800" fill={RAISED}>
+          Home
+        </text>
+      </motion.g>
+      {kids.map((k, i) => (
+        <g key={k.label}>
           <motion.path
-            d={`M110 32 V 46 H ${x} V 58`}
+            d={`M110 30 V 44 H ${k.x} V 54`}
             fill="none"
             stroke={FG}
             strokeOpacity=".35"
@@ -207,22 +221,16 @@ function Architecture() {
             viewport={VIEW}
             transition={{ delay: 0.3 + i * 0.12, duration: 0.5 }}
           />
-          <motion.rect
-            x={x - 22}
-            y="58"
-            width="44"
-            height="18"
-            rx="5"
-            fill={[PINK, WARM, MINT][i]}
-            initial={{ opacity: 0, y: -6 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={VIEW}
-            transition={{ delay: 0.6 + i * 0.12, duration: 0.4 }}
-          />
+          <motion.g initial={{ opacity: 0, y: -6 }} whileInView={{ opacity: 1, y: 0 }} viewport={VIEW} transition={{ delay: 0.6 + i * 0.12, duration: 0.4 }}>
+            <rect x={k.x - 25} y="54" width="50" height="18" rx="5" fill={k.c} />
+            <text x={k.x} y="66" textAnchor="middle" fontSize="7.4" fontWeight="800" fill="#fff">
+              {k.label}
+            </text>
+          </motion.g>
           {[0, 1].map((j) => (
             <motion.g key={j} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={VIEW} transition={{ delay: 1 + i * 0.12 + j * 0.1 }}>
-              <path d={`M${x} 76 V ${88 + j * 16} H ${x + 10}`} fill="none" stroke={FG} strokeOpacity=".25" strokeWidth="1.5" />
-              <rect x={x + 10} y={83 + j * 16} width="22" height="10" rx="3" fill={FG} opacity=".14" />
+              <path d={`M${k.x} 72 V ${86 + j * 15}`} fill="none" stroke={k.c} strokeOpacity=".5" strokeWidth="1.5" />
+              <rect x={k.x - 15} y={81 + j * 15} width="30" height="9" rx="3" fill={k.c} opacity=".28" />
             </motion.g>
           ))}
         </g>
@@ -231,7 +239,7 @@ function Architecture() {
   );
 }
 
-/** Wireframes: three low-fi screens snap into a row, their blocks sketching in. */
+/** Wireframes (Medely): three low-fi phone screens snap into a row, their blocks sketching in. */
 function Wireframes({ reduce }: { reduce: boolean }) {
   return (
     <>
@@ -276,7 +284,7 @@ function Wireframes({ reduce }: { reduce: boolean }) {
   );
 }
 
-/** High-fidelity: a polished card with gradient header, toggles and a glowing button. */
+/** High-fidelity (Medely): the polished dose card, with today's medicines and a Taken button. */
 function HighFidelity({ reduce }: { reduce: boolean }) {
   const grad = useGrad();
   return (
@@ -284,15 +292,25 @@ function HighFidelity({ reduce }: { reduce: boolean }) {
       <motion.g initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={VIEW} transition={{ duration: 0.6, ease }} style={{ transformOrigin: '110px 63px' }}>
         <rect x="48" y="8" width="124" height="110" rx="14" fill={RAISED} stroke={FG} strokeOpacity=".12" />
         <rect x="56" y="16" width="108" height="40" rx="9" fill={grad} />
-        <circle cx="72" cy="36" r="8" fill="#fff" opacity=".85" />
-        <rect x="86" y="30" width="48" height="5" rx="2.5" fill="#fff" />
-        <rect x="86" y="39" width="30" height="4" rx="2" fill="#fff" opacity=".7" />
-        {[64, 80].map((y, i) => (
-          <g key={y}>
-            <rect x="58" y={y} width="56" height="5" rx="2.5" fill={FG} opacity=".55" />
-            <rect x="136" y={y - 3} width="22" height="12" rx="6" fill={i === 0 ? MINT : FG} opacity={i === 0 ? 1 : 0.18} />
+        <circle cx="72" cy="36" r="9" fill="#fff" opacity=".9" />
+        <rect x="66" y="32" width="12" height="7" rx="3.5" fill={PINK} />
+        <text x="86" y="34" fontSize="8" fontWeight="800" fill="#fff">
+          Metformin 500mg
+        </text>
+        <text x="86" y="45" fontSize="6.8" fontWeight="600" fill="#fff" opacity=".85">
+          8:00 AM · Today
+        </text>
+        {[
+          { y: 64, t: 'Vitamin D' },
+          { y: 80, t: 'Aspirin 75mg' },
+        ].map((row, i) => (
+          <g key={row.y}>
+            <text x="58" y={row.y + 6} fontSize="7.4" fontWeight="700" fill={FG} opacity=".7">
+              {row.t}
+            </text>
+            <rect x="136" y={row.y - 3} width="22" height="12" rx="6" fill={i === 0 ? MINT : FG} opacity={i === 0 ? 1 : 0.18} />
             <motion.circle
-              cy={y + 3}
+              cy={row.y + 3}
               r="4.5"
               fill="#fff"
               initial={{ cx: 142 }}
@@ -301,7 +319,10 @@ function HighFidelity({ reduce }: { reduce: boolean }) {
             />
           </g>
         ))}
-        <rect x="58" y="96" width="104" height="14" rx="7" fill={ACCENT} />
+        <rect x="58" y="96" width="104" height="15" rx="7.5" fill={MINT} />
+        <text x="110" y="106.5" textAnchor="middle" fontSize="8" fontWeight="800" fill="#fff">
+          Taken
+        </text>
       </motion.g>
       {[
         [30, 30, ACCENT],
@@ -324,22 +345,32 @@ function HighFidelity({ reduce }: { reduce: boolean }) {
   );
 }
 
-/** Prototype: tap on one screen, a connector flows, the next screen lights up. */
+/** Prototype (Medely): tap Taken on the reminder, a connector flows, the dose is checked off. */
 function Prototype({ reduce }: { reduce: boolean }) {
   return (
     <>
       {[34, 134].map((x, i) => (
         <g key={x}>
           <rect x={x} y="10" width="54" height="106" rx="10" fill={RAISED} stroke={FG} strokeOpacity=".5" strokeWidth="2" />
-          <rect x={x + 7} y="20" width="40" height="18" rx="4" fill={i === 0 ? ACCENT : PINK} opacity=".85" />
-          {[46, 54, 62].map((y) => (
+          <rect x={x + 7} y="20" width="40" height="20" rx="4" fill={i === 0 ? ACCENT : MINT} opacity=".9" />
+          {i === 0 ? (
+            <text x={x + 27} y="33" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="#fff">
+              8:00 AM
+            </text>
+          ) : (
+            <path d={`M${x + 19} 30 l5 5 l10 -10`} fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+          )}
+          {[48, 56, 64].map((y) => (
             <rect key={y} x={x + 7} y={y} width="34" height="4" rx="2" fill={FG} opacity=".2" />
           ))}
-          <rect x={x + 7} y="92" width="40" height="12" rx="6" fill={i === 0 ? FG : MINT} opacity={i === 0 ? 0.9 : 1} />
+          <rect x={x + 7} y="90" width="40" height="14" rx="7" fill={i === 0 ? MINT : FG} opacity={i === 0 ? 1 : 0.15} />
+          <text x={x + 27} y="99.5" textAnchor="middle" fontSize="6.8" fontWeight="800" fill={i === 0 ? '#fff' : FG} opacity={i === 0 ? 1 : 0.6}>
+            {i === 0 ? 'Taken' : 'Done'}
+          </text>
         </g>
       ))}
       <motion.path
-        d="M84 98 C 110 98, 108 30, 134 30"
+        d="M84 97 C 110 97, 108 30, 134 30"
         fill="none"
         stroke={ACCENT}
         strokeWidth="2.5"
@@ -349,58 +380,143 @@ function Prototype({ reduce }: { reduce: boolean }) {
       />
       <path d="M128 25 L 135 30 L 128 35" fill="none" stroke={ACCENT} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
       {!reduce ? (
-        <motion.circle cx="61" cy="98" fill={ACCENT} animate={{ r: [3, 16], opacity: [0.7, 0] }} transition={{ duration: 1.4, repeat: Infinity, repeatDelay: 0.4 }} />
+        <motion.circle cx="61" cy="97" fill={MINT} animate={{ r: [3, 16], opacity: [0.7, 0] }} transition={{ duration: 1.4, repeat: Infinity, repeatDelay: 0.4 }} />
       ) : null}
-      <circle cx="61" cy="98" r="4" fill="#fff" stroke={ACCENT} strokeWidth="2" />
     </>
   );
 }
 
-/** Testing: bars rise and a satisfaction score fills to 4.4 / 5. */
+/** Testing (Medely): before-and-after bars rise — task completion 58% → 75%, satisfaction 32% → 80%. */
 function Testing() {
   const grad = useGrad();
-  const bars = [46, 62, 54, 80, 92];
+  const groups = [
+    { x: 30, label: 'Task completion', before: 58, after: 75 },
+    { x: 124, label: 'Satisfaction', before: 32, after: 80 },
+  ];
+  const base = 100;
+  const k = 0.82;
   return (
     <>
-      <line x1="20" y1="112" x2="140" y2="112" stroke={FG} strokeOpacity=".2" strokeWidth="2" />
-      {bars.map((h, i) => (
-        <motion.rect
-          key={i}
-          x={26 + i * 22}
-          width="14"
-          rx="4"
-          fill={i === bars.length - 1 ? grad : ACCENT}
-          opacity={i === bars.length - 1 ? 1 : 0.35 + i * 0.12}
-          initial={{ height: 0, y: 112 }}
-          whileInView={{ height: h, y: 112 - h }}
-          viewport={VIEW}
-          transition={{ delay: 0.1 + i * 0.12, duration: 0.7, ease }}
-        />
+      <line x1="16" y1={base} x2="204" y2={base} stroke={FG} strokeOpacity=".2" strokeWidth="2" />
+      {groups.map((g, gi) => (
+        <g key={g.label}>
+          {[g.before, g.after].map((v, i) => {
+            const h = v * k;
+            const x = g.x + i * 34;
+            return (
+              <g key={i}>
+                <motion.rect
+                  x={x}
+                  y={base - h}
+                  width="26"
+                  height={h}
+                  rx="5"
+                  fill={i === 1 ? grad : FG}
+                  opacity={i === 1 ? 1 : 0.22}
+                  style={{ transformBox: 'fill-box', transformOrigin: '50% 100%' }}
+                  initial={{ scaleY: 0 }}
+                  whileInView={{ scaleY: 1 }}
+                  viewport={VIEW}
+                  transition={{ delay: 0.15 + gi * 0.3 + i * 0.2, duration: 0.8, ease }}
+                />
+                <motion.text
+                  x={x + 13}
+                  y={base - h - 5}
+                  textAnchor="middle"
+                  fontSize="9"
+                  fontWeight="800"
+                  fill={FG}
+                  opacity={i === 1 ? 1 : 0.55}
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: i === 1 ? 1 : 0.55 }}
+                  viewport={VIEW}
+                  transition={{ delay: 0.9 + gi * 0.3 + i * 0.2 }}
+                >
+                  {v}%
+                </motion.text>
+              </g>
+            );
+          })}
+          <text x={g.x + 30} y={base + 14} textAnchor="middle" fontSize="7.6" fontWeight="700" fill={FG} opacity=".6">
+            {g.label}
+          </text>
+        </g>
       ))}
-      <g>
-        <rect x="150" y="30" width="58" height="62" rx="12" fill={RAISED} stroke={FG} strokeOpacity=".12" />
-        <motion.text x="179" y="64" textAnchor="middle" fontSize="20" fontWeight="800" fill={FG} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={VIEW} transition={{ delay: 0.8 }}>
-          4.4
-        </motion.text>
-        {[0, 1, 2, 3, 4].map((s) => (
-          <motion.path
-            key={s}
-            d="M0 -4 L1.2 -1.2 L4 -1.2 L1.8 0.6 L2.6 3.4 L0 1.8 L-2.6 3.4 L-1.8 0.6 L-4 -1.2 L-1.2 -1.2 Z"
-            transform={`translate(${163 + s * 8} 78)`}
-            fill={s < 4 ? WARM : FG}
-            fillOpacity={s < 4 ? 1 : 0.2}
-            initial={{ scale: 0 }}
-            whileInView={{ scale: 1 }}
-            viewport={VIEW}
-            transition={{ delay: 0.9 + s * 0.1, type: 'spring', stiffness: 400, damping: 12 }}
-          />
-        ))}
-      </g>
     </>
   );
 }
 
-const SCENES = [Research, Storytelling, Journey, Architecture, Wireframes, HighFidelity, Prototype, Testing];
+/** AI-assisted product development: a design screen flows through an AI spark into working code. */
+function AIBuild({ reduce }: { reduce: boolean }) {
+  const grad = useGrad();
+  return (
+    <>
+      {/* the design */}
+      <motion.g initial={{ opacity: 0, x: -10 }} whileInView={{ opacity: 1, x: 0 }} viewport={VIEW} transition={{ duration: 0.5, ease }}>
+        <rect x="14" y="14" width="54" height="98" rx="10" fill={RAISED} stroke={FG} strokeOpacity=".5" strokeWidth="2" />
+        <rect x="21" y="24" width="40" height="18" rx="4" fill={grad} />
+        <rect x="21" y="50" width="30" height="4" rx="2" fill={FG} opacity=".25" />
+        <rect x="21" y="58" width="36" height="4" rx="2" fill={FG} opacity=".18" />
+        <rect x="21" y="88" width="40" height="12" rx="6" fill={MINT} />
+      </motion.g>
+      {/* the flow */}
+      <motion.path
+        d="M72 63 C 86 63, 92 63, 100 63 M 120 63 C 128 63, 134 63, 146 63"
+        fill="none"
+        stroke={ACCENT}
+        strokeWidth="2.5"
+        strokeDasharray="5 5"
+        animate={reduce ? undefined : { strokeDashoffset: [0, -40] }}
+        transition={{ duration: 1.2, repeat: Infinity, ease: 'linear' }}
+      />
+      <path d="M140 58 L147 63 L140 68" fill="none" stroke={ACCENT} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+      {/* the AI spark */}
+      <motion.g
+        animate={reduce ? undefined : { rotate: [0, 90, 180], scale: [1, 1.15, 1] }}
+        transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+        style={{ transformBox: 'fill-box', transformOrigin: '50% 50%' }}
+      >
+        <path d="M110 49 C 111 58, 115 62, 124 63 C 115 64, 111 68, 110 77 C 109 68, 105 64, 96 63 C 105 62, 109 58, 110 49 Z" fill={WARM} />
+      </motion.g>
+      <text x="110" y="96" textAnchor="middle" fontSize="8" fontWeight="800" fill={FG} opacity=".6">
+        AI
+      </text>
+      {/* the code */}
+      <motion.g initial={{ opacity: 0, x: 10 }} whileInView={{ opacity: 1, x: 0 }} viewport={VIEW} transition={{ delay: 0.3, duration: 0.5, ease }}>
+        <rect x="150" y="24" width="60" height="78" rx="8" fill="#14162e" stroke="#fff" strokeOpacity=".12" />
+        {[0, 1, 2].map((d) => (
+          <circle key={d} cx={158 + d * 6} cy="31" r="2" fill={[PINK, WARM, MINT][d]} />
+        ))}
+        <text x="157" y="48" fontSize="8.5" fontWeight="800" fill={MINT}>
+          {'</>'}
+        </text>
+        {[
+          { y: 56, w: 40, c: ACCENT },
+          { y: 64, w: 30, c: PINK },
+          { y: 72, w: 44, c: '#fff' },
+          { y: 80, w: 24, c: WARM },
+          { y: 88, w: 36, c: '#fff' },
+        ].map((l, i) => (
+          <motion.rect
+            key={l.y}
+            x="157"
+            y={l.y}
+            height="3.5"
+            rx="1.75"
+            fill={l.c}
+            opacity=".75"
+            initial={{ width: 0 }}
+            whileInView={{ width: l.w }}
+            viewport={VIEW}
+            transition={{ delay: 0.8 + i * 0.25, duration: 0.45 }}
+          />
+        ))}
+      </motion.g>
+    </>
+  );
+}
+
+const SCENES = [Research, Storytelling, Journey, Architecture, Wireframes, HighFidelity, Prototype, Testing, AIBuild];
 
 /** One animated illustration per process step, matched by index. */
 export function ProcessVisual({ index }: { index: number }) {
