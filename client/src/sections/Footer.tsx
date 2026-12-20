@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
+import { Goodnight } from '../components/Goodnight';
 import { SocialIcon } from '../components/SocialIcon';
 import { profile, socials } from '../data/site';
 import { useScrolled } from '../hooks/useScrolled';
@@ -19,6 +20,8 @@ export function Footer() {
     <>
       <footer className="relative overflow-hidden border-t border-line pt-14 pb-10">
         <div aria-hidden className="aurora ambient -bottom-40 left-1/3 size-[30rem] bg-[#c9c0ff]" />
+        {/* Closing scene: the lamp from the intro, still lit; pull to switch it off */}
+        <Goodnight />
         {/* Giant wordmark: outlined, fills with a gradient on hover */}
         <div className="container-page relative">
           <p

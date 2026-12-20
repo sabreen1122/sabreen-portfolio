@@ -46,7 +46,7 @@ export function Process() {
               </span>
             </>
           } eyebrow="03 · Process" align="split">
-          Nine stages, in order — though real projects loop back. Each one is shown through Medely, my medication reminder app.
+          Nine stages, in order — though real projects loop back.
         </SectionHeading>
 
         <div className="relative">
@@ -93,12 +93,6 @@ export function Process() {
                       </span>
                     </h3>
                     <p className={`mt-2 max-w-[44ch] text-muted ${flip ? '' : 'md:ml-auto'}`}>{step.description}</p>
-                    <p
-                      className="mt-3 inline-block rounded-xl px-3.5 py-2 text-left text-[0.925rem]"
-                      style={{ background: `color-mix(in oklab, ${tint} 12%, transparent)` }}
-                    >
-                      {step.example}
-                    </p>
                   </motion.div>
 
                   {/* Visual */}

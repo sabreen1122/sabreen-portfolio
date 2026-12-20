@@ -1,0 +1,1684 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volt: EV charging app redesign · Sabreen Banu</title>
+<meta name="description" content="UX case study by Sabreen Banu: redesigning an EV charging app so drivers find a free, compatible charger and start charging in two taps.">
+<meta name="author" content="Sabreen Banu">
+<meta name="theme-color" content="#101820">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Volt: EV charging, decided in two taps · UX case study by Sabreen Banu">
+<meta property="og:description" content="Problem, research, wireframes, an interactive prototype and before/after screens for an EV charging app redesign.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101820'/%3E%3Cpath d='M35 10 16 37h13l-3 17 21-28H34z' fill='%23C8F25A'/%3E%3C/svg%3E">
+<meta name="claude:search" content="An interactive UX portfolio case study for a concept EV charging app redesign. Visitors drag a slider to compare before and after phone screens for each step, see the UX principles behind each change, and watch animated results. Dark ink and lime green look set in Poppins, like a product designer portfolio page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{color-scheme:light;--ink:#101820;--ink2:#1B2530;--ink3:#2B3540;--lime:#C8F25A;--bg:#F3F5F0;--card:#fff;--muted:#5B6470;--soft:#8F9AA5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.sg{font-family:inherit}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+section{padding:110px 0}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--muted)}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px var(--ink)}
+.dark .kicker{color:#AEB7C0}.dark .kicker i{box-shadow:none}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.1;font-weight:700;letter-spacing:-.03em;margin-top:12px}
+.sub{font-size:18px;color:var(--muted);margin-top:12px;max-width:560px}
+.dark{background:var(--ink);color:#fff}.dark .sub{color:#AEB7C0}
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s!important}.d2{transition-delay:.16s!important}.d3{transition-delay:.24s!important}.d4{transition-delay:.32s!important}.d5{transition-delay:.4s!important}
+.phone a{pointer-events:none}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.spot{position:relative;overflow:hidden}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(200,242,90,.2),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none;z-index:0}
+.spot:hover::before{opacity:1}
+.spot>*{position:relative;z-index:1}
+.tilt{will-change:transform}
+.tilt.tilting{transition:transform .12s ease-out!important}
+.js h2.reveal{opacity:1;transform:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w>span{display:inline-block;transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.in .w>span,.in.w>span,h2.in .w>span{transform:none}
+.ucard .viz{transition:background .3s}.ucard:hover .viz{background:#E6EBDF}
+.stage .hphone{transition:transform .4s}
+@media (prefers-reduced-motion:reduce){.w>span{transform:none!important}.jr .stop .ic{background:var(--ink)!important;border-color:var(--ink)!important}.jr .stop .ic svg{stroke:#C8F25A!important}.tprog{transform:none!important}.tcar{left:100%!important}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- progress + nav -->
+<style>
+.bar{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--lime);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+body>nav{position:sticky;top:12px;z-index:50;padding:0 16px;height:0;overflow:visible}
+body>nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px;max-width:1040px;padding:0 8px 0 16px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(16,24,32,.07);border-radius:999px;box-shadow:0 12px 32px -18px rgba(16,24,32,.35)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;text-decoration:none;color:var(--ink)}
+.logo span{width:30px;height:30px;border-radius:9px;background:var(--ink);display:grid;place-items:center}
+body>nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+body>nav ul a{display:block;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;transition:background .2s,color .2s}
+body>nav ul a:hover,body>nav ul a.on{background:var(--ink);color:#fff}
+@media(max-width:820px){body>nav ul{display:none}}
+</style>
+<div class="bar" id="bar"></div>
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Volt case study by Sabreen Banu"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="#C8F25A" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>Volt</a>
+    <ul>
+      <li><a href="#problem">Problem</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#wireframes">Wireframes</a></li>
+      <li><a href="#try">Try it</a></li>
+      <li><a href="#redesign">Redesign</a></li>
+      <li><a href="#ux">UX principles</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li><a href="#learned">Learnings</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<style>
+.hero{padding:120px 0 100px;position:relative;overflow:hidden;isolation:isolate}
+.mesh{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.mesh i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55}
+.mesh i:nth-child(1){width:520px;height:520px;background:#D9F98A;left:-120px;top:-80px;animation:drift 18s ease-in-out infinite alternate}
+.mesh i:nth-child(2){width:420px;height:420px;background:#A8EAD6;right:-80px;top:120px;animation:drift 22s ease-in-out infinite alternate-reverse}
+.mesh i:nth-child(3){width:360px;height:360px;background:#F3F7C9;left:40%;bottom:-120px;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.12)}}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,5.4vw,68px);line-height:1.02;font-weight:800;letter-spacing:-.045em;margin:20px 0}
+.hero h1 mark{background:linear-gradient(transparent 62%,var(--lime) 62%);color:inherit;padding:0 4px}
+.hero .lead{font-size:19px;color:var(--muted);max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 34px}
+.chips b{color:var(--ink);background:var(--lime);border-radius:6px;padding:0 6px;margin-right:4px}
+.chips span{background:var(--card);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;box-shadow:0 1px 0 rgba(16,24,32,.06)}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:16px 26px;border-radius:16px;transition:transform .25s,box-shadow .25s}
+.cta:hover{transform:translateY(-3px);box-shadow:0 14px 30px -12px rgba(16,24,32,.5)}
+.cta svg{transition:transform .25s}.cta:hover svg{transform:translateY(3px)}
+.stage{position:relative;height:640px;display:grid;place-items:center}
+.ripple{position:absolute;width:300px;height:300px;border-radius:50%;border:2px solid rgba(200,242,90,.9);animation:rip 3.6s ease-out infinite}.ripple.r2{animation-delay:1.8s}
+@keyframes rip{from{transform:scale(.6);opacity:.9}to{transform:scale(1.7);opacity:0}}
+.glow{position:absolute;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(200,242,90,.55),rgba(200,242,90,0) 68%);animation:pulse 6s ease-in-out infinite}
+.hphone{zoom:.82;animation:float 6s ease-in-out infinite;position:relative}
+.hphone circle[stroke-dasharray="366 591"]{animation:ring 2.4s cubic-bezier(.3,.7,.2,1) .4s both}
+.badge{position:absolute;background:var(--card);border-radius:16px;padding:12px 16px;box-shadow:0 18px 40px -16px rgba(16,24,32,.35);display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;animation:float 6s ease-in-out infinite}
+.badge small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.badge b{width:34px;height:34px;border-radius:10px;background:var(--ink);display:grid;place-items:center;flex:none}
+.b1{top:200px;left:50%;margin-left:-330px;animation-delay:-1.5s}.b2{top:300px;left:50%;margin-left:112px;animation-delay:-3s}.b3{top:460px;left:50%;margin-left:-316px;animation-delay:-4.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.08);opacity:.6}}
+@keyframes ring{from{stroke-dasharray:0 591}}
+
+.hero .wrap.sw2{display:block}
+.stage{position:relative;height:660px;display:grid;place-items:center;border-radius:40px;background:radial-gradient(circle at 50% 42%,#EAFBB0 0,#C8F25A 62%);overflow:hidden;isolation:isolate}
+.blob{position:absolute;width:560px;height:560px;animation:spinb 40s linear infinite;opacity:.35;z-index:-1}
+.dots{position:absolute;width:160px;height:160px;right:24px;top:24px;z-index:-1}
+.dots+.dots{display:none}
+@keyframes spinb{to{transform:rotate(360deg)}}
+.fan{position:relative;width:100%;height:600px;margin-top:-40px}
+.fphone{position:absolute;left:50%;top:50%;width:360px;height:740px;margin:-370px 0 0 -180px;transition:transform .9s cubic-bezier(.2,.8,.2,1),filter .9s,opacity .9s}
+.fphone.p0{transform:scale(.74);z-index:3}
+.fphone.p1{transform:translateX(170px) rotate(9deg) scale(.64);z-index:2;filter:brightness(.92) saturate(.9)}
+.fphone.p2{transform:translateX(-170px) rotate(-9deg) scale(.64);z-index:1;filter:brightness(.92) saturate(.9)}
+.fphone.p0 circle[stroke-dasharray="366 591"]{animation:ring 2.2s cubic-bezier(.3,.7,.2,1) .3s both}
+.fnav{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:6px;background:#fff;border-radius:999px;padding:5px;box-shadow:0 14px 30px -16px rgba(16,24,32,.4);z-index:4}
+.fnav button{font:inherit;font-size:14px;font-weight:600;border:0;background:none;color:var(--muted);border-radius:999px;padding:8px 16px;min-height:40px;cursor:pointer;transition:background .3s,color .3s}
+.fnav button[aria-pressed="true"]{background:var(--ink);color:var(--lime)}
+.fnav button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media(max-width:1100px){.fphone.p1{transform:translateX(130px) rotate(8deg) scale(.6)}.fphone.p2{transform:translateX(-130px) rotate(-8deg) scale(.6)}}
+@media(max-width:900px){.stage{height:540px;border-radius:28px}.fan{height:520px}.fphone.p0{transform:scale(.62)}.fphone.p1{transform:translateX(96px) rotate(8deg) scale(.5)}.fphone.p2{transform:translateX(-96px) rotate(-8deg) scale(.5)}.blob{width:400px;height:400px}}
+
+.scene{position:relative;height:300px;margin-top:40px;border-radius:32px;background:linear-gradient(180deg,#E9EEE3 0,#F6F8F2 100%);overflow:hidden}
+.sun{position:absolute;right:22%;top:34px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,#E2F7A8,rgba(226,247,168,0) 70%)}
+.city{position:absolute;left:0;right:0;bottom:68px;display:flex;align-items:flex-end;gap:14px;padding:0 30px;opacity:.9}
+.city i{display:block;background:#DCE2D6;border-radius:6px 6px 0 0}
+.roadband{position:absolute;left:0;right:0;bottom:0;height:56px;background:#101820}
+.roadband::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px;background:#C9D0C4;border-top:2px solid #B4BCAE}
+.lane{position:absolute;left:0;right:-80px;top:26px;height:4px;background:repeating-linear-gradient(90deg,#3A4652 0 40px,transparent 40px 80px)}
+.station{position:absolute;right:90px;bottom:52px}
+.cable{position:absolute;right:150px;bottom:0;overflow:visible}
+.car{position:absolute;right:260px;bottom:14px}
+.scene.run .car svg{animation:bob .25s ease-in-out 9 alternate}
+@keyframes bob{to{transform:translateY(-1.5px)}}
+.wheel{transform-box:fill-box;transform-origin:center}
+.batt{position:absolute;right:300px;bottom:162px;display:flex;align-items:center;gap:8px;background:var(--lime);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;box-shadow:0 12px 24px -12px rgba(16,24,32,.5)}
+.btrack{width:80px;height:8px;border-radius:4px;background:rgba(16,24,32,.15);overflow:hidden}
+.bfill{display:block;height:100%;width:80%;background:#101820;border-radius:4px}
+.steps3{position:absolute;left:24px;top:22px;display:flex;gap:8px;flex-wrap:wrap}
+.steps3 span{font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px;background:#fff;color:var(--ink)}
+.sreplay{top:20px;right:20px}
+/* timeline (runs when .run) */
+.scene.run .car{animation:drive 2.4s cubic-bezier(.2,.8,.25,1) both}
+.scene.run .wheel{animation:spin .5s linear 5 both}
+.scene.run .lane{animation:lane .3s linear 8}
+.scene.run .cbase,.scene.run .cflow{stroke-dasharray:220;animation:draw .7s ease 2.5s both}
+.scene.run .cflow{animation:draw .7s ease 2.5s both,flow .8s linear 3.2s infinite}
+.scene.run .batt{animation:popin .5s cubic-bezier(.3,1.5,.5,1) 3s both}
+.scene.run .bfill{animation:fill 3.2s ease-out 3.2s both}
+.scene.run .sled{animation:blink 1s ease-in-out 3.2s infinite}
+.scene.run .hl{animation:blink 1.2s ease-in-out infinite}
+.scene.run .s1{animation:hi 2.4s both}
+.scene.run .s2{animation:hi 1s 2.4s both}
+.scene.run .s3{animation:hiOn .6s 3.3s both}
+@keyframes drive{from{transform:translateX(-1200px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes lane{to{transform:translateX(-80px)}}
+@keyframes draw{from{stroke-dashoffset:220}to{stroke-dashoffset:0}}
+@keyframes flow{from{stroke-dasharray:6 14;stroke-dashoffset:0}to{stroke-dasharray:6 14;stroke-dashoffset:-40}}
+@keyframes popin{from{opacity:0;transform:translateY(16px) scale(.7)}}
+@keyframes fill{from{width:34%}to{width:80%}}
+@keyframes blink{50%{opacity:.25}}
+@keyframes hi{0%,99%{background:var(--ink);color:var(--lime)}100%{background:#fff;color:var(--ink)}}
+@keyframes hiOn{from{background:#fff;color:var(--ink)}to{background:var(--ink);color:var(--lime)}}
+@media(max-width:900px){.scene{zoom:.62}.city i:nth-child(n+6){display:none}}
+@media(max-width:1100px){.badge{display:none}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.stage{height:520px}.hphone{zoom:.66}}
+</style>
+<header class="hero" id="top">
+  <div class="mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div>
+      <div class="kicker reveal"><i></i>UX case study by Sabreen Banu · Concept project</div>
+      <h1 class="reveal d1">EV charging,<br><mark>decided</mark> in<br>two taps.</h1>
+      <p class="lead reveal d2">I redesigned how drivers find, reserve and use a public charger, so the app gives an answer instead of a map to decode.</p>
+      <div class="chips reveal d3"><span><b>4</b> moments redesigned</span><span><b>6</b> UX principles</span><span><b>2-tap</b> charging</span><span>Concept · 2026</span></div>
+      <a class="cta mag reveal d4" href="#redesign">See the redesign <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8F25A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+    </div>
+    <div class="stage reveal d2">
+      <svg class="blob" viewBox="0 0 200 200" aria-hidden="true"><path fill="#FFFFFF" d="M45.7,-58.9C58.4,-47.2,67,-31.5,71.1,-14.2C75.2,3.1,74.8,22,66.1,36.4C57.4,50.8,40.4,60.7,22.4,66.9C4.4,73.1,-14.6,75.6,-31.6,69.6C-48.6,63.6,-63.6,49.1,-70.5,31.7C-77.4,14.3,-76.2,-6,-68.9,-22.6C-61.6,-39.2,-48.2,-52.1,-33.4,-63.3C-18.6,-74.5,-2.4,-84,11.9,-80.7C26.2,-77.4,33,-70.6,45.7,-58.9Z" transform="translate(100 100)"/></svg>
+      <svg class="dots" viewBox="0 0 120 120" aria-hidden="true"><defs><pattern id="dp" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="#101820" opacity=".18"/></pattern></defs><rect width="120" height="120" fill="url(#dp)"/></svg>
+      <div class="fan" aria-hidden="true">
+        <div class="fphone p1 phone"><div style="width: 360px; height: 740px; padding: 10px; border-radius: 52px; background: #101820; box-shadow: 0 30px 60px -20px rgba(16,24,32,.35)">
+          <div style="position: relative; width: 340px; height: 720px; border-radius: 42px; background: #F6F7F4; overflow: hidden">
+            <div style="position: absolute; top: 12px; left: 50%; margin-left: -48px; width: 96px; height: 28px; border-radius: 20px; background: #101820; z-index: 3"></div>
+            <div style="padding: 54px 18px 0; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; align-items: center; justify-content: space-between">
+                <div><div style="font-size: 13px; color: #5B6470">Good evening</div><div class="sg" style="font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Arjun</div></div>
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: #101820; color: var(--lime); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">AK</div>
+              </div>
+              <!-- car card -->
+              <div style="padding: 14px 16px; border-radius: 20px; background: #101820; color: #fff; display: flex; flex-direction: column; gap: 10px">
+                <div style="display: flex; justify-content: space-between; align-items: baseline"><div class="sg" style="font-size: 16px; font-weight: 600">Nexon EV</div><div style="font-size: 12px; color: #B8C0C8">CCS2 · 50 kW max</div></div>
+                <div style="height: 8px; border-radius: 4px; background: #2B3540"><div style="width: 34%; height: 8px; border-radius: 4px; background: var(--lime)"></div></div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px"><span><strong class="sg" style="font-size: 18px">34%</strong> battery</span><span style="color: #DDE2E6">112 km range</span></div>
+              </div>
+              <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6470">Best match right now</div>
+              <!-- hero card -->
+              <div style="margin-top: -4px; padding: 16px; border-radius: 22px; background: #fff; box-shadow: 0 8px 24px -12px rgba(16,24,32,.25); display: flex; flex-direction: column; gap: 12px">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start">
+                  <div><div class="sg" style="font-size: 18px; font-weight: 700">Tata Power</div><div style="font-size: 13px; color: #5B6470; margin-top: 2px">Phoenix Mall · 2.1 km · 6 min</div></div>
+                  <span style="flex: none; padding: 5px 9px; border-radius: 999px; background: var(--lime); font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 5px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #1C7A35"></span>3 of 4 free</span>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+                  <div style="padding: 9px 10px; border-radius: 12px; background: #F2F4F0"><div class="sg" style="font-size: 16px; font-weight: 700">50 kW</div><div style="font-size: 11px; color: #5B6470">your speed</div></div>
+                  <div style="padding: 9px 10px; border-radius: 12px; background: #F2F4F0"><div class="sg" style="font-size: 16px; font-weight: 700">₹21</div><div style="font-size: 11px; color: #5B6470">per kWh</div></div>
+                  <div style="padding: 9px 10px; border-radius: 12px; background: #F2F4F0"><div class="sg" style="font-size: 16px; font-weight: 700">38 min</div><div style="font-size: 11px; color: #5B6470">to 80%</div></div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #1C6B30; font-weight: 500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fits your CCS2 plug · covered parking</div>
+                <a href="#" tabindex="-1" style="height: 48px; border-radius: 14px; background: #101820; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px">Reserve and navigate<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center"><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6470">Also nearby</div><div style="font-size: 12px; font-weight: 600">See map</div></div>
+              <div style="margin-top: -4px; display: flex; flex-direction: column; gap: 8px">
+                <div style="padding: 11px 14px; border-radius: 16px; background: #fff; display: flex; justify-content: space-between; align-items: center">
+                  <div><div style="font-size: 14px; font-weight: 600">Statiq Hub, Whitefield</div><div style="font-size: 12px; color: #5B6470">3.4 km · 60 kW · ₹19/kWh</div></div>
+                  <span style="padding: 4px 8px; border-radius: 999px; background: #E4F4DF; color: #1C6B30; font-size: 12px; font-weight: 600">1 free</span>
+                </div>
+              </div>
+            </div>
+            <nav style="position: absolute; left: 12px; right: 12px; bottom: 14px; height: 60px; border-radius: 20px; background: #101820; display: flex; justify-content: space-around; align-items: center; font-size: 11px; color: #B8C0C8">
+              <span style="display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 14px; background: var(--lime); color: #101820; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Charge</span>
+              <span style="display: flex; flex-direction: column; align-items: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg>Trips</span>
+              <span style="display: flex; flex-direction: column; align-items: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2"/></svg>Wallet</span>
+            </nav>
+          </div>
+        </div></div>
+        <div class="fphone p2 phone"><div style="width: 360px; height: 740px; padding: 10px; border-radius: 52px; background: #101820; box-shadow: 0 30px 60px -20px rgba(16,24,32,.35)">
+        <div style="position: relative; width: 340px; height: 720px; border-radius: 42px; background: #F6F7F4; overflow: hidden">
+          <div style="position: absolute; top: 12px; left: 50%; margin-left: -48px; width: 96px; height: 28px; border-radius: 20px; background: #101820"></div>
+          <div style="padding: 54px 18px 0; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; align-items: center; gap: 12px">
+              <span style="width: 36px; height: 36px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101820" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span>
+              <div><div class="sg" style="font-size: 20px; font-weight: 700">Reserve a bay</div><div style="font-size: 12px; color: #5B6470">Tata Power · Phoenix Mall · 2.1 km</div></div>
+            </div>
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6470">Pick a bay</div>
+            <div style="margin-top: -6px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+              <div style="height: 74px; border-radius: 14px; background: #E6E8E4; color: #6B7380; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><div class="sg" style="font-size: 18px; font-weight: 700">1</div><div style="font-size: 11px">In use</div></div>
+              <div style="height: 74px; border-radius: 14px; background: var(--lime); box-shadow: inset 0 0 0 2px #101820; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><div class="sg" style="font-size: 18px; font-weight: 700">2</div><div style="font-size: 11px; font-weight: 600">60 kW</div></div>
+              <div style="height: 74px; border-radius: 14px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><div class="sg" style="font-size: 18px; font-weight: 700">3</div><div style="font-size: 11px; color: #5B6470">60 kW</div></div>
+              <div style="height: 74px; border-radius: 14px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><div class="sg" style="font-size: 18px; font-weight: 700">4</div><div style="font-size: 11px; color: #5B6470">30 kW</div></div>
+            </div>
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6470">Charge to</div>
+            <div style="margin-top: -6px; padding: 4px; border-radius: 14px; background: #fff; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; font-size: 14px; font-weight: 600; text-align: center">
+              <span style="padding: 10px 0; border-radius: 10px; background: #101820; color: #fff">80%</span>
+              <span style="padding: 10px 0; color: #4A535E">90%</span>
+              <span style="padding: 10px 0; color: #4A535E">100%</span>
+            </div>
+            <div style="padding: 14px 16px; border-radius: 18px; background: #fff; display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+              <div style="display: flex; justify-content: space-between"><span style="color: #5B6470">Energy added</span><strong>~30 kWh</strong></div>
+              <div style="display: flex; justify-content: space-between"><span style="color: #5B6470">Time to 80%</span><strong>38 min</strong></div>
+              <div style="height: 1px; background: #E6E8E4"></div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="color: #5B6470">Estimated cost</span><strong class="sg" style="font-size: 20px">₹630</strong></div>
+            </div>
+            <div style="padding: 12px 14px; border-radius: 16px; background: #E9F7D4; display: flex; gap: 10px; align-items: center; font-size: 13px; color: #1F4D12">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>Bay held free for <strong>15 min</strong> while you drive</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px"><span style="display: flex; align-items: center; gap: 8px"><span style="padding: 3px 6px; border-radius: 6px; background: #101820; color: #fff; font-size: 10px; font-weight: 700">UPI</span>arjun@okbank</span><span style="font-weight: 600">Change</span></div>
+          </div>
+          <a href="#" tabindex="-1" style="position: absolute; left: 18px; right: 18px; bottom: 22px; height: 54px; border-radius: 16px; background: #101820; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px">Hold Bay 2 and navigate<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div></div>
+        <div class="fphone p0 phone"><div style="width: 360px; height: 740px; padding: 10px; border-radius: 52px; background: #101820; box-shadow: 0 30px 60px -20px rgba(16,24,32,.35)">
+        <div style="position: relative; width: 340px; height: 720px; border-radius: 42px; background: #0B1218; color: #fff; overflow: hidden">
+          <div style="position: absolute; top: 12px; left: 50%; margin-left: -48px; width: 96px; height: 28px; border-radius: 20px; background: #000"></div>
+          <div style="padding: 54px 18px 0; display: flex; flex-direction: column; gap: 16px">
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <div><div style="font-size: 13px; color: #A9B2BB">Bay 2 · Phoenix Mall</div><div class="sg" style="font-size: 22px; font-weight: 700">Charging</div></div>
+              <span style="padding: 6px 10px; border-radius: 999px; background: #1B2530; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--lime)"></span>Live</span>
+            </div>
+            <div style="position: relative; width: 220px; height: 220px; align-self: center">
+              <svg width="220" height="220" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="94" fill="none" stroke="#1B2530" stroke-width="14"/><circle cx="110" cy="110" r="94" fill="none" stroke="var(--lime)" stroke-width="14" stroke-linecap="round" stroke-dasharray="366 591" transform="rotate(-90 110 110)"/></svg>
+              <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+                <div class="sg" style="font-size: 52px; font-weight: 700; line-height: 1">62%</div>
+                <div style="font-size: 13px; color: #A9B2BB">22 min to 80%</div>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+              <div style="padding: 12px 10px; border-radius: 14px; background: #1B2530"><div class="sg" style="font-size: 18px; font-weight: 700">48 kW</div><div style="font-size: 11px; color: #A9B2BB">power now</div></div>
+              <div style="padding: 12px 10px; border-radius: 14px; background: #1B2530"><div class="sg" style="font-size: 18px; font-weight: 700">+12.4</div><div style="font-size: 11px; color: #A9B2BB">kWh added</div></div>
+              <div style="padding: 12px 10px; border-radius: 14px; background: #1B2530"><div class="sg" style="font-size: 18px; font-weight: 700">₹260</div><div style="font-size: 11px; color: #A9B2BB">so far</div></div>
+            </div>
+            <div style="padding: 14px 16px; border-radius: 18px; background: #1B2530; display: flex; justify-content: space-between; align-items: center">
+              <div><div style="font-size: 14px; font-weight: 600">Notify me at 80%</div><div style="font-size: 12px; color: #A9B2BB">And 5 min before idle fees</div></div>
+              <span style="width: 46px; height: 28px; border-radius: 999px; background: var(--lime); padding: 3px; display: flex; justify-content: flex-end"><span style="width: 22px; height: 22px; border-radius: 50%; background: #101820"></span></span>
+            </div>
+            <div style="padding: 14px 16px; border-radius: 18px; background: #1B2530; display: flex; gap: 12px; align-items: center">
+              <span style="width: 36px; height: 36px; border-radius: 10px; background: #26323E; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v3M10 2v3M14 2v3"/></svg></span>
+              <div><div style="font-size: 14px; font-weight: 600">While you wait</div><div style="font-size: 12px; color: #A9B2BB">3 cafés within a 2 min walk</div></div>
+            </div>
+          </div>
+          <a href="#" tabindex="-1" style="position: absolute; left: 18px; right: 18px; bottom: 22px; height: 54px; border-radius: 16px; border: 1.5px solid #3A4652; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center">Stop charging</a>
+        </div>
+      </div></div>
+      </div>
+      <div class="fnav" role="group" aria-label="Show a redesigned screen">
+        <button type="button" data-f="0">Find</button><button type="button" data-f="1">Reserve</button><button type="button" data-f="2" aria-pressed="true">Charge</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap sw2">
+    <div class="scene reveal d3" id="scene" role="img" aria-label="An electric car drives in, plugs into a charger and its battery fills to 80 percent">
+      <div class="sun"></div>
+      <div class="city"><i style="height:90px;width:60px"></i><i style="height:140px;width:44px"></i><i style="height:70px;width:80px"></i><i style="height:120px;width:56px"></i><i style="height:170px;width:40px"></i><i style="height:96px;width:70px"></i><i style="height:130px;width:50px"></i><i style="height:80px;width:90px"></i><i style="height:150px;width:46px"></i><i style="height:100px;width:64px"></i></div>
+      <div class="roadband"><i class="lane"></i></div>
+      <svg class="station" width="80" height="170" viewBox="0 0 80 170" aria-hidden="true">
+        <rect x="14" y="6" width="56" height="160" rx="14" fill="#101820"/>
+        <rect x="22" y="18" width="40" height="40" rx="8" fill="#1B2530"/>
+        <path class="sbolt" d="M45 24 34 40h8l-2 12 11-16h-8z" fill="#C8F25A"/>
+        <rect x="22" y="66" width="40" height="5" rx="2.5" fill="#2B3540"/>
+        <rect class="sled" x="22" y="66" width="40" height="5" rx="2.5" fill="#C8F25A"/>
+        <rect x="6" y="74" width="14" height="14" rx="4" fill="#2B3540"/>
+        <rect x="8" y="162" width="68" height="8" rx="4" fill="#8E978A"/>
+      </svg>
+      <svg class="cable" width="130" height="200" viewBox="0 0 130 200" aria-hidden="true">
+        <path class="cbase" d="M8 136 C 34 190, 104 186, 123 59" fill="none" stroke="#101820" stroke-width="6" stroke-linecap="round"/>
+        <path class="cflow" d="M8 136 C 34 190, 104 186, 123 59" fill="none" stroke="#C8F25A" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 14"/>
+      </svg>
+      <div class="car">
+        <svg width="300" height="120" viewBox="0 0 300 120" aria-hidden="true">
+          <ellipse cx="155" cy="114" rx="135" ry="6" fill="rgba(16,24,32,.18)"/>
+          <g transform="translate(310 0) scale(-1 1)"><path d="M20 86C20 70 30 62 50 60l45-2c15-18 35-30 70-32h40c23 0 40 14 57 32l16 4c12 2 18 10 18 22v8c0 4-3 6-7 6H20c-4 0-6-3-6-6z" fill="#101820"/>
+          <path d="M108 58c12-16 28-24 52-25h18v25z" fill="#9CC3D9"/>
+          <path d="M186 33h18c18 0 32 11 44 25h-62z" fill="#9CC3D9"/>
+          <path d="M108 58c12-16 28-24 52-25h6l-30 25z" fill="#fff" opacity=".35"/>
+          </g>
+          <rect x="30" y="82" width="250" height="3" rx="1.5" fill="#C8F25A"/>
+          <rect class="hl" x="282" y="66" width="12" height="6" rx="3" fill="#C8F25A"/>
+          <rect x="15" y="68" width="7" height="8" rx="2" fill="#E0442A"/>
+          <circle cx="288" cy="70" r="0" fill="#C8F25A"/>
+          <g class="wheel"><circle cx="72" cy="98" r="20" fill="#0B0F14"/><circle cx="72" cy="98" r="11" fill="#C9D0D6"/><path d="M72 87v22M61 98h22M64 90l16 16M80 90 64 106" stroke="#5B6470" stroke-width="2.4"/><circle cx="72" cy="98" r="3.5" fill="#101820"/></g>
+          <g class="wheel"><circle cx="238" cy="98" r="20" fill="#0B0F14"/><circle cx="238" cy="98" r="11" fill="#C9D0D6"/><path d="M238 87v22M227 98h22M230 90l16 16M246 90l-16 16" stroke="#5B6470" stroke-width="2.4"/><circle cx="238" cy="98" r="3.5" fill="#101820"/></g>
+        </svg>
+      </div>
+      <div class="batt"><svg width="16" height="16" viewBox="0 0 24 24" fill="#101820" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="btrack"><span class="bfill"></span></span><b id="bpct">34%</b></div>
+      <div class="steps3"><span class="s1">Drive in</span><span class="s2">Plug in</span><span class="s3">Charging starts on its own</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="bento-sec" aria-label="Case study at a glance">
+  <div class="wrap">
+    <div class="bento">
+      <div class="bt b-big dk spot tilt reveal d1">
+        <small>The challenge</small>
+        <h3>48 pins.<br><span>Zero answers.</span></h3>
+        <p>Drivers couldn’t tell which charger was free, or even fit their car.</p>
+        <div class="minipins" id="minipins" aria-hidden="true"></div>
+      </div>
+      <div class="bt b-lime tilt reveal d2"><small>Result</small><div class="bnum"><s>6</s>→2</div><p>steps to start charging</p></div>
+      <div class="bt tilt reveal d3"><small>Key insight</small><h3>“Free” beats “close”.</h3><p>Availability matters more than distance.</p></div>
+      <div class="bt dk spot tilt reveal d2"><small>Built on</small><div class="pchips"><span>Hick’s Law</span><span>Fitts’s Law</span><span>Tesler’s Law</span><span>+3 more</span></div></div>
+      <div class="bt tilt reveal d3"><small>Solution</small><h3>Plug in.<br>That’s it.</h3><p>No QR, no top-up.</p></div>
+      <div class="bt b-wide tilt reveal d4"><small>The new flow</small>
+        <div class="bflow"><span>Find</span><i></i><span>Reserve</span><i></i><span>Arrive</span><i></i><span class="on">Charge</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+.bento-sec{padding:20px 0 40px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:210px;gap:16px}
+.bt{background:var(--card);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:6px;border:1px solid rgba(16,24,32,.06);box-shadow:0 1px 0 rgba(16,24,32,.04)}
+.bt small{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bt h3{font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.02em}
+.bt p{font-size:14px;color:var(--muted)}
+.b-big{grid-column:span 2;grid-row:span 2;justify-content:flex-start}
+.b-big h3{font-size:48px;line-height:1.02;margin-top:6px}.b-big h3 span{color:var(--lime)}
+.b-wide{grid-column:span 4;grid-auto-rows:auto;justify-content:center}
+.dk{background:var(--ink);color:#fff;border-color:transparent}.dk small{color:var(--soft)}.dk p{color:#AEB7C0}
+.b-lime{background:var(--lime);border-color:transparent;justify-content:flex-end}.b-lime small{color:#3A4A10;margin-bottom:auto}.b-lime p{color:#2B3A08;font-weight:500}
+.bnum{font-size:72px;font-weight:800;letter-spacing:-.05em;line-height:1}.bnum s{text-decoration:none;opacity:.35}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.pchips span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:#1F2A35;color:#fff}
+.pchips span:last-child{background:var(--lime);color:var(--ink)}
+.minipins{position:absolute!important;right:0;bottom:0;width:62%;height:62%;z-index:0!important}
+.minipins b{position:absolute;width:10px;height:10px;border-radius:50%;background:#3A4652;transition:opacity .6s,transform .6s}
+.in .minipins b{opacity:.35}
+.minipins b.win{background:var(--lime);opacity:1!important;transform:scale(1.8);box-shadow:0 0 0 6px rgba(200,242,90,.25)}
+.in .minipins b.win{animation:pp 1.8s ease-in-out infinite}
+@keyframes pp{50%{box-shadow:0 0 0 14px rgba(200,242,90,0)}}
+.bflow{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.bflow span{font-size:17px;font-weight:600;padding:12px 22px;border-radius:999px;background:var(--bg)}
+.bflow span.on{background:var(--ink);color:var(--lime)}
+.bflow i{flex:1;min-width:24px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--lime) 50%,#DDE2D8 50%);background-size:200% 100%;background-position:100% 0;transition:background-position .8s}
+.in .bflow i{background-position:0 0}
+.in .bflow i:nth-of-type(2){transition-delay:.4s}.in .bflow i:nth-of-type(3){transition-delay:.8s}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:190px}.b-wide{grid-column:span 2;grid-row:span 1}.b-big h3{font-size:38px}.bnum{font-size:56px}}
+@media(max-width:520px){.bt h3{font-size:20px}.b-big h3{font-size:34px}.bnum{font-size:48px}.bento{grid-auto-rows:auto}.bt{min-height:170px}.b-big{min-height:340px}.bflow span{font-size:14px;padding:9px 14px}}
+</style>
+
+<!-- PROBLEM -->
+<style>
+.prob{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.quote{margin-top:28px;padding:24px 26px;border-radius:22px;background:var(--lime)}
+.quote small{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.quote p{font-size:21px;line-height:1.35;font-weight:600;margin-top:6px}
+.mapviz{position:relative;height:440px;border-radius:32px;background:#E4E8E1;overflow:hidden}
+.mapviz .road{position:absolute;background:#fff}
+.pin{position:absolute;width:22px;height:28px;transition:opacity .6s ease,transform .6s ease}
+.pin path{fill:#2456C8}
+.mapviz.go .pin{opacity:.18;transform:scale(.8)}
+.mapviz.go .pin.win{opacity:1;transform:scale(1.6)}
+.mapviz.go .pin.win path{fill:var(--ink)}
+.mapviz .best{position:absolute;left:50%;bottom:28px;transform:translate(-50%,30px);opacity:0;background:var(--card);border-radius:20px;padding:16px 18px;width:290px;box-shadow:0 20px 40px -18px rgba(16,24,32,.45);transition:opacity .6s ease .7s,transform .6s cubic-bezier(.2,.7,.2,1) .7s}
+.mapviz.go .best{opacity:1;transform:translate(-50%,0)}
+.best .top{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.best .top span{font-size:12px;background:var(--lime);padding:4px 10px;border-radius:999px}
+.best p{font-size:13px;color:var(--muted)}
+.maplabel{position:absolute;top:20px;left:20px;background:var(--card);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;transition:opacity .4s}
+.maplabel.l2{opacity:0;background:var(--ink);color:var(--lime)}
+.mapviz.go .l1{opacity:0}.mapviz.go .l2{opacity:1}
+.replay{position:absolute;top:16px;right:16px;font:inherit;font-size:13px;font-weight:600;border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:var(--card);cursor:pointer;transition:background .2s}
+.replay:hover{background:var(--lime)}
+@media(max-width:900px){.prob{grid-template-columns:1fr}.mapviz{height:380px}}
+.why{margin-top:56px;background:var(--ink);color:#fff;border-radius:32px;padding:32px}
+.whyh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.whyh b{font-size:22px;font-weight:700}.whyh span{font-size:14px;color:var(--soft)}
+.whyg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wst{background:var(--ink2);border:1px solid #26323E;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:8px;transition:transform .3s,border-color .3s}
+.wst:hover{transform:translateY(-4px);border-color:#3A4652}
+.wst strong{font-size:52px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--lime)}
+.wst p{font-size:15px;color:#C9D0D6;flex:1}
+.wst a{font-size:12px;font-weight:500;color:var(--soft);text-decoration:underline;text-underline-offset:3px;width:fit-content}
+.wst a:hover{color:var(--lime)}
+@media(max-width:900px){.whyg{grid-template-columns:1fr}}
+
+</style>
+<section id="problem">
+  <div class="wrap prob">
+    <div>
+      <div class="kicker reveal"><i></i>The problem</div>
+      <h2 class="reveal d1">Drivers wanted an answer. The app gave them a map.</h2>
+      <p class="sub reveal d2">48 identical pins, 6 filters and no idea which charger is free. Many drove over only to find it busy.</p>
+      <div class="quote reveal d3"><small>How might we</small><p>get drivers to a free, compatible charger without searching or guessing?</p></div>
+    </div>
+    <div class="mapviz reveal d2" id="mapviz" role="img" aria-label="Many identical pins fade away, leaving one best match card">
+      <div class="road" style="left:-5%;top:30%;width:110%;height:14px;transform:rotate(-8deg)"></div>
+      <div class="road" style="left:38%;top:-5%;width:14px;height:110%;transform:rotate(14deg)"></div>
+      <div class="road" style="left:-5%;top:66%;width:110%;height:12px;transform:rotate(5deg)"></div>
+      <div class="road" style="left:76%;top:-5%;width:12px;height:110%"></div>
+      <div id="pins"></div>
+      <span class="maplabel l1">Before: 48 stations, status unknown</span>
+      <span class="maplabel l2">After: one best match</span>
+      <div class="best"><div class="top">Tata Power · 2.1 km<span>3 of 4 free</span></div><p>Fits your CCS2 plug · ₹21/kWh · 38 min to 80%</p></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="why reveal">
+      <div class="whyh"><b>Why this matters</b><span>Real data from India’s EV charging scene</span></div>
+      <div class="whyg">
+        <div class="wst"><strong><span class="count" data-from="0" data-to="88">88</span>%</strong><p>of EV owners are anxious about finding a working charger</p><a href="https://www.downtoearth.org.in/energy/to-truly-electrify-personal-mobility-india-must-make-charging-easy-reliable-and-accessible-for-all" target="_blank" rel="noopener">Down To Earth, June 2024 poll ↗</a></div>
+        <div class="wst"><strong>17–20</strong><p>separate apps drivers juggle to find and pay for charging</p><a href="https://ackodrive.com/news/app-fatigue-and-payment-friction-the-hidden-barriers-to-seamless-ev-charging-in-india/" target="_blank" rel="noopener">India Charging Report 2025, via ACKO Drive ↗</a></div>
+        <div class="wst"><strong><span class="count" data-from="0" data-to="29">29</span>%</strong><p>of public charging stations aren’t operational</p><a href="https://bolt.earth/blog/indias-ev-charger-gap-only-71-public-ev-charging-stations-are-operational" target="_blank" rel="noopener">Bolt.Earth, Sept 2026 ↗</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<style>
+.methods{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.methods span{display:flex;align-items:center;gap:8px;background:var(--ink2);color:#fff;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:500}
+.methods svg{flex:none}
+.rgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.rleft{position:sticky;top:120px}
+.ins{display:flex;flex-direction:column;gap:28px}
+.ins .icard{position:sticky;min-height:240px;box-shadow:0 -20px 40px -24px rgba(0,0,0,.6)}
+.ins .icard:nth-child(1){top:120px}.ins .icard:nth-child(2){top:150px}.ins .icard:nth-child(3){top:180px}
+.icard{background:var(--ink2);border-radius:28px;padding:34px;border:1px solid #26323E;transition:background .3s}
+.icard:hover{transform:translateY(-6px);background:#223040}
+.icard .ic{width:56px;height:56px;border-radius:16px;background:var(--lime);display:grid;place-items:center;margin-bottom:22px}
+.icard h3{font-size:26px;line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.icard p{color:#AEB7C0;font-size:15px;margin-top:8px}
+.icard .n{float:right;font-size:14px;font-weight:600;color:var(--soft)}
+@media(max-width:900px){.rgrid{grid-template-columns:1fr;gap:32px}.rleft{position:static}}
+</style>
+<section id="research" class="dark">
+  <div class="wrap">
+    <div class="rgrid"><div class="rleft">
+    <div class="kicker reveal"><i></i>Research</div>
+    <h2 class="reveal d1">What drivers really worry about</h2>
+    <p class="sub reveal d2">I began with secondary research, published surveys and news on India’s EV charging, plus a UX heuristic review of common app patterns.</p>
+    <div class="methods reveal d2">
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8F25A" stroke-width="2" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2.5zM8 7h6M8 11h6"/></svg>Industry reports &amp; surveys</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8F25A" stroke-width="2" aria-hidden="true"><path d="M4 4h13v16H6a2 2 0 0 1-2-2zM17 8h3v10a2 2 0 0 1-2 2M8 8h5M8 12h5M8 16h3"/></svg>EV news &amp; articles</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8F25A" stroke-width="2" aria-hidden="true"><path d="M9 11l2 2 4-4M5 3h14v18H5z"/></svg>UX heuristic review</span>
+    </div>
+    </div>
+    <div class="ins">
+      <div class="icard spot reveal d1"><span class="n">01</span><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#101820" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17l1.5-5h9L18 17M7 17v2M17 17v2"/><circle cx="8.5" cy="14.5" r=".5"/><circle cx="15.5" cy="14.5" r=".5"/></svg></div><h3>They think in their car, not plug types</h3><p>Few remember their connector name.</p></div>
+      <div class="icard spot reveal d2"><span class="n">02</span><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#101820" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div><h3>“Is it free?” beats “is it close?”</h3><p>A busy charger nearby wastes more time.</p></div>
+      <div class="icard spot reveal d3"><span class="n">03</span><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#101820" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg></div><h3>Stress peaks at the charger</h3><p>QR codes and top-ups are where they give up.</p></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- WIREFRAMES -->
+<style>
+#wireframes{background:linear-gradient(180deg,var(--bg),#ECEFE8)}
+.wfgrid{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:32px;align-items:start;margin-top:52px}
+.wfgrid .wfarrow{align-self:start;margin-top:332px}
+.wfcol{display:flex;flex-direction:column;align-items:center;gap:22px}
+.wftag{font-size:14px;font-weight:600;padding:7px 18px;border-radius:999px}
+.wftag.b4{background:#E3E6E1;color:#3A424C}.wftag.af{background:var(--lime);color:var(--ink)}
+.paper{padding:28px;border-radius:32px;background:#fff radial-gradient(circle,#D5DAD1 1.2px,transparent 1.3px) 0 0/18px 18px;border:1px solid rgba(16,24,32,.06)}
+.wf{width:270px;height:560px;border:2.5px solid var(--ink);border-radius:38px;padding:40px 14px 14px;background:#fff;position:relative;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.wf::before{content:"";position:absolute;top:12px;left:50%;width:70px;height:16px;margin-left:-35px;border-radius:10px;background:var(--ink)}
+.wf .r{display:flex;gap:7px;align-items:center}
+.wf .k{background:#E4E7E1;border-radius:7px;flex:none}
+.wf .x{position:relative;background:#EEF0EB;border:1.5px dashed #AEB5AA;border-radius:10px;overflow:hidden}
+.wf .x::before,.wf .x::after{content:"";position:absolute;left:0;top:50%;width:100%;height:1.5px;background:#C9CFC5;transform:rotate(18deg)}
+.wf .x::after{transform:rotate(-18deg)}
+.wf .dk{background:var(--ink)}
+.wf .lm{background:var(--lime)}
+.wf .ln{height:7px;border-radius:4px;background:#D5DAD1}
+.wf .nav{position:absolute;left:0;right:0;bottom:0;height:52px;border-top:1.5px solid #E4E7E1;display:flex;justify-content:space-around;align-items:center}
+.wf .nav i{width:22px;height:22px;border-radius:6px;background:#D5DAD1}
+.wf .fnav2{left:10px;right:10px;bottom:10px;height:46px;border:0;border-radius:16px;background:var(--ink)}
+.wf .fnav2 i{background:#3A4652}.wf .fnav2 i.on{width:64px;background:var(--lime);border-radius:10px}
+.wf .wdots{position:absolute;inset:0}
+.wf .wdots b{position:absolute;width:9px;height:9px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#9AA3AE}
+.np{position:absolute;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;z-index:3;box-shadow:0 0 0 4px #fff}
+.np.bad{background:#E06A50;color:#fff}.np.good{background:var(--ink);color:var(--lime)}
+.notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px}
+.notes li{display:flex;gap:12px;align-items:flex-start;font-size:15px;background:var(--card);border-radius:16px;padding:12px 14px;border:1px solid rgba(16,24,32,.06)}
+.notes li span{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700}
+.notes.bad span{background:#E06A50;color:#fff}.notes.good span{background:var(--ink);color:var(--lime)}
+.wfarrow{width:64px;height:64px;border-radius:50%;background:var(--ink);display:grid;place-items:center;align-self:center}
+.wfarrow svg{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}
+/* draw-in */
+.js .wf>*,.js .wf .wdots b{opacity:0;transform:scale(.92);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 70ms)}
+.js .in .wf>*,.js .in .wf .wdots b{opacity:1;transform:none}
+.js .in .wf .wdots b{transform:rotate(-45deg)}
+.js .np{opacity:0;transform:scale(.3);transition:opacity .4s,transform .45s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(1s + var(--i,0) * 150ms)}
+.js .in .np{opacity:1;transform:none}
+@media(max-width:980px){.wfgrid{grid-template-columns:1fr}.wfgrid .wfarrow{margin:0 auto;transform:rotate(90deg)}}
+@media(max-width:420px){.paper{padding:16px}.wf{zoom:.9}}
+</style>
+<section id="wireframes">
+  <div class="wrap">
+    <div class="kicker reveal"><i></i>Wireframes</div>
+    <h2 class="reveal d1">Stripped to structure: before and after</h2>
+    <p class="sub reveal d2">Before any colour, I sketched the home screen in grey boxes to fix the hierarchy.</p>
+    <div class="wfgrid">
+      <div class="wfcol reveal d1">
+        <span class="wftag b4">Before</span>
+        <div class="paper" role="img" aria-label="Wireframe of the old home screen: header, search, six filter chips, promo banner, crowded map, station list and five-tab navigation">
+          <div class="wf">
+            <div class="r" style="justify-content:space-between"><span class="k" style="width:20px;height:16px"></span><span class="k" style="width:90px;height:14px"></span><span class="r"><span class="k" style="width:18px;height:18px;border-radius:50%"></span><span class="k" style="width:22px;height:22px;border-radius:50%"></span></span></div>
+            <div class="r"><span class="k" style="flex:1;height:30px;border-radius:8px;background:#fff;border:1.5px solid #D5DAD1"></span><span class="k" style="width:30px;height:30px"></span></div>
+            <div class="r" style="gap:5px;margin-right:-14px"><span class="k" style="width:28px;height:20px;background:#9AA3AE"></span><span class="k" style="width:38px;height:20px"></span><span class="k" style="width:40px;height:20px"></span><span class="k" style="width:48px;height:20px"></span><span class="k" style="width:40px;height:20px"></span><span class="k" style="width:50px;height:20px"></span></div>
+            <div class="x" style="height:52px"></div>
+            <div class="k" style="height:150px;margin:0 -14px;border-radius:0;position:relative;background:#EEF0EB"><div class="wdots"></div></div>
+            <div class="r" style="justify-content:space-between"><span class="k" style="width:110px;height:12px;background:#BFC6BB"></span><span class="k" style="width:60px;height:10px"></span></div>
+            <div class="k" style="height:58px;background:#fff;border:1.5px solid #E4E7E1;padding:9px;display:flex;flex-direction:column;gap:6px"><span class="ln" style="width:70%"></span><span class="ln" style="width:90%"></span><span class="ln" style="width:40%"></span></div>
+            <div class="k" style="height:40px;background:#fff;border:1.5px solid #E4E7E1;padding:9px;display:flex;flex-direction:column;gap:6px"><span class="ln" style="width:60%"></span><span class="ln" style="width:80%"></span></div>
+            <div class="nav"><i></i><i></i><i></i><i></i><i></i></div>
+            <span class="np bad" style="top:108px;right:8px">1</span>
+            <span class="np bad" style="top:142px;left:8px">2</span>
+            <span class="np bad" style="top:240px;right:8px">3</span>
+            <span class="np bad" style="bottom:14px;right:8px">4</span>
+          </div>
+        </div>
+        <ul class="notes bad">
+          <li><span>1</span>Six filters before seeing a single charger</li>
+          <li><span>2</span>Promo banner pushes the useful content down</li>
+          <li><span>3</span>A crowded map with no status on any pin</li>
+          <li><span>4</span>Five tabs compete for attention</li>
+        </ul>
+      </div>
+
+      <div class="wfarrow reveal d2" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C8F25A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+
+      <div class="wfcol reveal d3">
+        <span class="wftag af">After</span>
+        <div class="paper" role="img" aria-label="Wireframe of the new home screen: greeting, car status card, one large best-match card with a single button, one nearby option and three-tab navigation">
+          <div class="wf">
+            <div class="r" style="justify-content:space-between"><span style="display:flex;flex-direction:column;gap:5px"><span class="k" style="width:60px;height:8px"></span><span class="k" style="width:90px;height:16px;background:#BFC6BB"></span></span><span class="k dk" style="width:32px;height:32px;border-radius:50%"></span></div>
+            <div class="k dk" style="height:72px;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:9px;justify-content:center"><span class="r" style="justify-content:space-between"><span class="k" style="width:70px;height:10px;background:#3A4652"></span><span class="k" style="width:50px;height:8px;background:#3A4652"></span></span><span class="k" style="height:7px;background:#3A4652;position:relative;overflow:hidden"><span class="lm" style="position:absolute;left:0;top:0;bottom:0;width:34%"></span></span></div>
+            <span class="k" style="width:110px;height:8px;margin-top:4px"></span>
+            <div class="k" style="height:196px;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:9px">
+              <span class="r" style="justify-content:space-between"><span style="display:flex;flex-direction:column;gap:5px"><span class="k" style="width:90px;height:13px;background:#BFC6BB"></span><span class="k" style="width:120px;height:8px"></span></span><span class="k lm" style="width:58px;height:20px;border-radius:999px"></span></span>
+              <span class="r"><span class="k" style="flex:1;height:44px"></span><span class="k" style="flex:1;height:44px"></span><span class="k" style="flex:1;height:44px"></span></span>
+              <span class="k" style="width:140px;height:8px;background:#CFE9A0"></span>
+              <span class="k dk" style="height:38px;border-radius:12px;margin-top:auto"></span>
+            </div>
+            <span class="k" style="width:90px;height:8px;margin-top:4px"></span>
+            <div class="k" style="height:44px;background:#fff;border:1.5px solid #E4E7E1;border-radius:12px;padding:10px;display:flex;justify-content:space-between;align-items:center"><span style="display:flex;flex-direction:column;gap:6px;width:60%"><span class="ln" style="width:90%"></span><span class="ln" style="width:60%"></span></span><span class="k" style="width:40px;height:16px;border-radius:999px;background:#DDF0D2"></span></div>
+            <div class="nav fnav2"><i class="on"></i><i></i><i></i></div>
+            <span class="np good" style="top:70px;right:4px">1</span>
+            <span class="np good" style="top:200px;left:4px">2</span>
+            <span class="np good" style="top:318px;right:4px">3</span>
+            <span class="np good" style="bottom:20px;right:2px">4</span>
+          </div>
+        </div>
+        <ul class="notes good">
+          <li><span>1</span>Car status replaces all filters</li>
+          <li><span>2</span>One best match takes the focus</li>
+          <li><span>3</span>A single, clear main action</li>
+          <li><span>4</span>Three tabs instead of five</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRY IT -->
+<style>
+#try{background:var(--ink);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+#try::before{content:"";position:absolute;width:700px;height:700px;right:-200px;top:-200px;border-radius:50%;background:radial-gradient(circle,rgba(200,242,90,.18),transparent 65%);z-index:-1}
+.trygrid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:64px;align-items:center}
+.trytxt .sub{color:#AEB7C0}
+.psteps{list-style:none;margin:36px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.psteps button{width:100%;font:inherit;text-align:left;display:flex;gap:16px;align-items:center;background:var(--ink2);border:1px solid #26323E;color:#C9D0D6;border-radius:20px;padding:14px 18px;min-height:64px;cursor:pointer;transition:background .35s,border-color .35s,color .35s,transform .35s}
+.psteps button:hover{border-color:#3A4652;color:#fff}
+.psteps b{flex:none;width:36px;height:36px;border-radius:12px;background:#26323E;display:grid;place-items:center;font-size:14px;transition:background .35s,color .35s}
+.psteps strong{display:block;font-size:17px;font-weight:600;color:inherit}
+.psteps small{display:block;font-size:13px;color:var(--soft)}
+.psteps button[aria-current="step"]{background:#1F2B37;border-color:var(--lime);color:#fff;transform:translateX(8px)}
+.psteps button[aria-current="step"] b{background:var(--lime);color:var(--ink)}
+.psteps button.done b{background:#2F3D2A;color:var(--lime)}
+.pbar{height:6px;border-radius:3px;background:#26323E;margin-top:22px;overflow:hidden}
+.pbar i{display:block;height:100%;width:25%;background:var(--lime);border-radius:3px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.phint{margin-top:16px;font-size:15px;color:var(--lime);display:flex;align-items:center;gap:10px;min-height:24px}
+.phint::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--lime);animation:hp 1.4s ease-out infinite}
+@keyframes hp{0%{box-shadow:0 0 0 0 rgba(200,242,90,.8)}100%{box-shadow:0 0 0 12px rgba(200,242,90,0)}}
+.proto{position:relative;width:360px;height:740px;justify-self:center}
+.pscreen{color:var(--ink);letter-spacing:-.015em;position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateX(60px) scale(.94) rotate(2deg);transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s .7s}
+.pscreen.past{transform:translateX(-60px) scale(.94) rotate(-2deg)}
+.pscreen.on{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.pscreen.on circle[stroke-dasharray="366 591"]{animation:ring 2s cubic-bezier(.3,.7,.2,1) .3s both}
+.proto .hot{cursor:pointer;animation:hot 1.5s ease-out infinite;outline:none}
+.proto .hot:focus-visible{box-shadow:0 0 0 4px #fff!important}
+@keyframes hot{0%{box-shadow:0 0 0 0 rgba(200,242,90,.95)}100%{box-shadow:0 0 0 18px rgba(200,242,90,0)}}
+.plug{position:relative;width:100%;flex:none;height:54px;border:0;border-radius:16px;background:var(--lime);color:var(--ink);font:inherit;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px;z-index:4}
+.receipt{position:absolute;inset:0;z-index:6;background:rgba(11,18,24,.86);backdrop-filter:blur(6px);display:flex;align-items:flex-end;padding:14px;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.receipt.show{opacity:1;visibility:visible;transition:opacity .4s,visibility 0s}
+.rcard{width:100%;background:#fff;color:var(--ink);border-radius:28px;padding:24px;transform:translateY(40px);transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.receipt.show .rcard{transform:none}
+.rcard .ok{width:56px;height:56px;border-radius:50%;background:var(--lime);display:grid;place-items:center;margin-bottom:14px}
+.rcard h3{font-size:22px;font-weight:700}
+.rcard p{font-size:13px;color:var(--muted)}
+.rrows{margin:16px 0;border-top:1px solid #ECEEEA}
+.rrows div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ECEEEA;font-size:14px}
+.rrows span{color:var(--muted)}
+.again{width:100%;height:50px;border:0;border-radius:14px;background:var(--ink);color:var(--lime);font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:980px){.trygrid{grid-template-columns:1fr;gap:40px}.proto{zoom:.86}.psteps button[aria-current="step"]{transform:none}}
+@media(max-width:420px){.proto{zoom:.78}}
+</style>
+<section id="try">
+  <div class="wrap trygrid">
+    <div class="trytxt">
+      <div class="kicker reveal" style="color:#AEB7C0"><i style="box-shadow:none"></i>Try it yourself</div>
+      <h2 class="reveal d1">Tap through the new flow</h2>
+      <p class="sub reveal d2">This is a working prototype. Tap the glowing button on the phone to go from finding a charger to a paid session.</p>
+      <ol class="psteps reveal d3">
+        <li><button type="button" data-go="0"><b>1</b><span><strong>Find</strong><small>One best match, ready to go</small></span></button></li>
+        <li><button type="button" data-go="1"><b>2</b><span><strong>Reserve</strong><small>Hold a bay, see the cost</small></span></button></li>
+        <li><button type="button" data-go="2"><b>3</b><span><strong>Arrive</strong><small>Just plug in, no QR</small></span></button></li>
+        <li><button type="button" data-go="3"><b>4</b><span><strong>Charge</strong><small>Live progress, auto payment</small></span></button></li>
+      </ol>
+      <div class="pbar" aria-hidden="true"><i id="pbar"></i></div>
+      <p class="phint" id="phint" aria-live="polite">Tap “Reserve and navigate”</p>
+    </div>
+    <div class="proto reveal d2" id="proto">
+      <div class="pscreen"><div style="width: 360px; height: 740px; padding: 10px; border-radius: 52px; background: #101820; box-shadow: 0 30px 60px -20px rgba(16,24,32,.35)">
+          <div style="position: relative; width: 340px; height: 720px; border-radius: 42px; background: #F6F7F4; overflow: hidden">
+            <div style="position: absolute; top: 12px; left: 50%; margin-left: -48px; width: 96px; height: 28px; border-radius: 20px; background: #101820; z-index: 3"></div>
+            <div style="padding: 54px 18px 0; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; align-items: center; justify-content: space-between">
+                <div><div style="font-size: 13px; color: #5B6470">Good evening</div><div class="sg" style="font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Arjun</div></div>
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: #101820; color: var(--lime); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">AK</div>
+              </div>
+              <!-- car card -->
+              <div style="padding: 14px 16px; border-radius: 20px; background: #101820; color: #fff; display: flex; flex-direction: column; gap: 10px">
+                <div style="display: flex; justify-content: space-between; align-items: baseline"><div class="sg" style="font-size: 16px; font-weight: 600">Nexon EV</div><div style="font-size: 12px; color: #B8C0C8">CCS2 · 50 kW max</div></div>
+                <div style="height: 8px; border-radius: 4px; background: #2B3540"><div style="width: 34%; height: 8px; border-radius: 4px; background: var(--lime)"></div></div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px"><span><strong class="sg" style="font-size: 18px">34%</strong> battery</span><span style="color: #DDE2E6">112 km range</span></div>
+              </div>
+              <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6470">Best match right now</div>
+              <!-- hero card -->
+              <div style="margin-top: -4px; padding: 16px; border-radius: 22px; background: #fff; box-shadow: 0 8px 24px -12px rgba(16,24,32,.25); display: flex; flex-direction: column; gap: 12px">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start">
+                  <div><div class="sg" style="font-size: 18px; font-weight: 700">Tata Power</div><div style="font-size: 13px; color: #5B6470; margin-top: 2px">Phoenix Mall · 2.1 km · 6 min</div></div>
+                  <span style="flex: none; padding: 5px 9px; border-radius: 999px; background: var(--lime); font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 5px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #1C7A35"></span>3 of 4 free</span>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+                  <div style="padding: 9px 10px; border-radius: 12px; background: #F2F4F0"><div class="sg" style="font-size: 16px; font-weight: 700">50 kW</div><div style="font-size: 11px; color: #5B6470">your speed</div></div>
+                  <div style="padding: 9px 10px; border-radius: 12px; background: #F2F4F0"><div class="sg" style="font-size: 16px; font-weight: 700">₹21</div><div style="font-size: 11px; color: #5B6470">per kWh</div></div>
+                  <div style="padding: 9px 10px; border-radius: 12px; background: #F2F4F0"><div class="sg" style="font-size: 16px; font-weight: 700">38 min</div><div style="font-size: 11px; color: #5B6470">to 80%</div></div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #1C6B30; font-weight: 500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fits your CCS2 plug · covered parking</div>
+                <a href="#" tabindex="-1" style="height: 48px; border-radius: 14px; background: #101820; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px">Reserve and navigate<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center"><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6470">Also nearby</div><div style="font-size: 12px; font-weight: 600">See map</div></div>
+              <div style="margin-top: -4px; display: flex; flex-direction: column; gap: 8px">
+                <div style="padding: 11px 14px; border-radius: 16px; background: #fff; display: flex; justify-content: space-between; align-items: center">
+                  <div><div style="font-size: 14px; font-weight: 600">Statiq Hub, Whitefield</div><div style="font-size: 12px; color: #5B6470">3.4 km · 60 kW · ₹19/kWh</div></div>
+                  <span style="padding: 4px 8px; border-radius: 999px; background: #E4F4DF; color: #1C6B30; font-size: 12px; font-weight: 600">1 free</span>
+                </div>
+              </div>
+            </div>
+            <nav style="position: absolute; left: 12px; right: 12px; bottom: 14px; height: 60px; border-radius: 20px; background: #101820; display: flex; justify-content: space-around; align-items: center; font-size: 11px; color: #B8C0C8">
+              <span style="display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 14px; background: var(--lime); color: #101820; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Charge</span>
+              <span style="display: flex; flex-direction: column; align-items: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg>Trips</span>
+              <span style="display: flex; flex-direction: column; align-items: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2"/></svg>Wallet</span>
+            </nav>
+          </div>
+        </div></div>
+      <div class="pscreen"><div style="width: 360px; height: 740px; padding: 10px; border-radius: 52px; background: #101820; box-shadow: 0 30px 60px -20px rgba(16,24,32,.35)">
+        <div style="position: relative; width: 340px; height: 720px; border-radius: 42px; background: #F6F7F4; overflow: hidden">
+          <div style="position: absolute; top: 12px; left: 50%; margin-left: -48px; width: 96px; height: 28px; border-radius: 20px; background: #101820"></div>
+          <div style="padding: 54px 18px 0; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; align-items: center; gap: 12px">
+              <span style="width: 36px; height: 36px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101820" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span>
+              <div><div class="sg" style="font-size: 20px; font-weight: 700">Reserve a bay</div><div style="font-size: 12px; color: #5B6470">Tata Power · Phoenix Mall · 2.1 km</div></div>
+            </div>
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6470">Pick a bay</div>
+            <div style="margin-top: -6px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+              <div style="height: 74px; border-radius: 14px; background: #E6E8E4; color: #6B7380; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><div class="sg" style="font-size: 18px; font-weight: 700">1</div><div style="font-size: 11px">In use</div></div>
+              <div style="height: 74px; border-radius: 14px; background: var(--lime); box-shadow: inset 0 0 0 2px #101820; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><div class="sg" style="font-size: 18px; font-weight: 700">2</div><div style="font-size: 11px; font-weight: 600">60 kW</div></div>
+              <div style="height: 74px; border-radius: 14px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><div class="sg" style="font-size: 18px; font-weight: 700">3</div><div style="font-size: 11px; color: #5B6470">60 kW</div></div>
+              <div style="height: 74px; border-radius: 14px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><div class="sg" style="font-size: 18px; font-weight: 700">4</div><div style="font-size: 11px; color: #5B6470">30 kW</div></div>
+            </div>
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6470">Charge to</div>
+            <div style="margin-top: -6px; padding: 4px; border-radius: 14px; background: #fff; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; font-size: 14px; font-weight: 600; text-align: center">
+              <span style="padding: 10px 0; border-radius: 10px; background: #101820; color: #fff">80%</span>
+              <span style="padding: 10px 0; color: #4A535E">90%</span>
+              <span style="padding: 10px 0; color: #4A535E">100%</span>
+            </div>
+            <div style="padding: 14px 16px; border-radius: 18px; background: #fff; display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+              <div style="display: flex; justify-content: space-between"><span style="color: #5B6470">Energy added</span><strong>~30 kWh</strong></div>
+              <div style="display: flex; justify-content: space-between"><span style="color: #5B6470">Time to 80%</span><strong>38 min</strong></div>
+              <div style="height: 1px; background: #E6E8E4"></div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="color: #5B6470">Estimated cost</span><strong class="sg" style="font-size: 20px">₹630</strong></div>
+            </div>
+            <div style="padding: 12px 14px; border-radius: 16px; background: #E9F7D4; display: flex; gap: 10px; align-items: center; font-size: 13px; color: #1F4D12">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>Bay held free for <strong>15 min</strong> while you drive</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px"><span style="display: flex; align-items: center; gap: 8px"><span style="padding: 3px 6px; border-radius: 6px; background: #101820; color: #fff; font-size: 10px; font-weight: 700">UPI</span>arjun@okbank</span><span style="font-weight: 600">Change</span></div>
+          </div>
+          <a href="#" tabindex="-1" style="position: absolute; left: 18px; right: 18px; bottom: 22px; height: 54px; border-radius: 16px; background: #101820; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px">Hold Bay 2 and navigate<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div></div>
+      <div class="pscreen"><div style="width: 360px; height: 740px; padding: 10px; border-radius: 52px; background: #101820; box-shadow: 0 30px 60px -20px rgba(16,24,32,.35)">
+        <div style="position: relative; width: 340px; height: 720px; border-radius: 42px; background: #F6F7F4; overflow: hidden">
+          <div style="position: absolute; top: 12px; left: 50%; margin-left: -48px; width: 96px; height: 28px; border-radius: 20px; background: #101820"></div>
+          <div style="padding: 54px 18px 0; display: flex; flex-direction: column; gap: 16px">
+            <div><div style="font-size: 13px; color: #5B6470">Tata Power · Phoenix Mall</div><div class="sg" style="font-size: 24px; font-weight: 700; letter-spacing: -0.01em">You’ve arrived</div></div>
+            <div style="padding: 20px; border-radius: 22px; background: #fff; display: flex; align-items: center; gap: 18px">
+              <div style="position: relative; width: 104px; height: 104px; flex: none">
+                <svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="44" fill="none" stroke="#ECEEEA" stroke-width="10"/><circle cx="52" cy="52" r="44" fill="none" stroke="#101820" stroke-width="10" stroke-linecap="round" stroke-dasharray="215 277" transform="rotate(-90 52 52)"/></svg>
+                <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><div class="sg" style="font-size: 22px; font-weight: 700">11:42</div><div style="font-size: 10px; color: #5B6470">left</div></div>
+              </div>
+              <div><div style="font-size: 12px; color: #5B6470">Held for you</div><div class="sg" style="font-size: 28px; font-weight: 700">Bay 2</div><div style="font-size: 13px; color: #4A535E">Level B1, next to the lift</div></div>
+            </div>
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6470">What happens next</div>
+            <div style="margin-top: -4px; padding: 6px 16px; border-radius: 20px; background: #fff; display: flex; flex-direction: column">
+              <div style="padding: 12px 0; display: flex; gap: 12px; align-items: center; border-bottom: 1px solid #ECEEEA">
+                <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--lime); display: flex; align-items: center; justify-content: center; flex: none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#101820" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <div><div style="font-size: 14px; font-weight: 600">Park at Bay 2</div><div style="font-size: 12px; color: #5B6470">Detected at the entrance</div></div>
+              </div>
+              <div style="padding: 12px 0; display: flex; gap: 12px; align-items: center; border-bottom: 1px solid #ECEEEA">
+                <span class="sg" style="width: 28px; height: 28px; border-radius: 50%; background: #101820; color: var(--lime); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">2</span>
+                <div><div style="font-size: 14px; font-weight: 600">Plug in the CCS2 cable</div><div style="font-size: 12px; color: #5B6470">Charging starts on its own</div></div>
+              </div>
+              <div style="padding: 12px 0; display: flex; gap: 12px; align-items: center">
+                <span class="sg" style="width: 28px; height: 28px; border-radius: 50%; background: #ECEEEA; color: #4A535E; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">3</span>
+                <div><div style="font-size: 14px; font-weight: 600">Unplug and go</div><div style="font-size: 12px; color: #5B6470">Paid by UPI when you finish</div></div>
+              </div>
+            </div>
+            <div style="padding: 12px 14px; border-radius: 16px; background: #101820; color: #fff; display: flex; gap: 10px; align-items: center; font-size: 13px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 21h-4"/><path d="M3 3l18 18"/></svg>
+              <span>No QR code, no card. Just plug in.</span>
+            </div>
+          </div>
+          <a href="#" tabindex="-1" style="position: absolute; left: 18px; right: 18px; bottom: 22px; height: 54px; border-radius: 16px; border: 1.5px solid #C9CEC6; background: #fff; color: #101820; text-decoration: none; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center">Charger not working?</a>
+        </div>
+      </div></div>
+      <div class="pscreen"><div style="width: 360px; height: 740px; padding: 10px; border-radius: 52px; background: #101820; box-shadow: 0 30px 60px -20px rgba(16,24,32,.35)">
+        <div style="position: relative; width: 340px; height: 720px; border-radius: 42px; background: #0B1218; color: #fff; overflow: hidden">
+          <div style="position: absolute; top: 12px; left: 50%; margin-left: -48px; width: 96px; height: 28px; border-radius: 20px; background: #000"></div>
+          <div style="padding: 54px 18px 0; display: flex; flex-direction: column; gap: 16px">
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <div><div style="font-size: 13px; color: #A9B2BB">Bay 2 · Phoenix Mall</div><div class="sg" style="font-size: 22px; font-weight: 700">Charging</div></div>
+              <span style="padding: 6px 10px; border-radius: 999px; background: #1B2530; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--lime)"></span>Live</span>
+            </div>
+            <div style="position: relative; width: 220px; height: 220px; align-self: center">
+              <svg width="220" height="220" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="94" fill="none" stroke="#1B2530" stroke-width="14"/><circle cx="110" cy="110" r="94" fill="none" stroke="var(--lime)" stroke-width="14" stroke-linecap="round" stroke-dasharray="366 591" transform="rotate(-90 110 110)"/></svg>
+              <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+                <div class="sg" style="font-size: 52px; font-weight: 700; line-height: 1">62%</div>
+                <div style="font-size: 13px; color: #A9B2BB">22 min to 80%</div>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+              <div style="padding: 12px 10px; border-radius: 14px; background: #1B2530"><div class="sg" style="font-size: 18px; font-weight: 700">48 kW</div><div style="font-size: 11px; color: #A9B2BB">power now</div></div>
+              <div style="padding: 12px 10px; border-radius: 14px; background: #1B2530"><div class="sg" style="font-size: 18px; font-weight: 700">+12.4</div><div style="font-size: 11px; color: #A9B2BB">kWh added</div></div>
+              <div style="padding: 12px 10px; border-radius: 14px; background: #1B2530"><div class="sg" style="font-size: 18px; font-weight: 700">₹260</div><div style="font-size: 11px; color: #A9B2BB">so far</div></div>
+            </div>
+            <div style="padding: 14px 16px; border-radius: 18px; background: #1B2530; display: flex; justify-content: space-between; align-items: center">
+              <div><div style="font-size: 14px; font-weight: 600">Notify me at 80%</div><div style="font-size: 12px; color: #A9B2BB">And 5 min before idle fees</div></div>
+              <span style="width: 46px; height: 28px; border-radius: 999px; background: var(--lime); padding: 3px; display: flex; justify-content: flex-end"><span style="width: 22px; height: 22px; border-radius: 50%; background: #101820"></span></span>
+            </div>
+            <div style="padding: 14px 16px; border-radius: 18px; background: #1B2530; display: flex; gap: 12px; align-items: center">
+              <span style="width: 36px; height: 36px; border-radius: 10px; background: #26323E; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v3M10 2v3M14 2v3"/></svg></span>
+              <div><div style="font-size: 14px; font-weight: 600">While you wait</div><div style="font-size: 12px; color: #A9B2BB">3 cafés within a 2 min walk</div></div>
+            </div>
+          </div>
+          <a href="#" tabindex="-1" style="position: absolute; left: 18px; right: 18px; bottom: 22px; height: 54px; border-radius: 16px; border: 1.5px solid #3A4652; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center">Stop charging</a>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REDESIGN -->
+<style>
+#redesign{background:linear-gradient(180deg,var(--ink) 0,var(--ink) 220px,var(--bg) 220px)}
+#redesign .head{color:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:28px;padding:6px;background:var(--ink2);border-radius:20px;width:fit-content;position:relative}
+.tab{font:inherit;font-size:15px;font-weight:600;color:#C9D0D6;background:none;border:0;border-radius:15px;padding:12px 22px;min-height:48px;cursor:pointer;display:flex;gap:10px;align-items:center;transition:background .25s,color .25s}
+.tab b{color:var(--soft);font-weight:600;transition:color .25s}
+.tab:hover{color:#fff}
+.tab[aria-selected="true"]{background:var(--lime);color:var(--ink)}.tab[aria-selected="true"] b{color:var(--ink)}
+.tab:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.panels{margin-top:56px}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:64px;align-items:center;background:var(--card);border-radius:36px;padding:48px 56px;box-shadow:0 30px 60px -40px rgba(16,24,32,.4)}
+.panel[hidden]{display:none}
+.panel.show{animation:pin .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes pin{from{opacity:0;transform:translateY(18px)}}
+.law{background:var(--ink);color:#fff;border-radius:24px;padding:24px 26px;margin-bottom:28px}
+.law span{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.law strong{display:block;font-size:28px;font-weight:700;color:var(--lime);letter-spacing:-.02em;margin-top:4px}
+.law em{font-style:normal;color:#C9D0D6;font-size:15px}
+.ba{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid #ECEEEA}
+.ba i{flex:none;width:14px;height:14px;border-radius:50%;margin-top:6px}
+.dot-b{background:#E06A50}.dot-a{background:var(--lime);box-shadow:0 0 0 3px var(--ink)}
+.ba small{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.ba p{font-size:19px;font-weight:500;line-height:1.4}
+.hint{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);margin-top:22px}
+.hint::before{content:"";width:28px;height:2px;background:var(--lime)}
+.demo-btn{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:999px;padding:8px 14px;min-height:40px;background:var(--ink);color:var(--lime);cursor:pointer;margin-left:6px;transition:transform .2s}.demo-btn:hover{transform:translateY(-2px)}
+.cmp{position:relative;width:360px;height:740px;justify-self:center;--x:50%;touch-action:pan-y}
+.layer{position:absolute;inset:0}
+.layer.before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.lbl{position:absolute;top:-38px;font-size:13px;font-weight:600;padding:5px 14px;border-radius:999px}
+.lb{left:0;background:#ECEEEA;color:#3A424C}.la{right:0;background:var(--lime)}
+.handle{position:absolute;top:-8px;bottom:-8px;left:var(--x);width:3px;margin-left:-1.5px;background:var(--lime);box-shadow:0 0 0 1px var(--ink);pointer-events:none}
+.handle span{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--lime);border:3px solid var(--ink);display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(16,24,32,.5);transition:transform .2s}
+.cmp:hover .handle span{transform:scale(1.1)}
+.range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;z-index:3}
+.range:focus-visible~.handle span{outline:3px solid var(--ink);outline-offset:3px}
+@media(max-width:980px){.panel{grid-template-columns:1fr;padding:32px 24px;gap:56px}.cmp{zoom:.8}}
+@media(max-width:600px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.tab{justify-content:center;padding:10px 12px}}
+@media(max-width:480px){.cmp{zoom:.72}}
+</style>
+<section id="redesign">
+  <div class="wrap">
+    <div class="head">
+      <div class="kicker reveal" style="color:#AEB7C0"><i style="box-shadow:none"></i>Before vs after</div>
+      <h2 class="reveal d1">Four moments, redesigned</h2>
+    </div>
+    <div class="tabs reveal d2" role="tablist" aria-label="Journey step"><button class="tab" role="tab" id="tab-0" aria-controls="panel-0" aria-selected="true" tabindex="0"><b>01</b>Find</button><button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="false" tabindex="-1"><b>02</b>Reserve</button><button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1"><b>03</b>Start</button><button class="tab" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1"><b>04</b>Charge</button></div>
+    <div class="panels reveal d3">
+<div class="panel" id="panel-0" role="tabpanel" aria-labelledby="tab-0">
+  <div class="ptext">
+    <div class="law"><span>UX principle</span><strong>Hick’s Law</strong><em>Fewer choices, faster decisions</em></div>
+    <div class="ba"><i class="dot-b"></i><div><small>Before</small><p>48 identical pins and 6 filters.</p></div></div>
+    <div class="ba"><i class="dot-a"></i><div><small>After</small><p>One best match, filtered by your car.</p></div></div>
+    <p class="hint">Drag the handle to compare</p>
+  </div>
+  <div class="cmp" style="--x:50%">
+    <div class="layer after"><div style="width: 360px; height: 740px; padding: 10px; border-radius: 52px; background: #101820; box-shadow: 0 30px 60px -20px rgba(16,24,32,.35)">
+          <div style="position: relative; width: 340px; height: 720px; border-radius: 42px; background: #F6F7F4; overflow: hidden">
+            <div style="position: absolute; top: 12px; left: 50%; margin-left: -48px; width: 96px; height: 28px; border-radius: 20px; background: #101820; z-index: 3"></div>
+            <div style="padding: 54px 18px 0; display: flex; flex-direction: column; gap: 14px">
+              <div style="display: flex; align-items: center; justify-content: space-between">
+                <div><div style="font-size: 13px; color: #5B6470">Good evening</div><div class="sg" style="font-size: 22px; font-weight: 700; letter-spacing: -0.01em">Arjun</div></div>
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: #101820; color: var(--lime); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center">AK</div>
+              </div>
+              <!-- car card -->
+              <div style="padding: 14px 16px; border-radius: 20px; background: #101820; color: #fff; display: flex; flex-direction: column; gap: 10px">
+                <div style="display: flex; justify-content: space-between; align-items: baseline"><div class="sg" style="font-size: 16px; font-weight: 600">Nexon EV</div><div style="font-size: 12px; color: #B8C0C8">CCS2 · 50 kW max</div></div>
+                <div style="height: 8px; border-radius: 4px; background: #2B3540"><div style="width: 34%; height: 8px; border-radius: 4px; background: var(--lime)"></div></div>
+                <div style="display: flex; justify-content: space-between; font-size: 13px"><span><strong class="sg" style="font-size: 18px">34%</strong> battery</span><span style="color: #DDE2E6">112 km range</span></div>
+              </div>
+              <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6470">Best match right now</div>
+              <!-- hero card -->
+              <div style="margin-top: -4px; padding: 16px; border-radius: 22px; background: #fff; box-shadow: 0 8px 24px -12px rgba(16,24,32,.25); display: flex; flex-direction: column; gap: 12px">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start">
+                  <div><div class="sg" style="font-size: 18px; font-weight: 700">Tata Power</div><div style="font-size: 13px; color: #5B6470; margin-top: 2px">Phoenix Mall · 2.1 km · 6 min</div></div>
+                  <span style="flex: none; padding: 5px 9px; border-radius: 999px; background: var(--lime); font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 5px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #1C7A35"></span>3 of 4 free</span>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+                  <div style="padding: 9px 10px; border-radius: 12px; background: #F2F4F0"><div class="sg" style="font-size: 16px; font-weight: 700">50 kW</div><div style="font-size: 11px; color: #5B6470">your speed</div></div>
+                  <div style="padding: 9px 10px; border-radius: 12px; background: #F2F4F0"><div class="sg" style="font-size: 16px; font-weight: 700">₹21</div><div style="font-size: 11px; color: #5B6470">per kWh</div></div>
+                  <div style="padding: 9px 10px; border-radius: 12px; background: #F2F4F0"><div class="sg" style="font-size: 16px; font-weight: 700">38 min</div><div style="font-size: 11px; color: #5B6470">to 80%</div></div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #1C6B30; font-weight: 500"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fits your CCS2 plug · covered parking</div>
+                <a href="#" tabindex="-1" style="height: 48px; border-radius: 14px; background: #101820; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px">Reserve and navigate<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center"><div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6470">Also nearby</div><div style="font-size: 12px; font-weight: 600">See map</div></div>
+              <div style="margin-top: -4px; display: flex; flex-direction: column; gap: 8px">
+                <div style="padding: 11px 14px; border-radius: 16px; background: #fff; display: flex; justify-content: space-between; align-items: center">
+                  <div><div style="font-size: 14px; font-weight: 600">Statiq Hub, Whitefield</div><div style="font-size: 12px; color: #5B6470">3.4 km · 60 kW · ₹19/kWh</div></div>
+                  <span style="padding: 4px 8px; border-radius: 999px; background: #E4F4DF; color: #1C6B30; font-size: 12px; font-weight: 600">1 free</span>
+                </div>
+              </div>
+            </div>
+            <nav style="position: absolute; left: 12px; right: 12px; bottom: 14px; height: 60px; border-radius: 20px; background: #101820; display: flex; justify-content: space-around; align-items: center; font-size: 11px; color: #B8C0C8">
+              <span style="display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 14px; background: var(--lime); color: #101820; font-weight: 700"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Charge</span>
+              <span style="display: flex; flex-direction: column; align-items: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg>Trips</span>
+              <span style="display: flex; flex-direction: column; align-items: center; gap: 2px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2"/></svg>Wallet</span>
+            </nav>
+          </div>
+        </div></div>
+    <div class="layer before"><div style="width: 360px; height: 740px; padding: 10px; border-radius: 52px; background: #101820; box-shadow: 0 30px 60px -20px rgba(16,24,32,.35)">
+          <div style="position: relative; width: 340px; height: 720px; border-radius: 42px; background: #FFFFFF; overflow: hidden; display: flex; flex-direction: column">
+            <div style="position: absolute; top: 12px; left: 50%; margin-left: -48px; width: 96px; height: 28px; border-radius: 20px; background: #101820; z-index: 3"></div>
+            <div style="padding: 52px 18px 0; display: flex; flex-direction: column; gap: 12px">
+              <div style="display: flex; align-items: center; justify-content: space-between">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <div style="font-size: 18px; font-weight: 700; color: #2456C8">ChargeFinder</div>
+                <div style="display: flex; gap: 10px; align-items: center">
+                  <div style="position: relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span style="position: absolute; top: -4px; right: -5px; width: 15px; height: 15px; border-radius: 50%; background: #E0442A; color: #fff; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center">9</span></div>
+                  <div style="width: 28px; height: 28px; border-radius: 50%; background: #D6DCE6"></div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px">
+                <div style="flex: 1; height: 38px; border: 1px solid #D5D9DF; border-radius: 8px; padding: 0 10px; display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6B7380"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#6B7380" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search location, station, city…</div>
+                <div style="width: 38px; height: 38px; border: 1px solid #D5D9DF; border-radius: 8px; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg></div>
+              </div>
+              <div style="display: flex; gap: 6px; white-space: nowrap; margin-right: -18px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent); mask-image: linear-gradient(90deg, #000 78%, transparent)">
+                <span style="flex: none; padding: 6px 10px; border-radius: 6px; background: #2456C8; color: #fff; font-size: 12px; font-weight: 600">All</span>
+                <span style="flex: none; padding: 6px 10px; border-radius: 6px; border: 1px solid #D5D9DF; font-size: 12px; color: #444">CCS2</span>
+                <span style="flex: none; padding: 6px 10px; border-radius: 6px; border: 1px solid #D5D9DF; font-size: 12px; color: #444">Type 2</span>
+                <span style="flex: none; padding: 6px 10px; border-radius: 6px; border: 1px solid #D5D9DF; font-size: 12px; color: #444">CHAdeMO</span>
+                <span style="flex: none; padding: 6px 10px; border-radius: 6px; border: 1px solid #D5D9DF; font-size: 12px; color: #444">DC fast</span>
+                <span style="flex: none; padding: 6px 10px; border-radius: 6px; border: 1px solid #D5D9DF; font-size: 12px; color: #444">Free parking</span>
+              </div>
+              <div style="height: 62px; border-radius: 10px; background: linear-gradient(90deg,#C2410C,#9A2F06); padding: 0 12px; display: flex; align-items: center; justify-content: space-between; color: #fff">
+                <div><div style="font-size: 14px; font-weight: 700">Go Plus! 20% off charging*</div><div style="font-size: 11px; opacity: .9">*T&amp;C apply. Limited time offer</div></div>
+                <span style="flex: none; padding: 6px 10px; border-radius: 6px; background: #fff; color: #9A2F06; font-size: 12px; font-weight: 700">Upgrade</span>
+              </div>
+            </div>
+            <!-- map -->
+            <div style="position: relative; margin-top: 12px; height: 218px; background: #E9ECE6; overflow: hidden">
+              <div style="position: absolute; left: -20px; top: 70px; width: 400px; height: 10px; background: #fff; transform: rotate(-12deg)"></div>
+              <div style="position: absolute; left: 120px; top: -20px; width: 10px; height: 280px; background: #fff; transform: rotate(18deg)"></div>
+              <div style="position: absolute; left: -20px; top: 160px; width: 400px; height: 8px; background: #fff; transform: rotate(6deg)"></div>
+              <div style="position: absolute; left: 250px; top: -20px; width: 8px; height: 280px; background: #fff"></div>
+              <div style="position: absolute; left: 30px; top: 100px; width: 70px; height: 44px; border-radius: 8px; background: #D5E5CF"></div>
+              
+                <svg width="20" height="26" viewBox="0 0 20 26" style="position: absolute; left: 22px; top: 18px" aria-hidden="true"><path d="M10 25s8-8.2 8-14.5A8 8 0 0 0 2 10.5C2 16.8 10 25 10 25z" fill="#2456C8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="10.5" r="3" fill="#fff"/></svg>
+              
+                <svg width="20" height="26" viewBox="0 0 20 26" style="position: absolute; left: 64px; top: 40px" aria-hidden="true"><path d="M10 25s8-8.2 8-14.5A8 8 0 0 0 2 10.5C2 16.8 10 25 10 25z" fill="#2456C8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="10.5" r="3" fill="#fff"/></svg>
+              
+                <svg width="20" height="26" viewBox="0 0 20 26" style="position: absolute; left: 108px; top: 12px" aria-hidden="true"><path d="M10 25s8-8.2 8-14.5A8 8 0 0 0 2 10.5C2 16.8 10 25 10 25z" fill="#2456C8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="10.5" r="3" fill="#fff"/></svg>
+              
+                <svg width="20" height="26" viewBox="0 0 20 26" style="position: absolute; left: 150px; top: 52px" aria-hidden="true"><path d="M10 25s8-8.2 8-14.5A8 8 0 0 0 2 10.5C2 16.8 10 25 10 25z" fill="#2456C8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="10.5" r="3" fill="#fff"/></svg>
+              
+                <svg width="20" height="26" viewBox="0 0 20 26" style="position: absolute; left: 196px; top: 28px" aria-hidden="true"><path d="M10 25s8-8.2 8-14.5A8 8 0 0 0 2 10.5C2 16.8 10 25 10 25z" fill="#2456C8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="10.5" r="3" fill="#fff"/></svg>
+              
+                <svg width="20" height="26" viewBox="0 0 20 26" style="position: absolute; left: 240px; top: 8px" aria-hidden="true"><path d="M10 25s8-8.2 8-14.5A8 8 0 0 0 2 10.5C2 16.8 10 25 10 25z" fill="#2456C8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="10.5" r="3" fill="#fff"/></svg>
+              
+                <svg width="20" height="26" viewBox="0 0 20 26" style="position: absolute; left: 286px; top: 46px" aria-hidden="true"><path d="M10 25s8-8.2 8-14.5A8 8 0 0 0 2 10.5C2 16.8 10 25 10 25z" fill="#2456C8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="10.5" r="3" fill="#fff"/></svg>
+              
+                <svg width="20" height="26" viewBox="0 0 20 26" style="position: absolute; left: 300px; top: 110px" aria-hidden="true"><path d="M10 25s8-8.2 8-14.5A8 8 0 0 0 2 10.5C2 16.8 10 25 10 25z" fill="#2456C8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="10.5" r="3" fill="#fff"/></svg>
+              
+                <svg width="20" height="26" viewBox="0 0 20 26" style="position: absolute; left: 260px; top: 130px" aria-hidden="true"><path d="M10 25s8-8.2 8-14.5A8 8 0 0 0 2 10.5C2 16.8 10 25 10 25z" fill="#2456C8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="10.5" r="3" fill="#fff"/></svg>
+              
+                <svg width="20" height="26" viewBox="0 0 20 26" style="position: absolute; left: 214px; top: 96px" aria-hidden="true"><path d="M10 25s8-8.2 8-14.5A8 8 0 0 0 2 10.5C2 16.8 10 25 10 25z" fill="#2456C8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="10.5" r="3" fill="#fff"/></svg>
+              
+                <svg width="20" height="26" viewBox="0 0 20 26" style="position: absolute; left: 172px; top: 150px" aria-hidden="true"><path d="M10 25s8-8.2 8-14.5A8 8 0 0 0 2 10.5C2 16.8 10 25 10 25z" fill="#2456C8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="10.5" r="3" fill="#fff"/></svg>
+              
+                <svg width="20" height="26" viewBox="0 0 20 26" style="position: absolute; left: 118px; top: 120px" aria-hidden="true"><path d="M10 25s8-8.2 8-14.5A8 8 0 0 0 2 10.5C2 16.8 10 25 10 25z" fill="#2456C8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="10.5" r="3" fill="#fff"/></svg>
+              
+                <svg width="20" height="26" viewBox="0 0 20 26" style="position: absolute; left: 70px; top: 170px" aria-hidden="true"><path d="M10 25s8-8.2 8-14.5A8 8 0 0 0 2 10.5C2 16.8 10 25 10 25z" fill="#2456C8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="10.5" r="3" fill="#fff"/></svg>
+              
+                <svg width="20" height="26" viewBox="0 0 20 26" style="position: absolute; left: 30px; top: 140px" aria-hidden="true"><path d="M10 25s8-8.2 8-14.5A8 8 0 0 0 2 10.5C2 16.8 10 25 10 25z" fill="#2456C8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="10.5" r="3" fill="#fff"/></svg>
+              
+                <svg width="20" height="26" viewBox="0 0 20 26" style="position: absolute; left: 150px; top: 186px" aria-hidden="true"><path d="M10 25s8-8.2 8-14.5A8 8 0 0 0 2 10.5C2 16.8 10 25 10 25z" fill="#2456C8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="10.5" r="3" fill="#fff"/></svg>
+              
+                <svg width="20" height="26" viewBox="0 0 20 26" style="position: absolute; left: 230px; top: 176px" aria-hidden="true"><path d="M10 25s8-8.2 8-14.5A8 8 0 0 0 2 10.5C2 16.8 10 25 10 25z" fill="#2456C8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="10.5" r="3" fill="#fff"/></svg>
+              
+                <svg width="20" height="26" viewBox="0 0 20 26" style="position: absolute; left: 290px; top: 180px" aria-hidden="true"><path d="M10 25s8-8.2 8-14.5A8 8 0 0 0 2 10.5C2 16.8 10 25 10 25z" fill="#2456C8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="10.5" r="3" fill="#fff"/></svg>
+              
+                <svg width="20" height="26" viewBox="0 0 20 26" style="position: absolute; left: 96px; top: 78px" aria-hidden="true"><path d="M10 25s8-8.2 8-14.5A8 8 0 0 0 2 10.5C2 16.8 10 25 10 25z" fill="#2456C8" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="10.5" r="3" fill="#fff"/></svg>
+              
+            </div>
+            <div style="padding: 12px 18px 0; display: flex; flex-direction: column; gap: 10px">
+              <div style="display: flex; justify-content: space-between; align-items: center"><div style="font-size: 15px; font-weight: 700">Nearby stations (48)</div><div style="font-size: 12px; color: #2456C8; font-weight: 600">Sort: Relevance ▾</div></div>
+              <div style="padding: 10px; border: 1px solid #E2E5EA; border-radius: 10px; display: flex; flex-direction: column; gap: 4px">
+                <div style="display: flex; justify-content: space-between"><div style="font-size: 14px; font-weight: 600">Tata Power EZ Charge</div><div style="font-size: 13px; font-weight: 600">₹21/kWh</div></div>
+                <div style="font-size: 12px; color: #6B7380">2.1 km · CCS2, Type 2, CHAdeMO, AC001</div>
+                <div style="display: flex; justify-content: space-between; font-size: 12px"><span style="color: #8A6100">★★★★☆ 4.1 (230)</span><span style="color: #6B7380">Status: Unknown</span></div>
+              </div>
+              <div style="padding: 10px; border: 1px solid #E2E5EA; border-radius: 10px; display: flex; flex-direction: column; gap: 4px">
+                <div style="display: flex; justify-content: space-between"><div style="font-size: 14px; font-weight: 600">Statiq Hub, Whitefield</div><div style="font-size: 13px; font-weight: 600">₹18/kWh</div></div>
+                <div style="font-size: 12px; color: #6B7380">3.4 km · Type 2, Bharat AC</div>
+              </div>
+            </div>
+            <nav style="position: absolute; left: 0; right: 0; bottom: 0; height: 70px; padding: 8px 10px 16px; background: #fff; border-top: 1px solid #E2E5EA; display: flex; justify-content: space-between; font-size: 10px; color: #6B7380">
+              <span style="display: flex; flex-direction: column; align-items: center; gap: 3px; color: #2456C8; font-weight: 600"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z M9 4v14M15 6v14"/></svg>Map</span>
+              <span style="display: flex; flex-direction: column; align-items: center; gap: 3px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>List</span>
+              <span style="display: flex; flex-direction: column; align-items: center; gap: 3px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg>Saved</span>
+              <span style="display: flex; flex-direction: column; align-items: center; gap: 3px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M16 12h2"/></svg>Wallet</span>
+              <span style="display: flex; flex-direction: column; align-items: center; gap: 3px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</span>
+            </nav>
+          </div>
+        </div></div>
+    <span class="lbl lb">Before</span><span class="lbl la">After</span>
+    <div class="handle" aria-hidden="true"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#101820" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+    <input class="range" type="range" min="0" max="100" value="50" aria-label="Compare before and after for Find">
+  </div>
+</div>
+<div class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1" hidden>
+  <div class="ptext">
+    <div class="law"><span>UX principle</span><strong>Error prevention</strong><em>Stop problems before they happen</em></div>
+    <div class="ba"><i class="dot-b"></i><div><small>Before</small><p>No way to hold a bay. Price “varies”.</p></div></div>
+    <div class="ba"><i class="dot-a"></i><div><small>After</small><p>Pick a free bay, see the cost, hold it 15 min.</p></div></div>
+    <p class="hint">Drag the handle to compare</p>
+  </div>
+  <div class="cmp" style="--x:50%">
+    <div class="layer after"><div style="width: 360px; height: 740px; padding: 10px; border-radius: 52px; background: #101820; box-shadow: 0 30px 60px -20px rgba(16,24,32,.35)">
+        <div style="position: relative; width: 340px; height: 720px; border-radius: 42px; background: #F6F7F4; overflow: hidden">
+          <div style="position: absolute; top: 12px; left: 50%; margin-left: -48px; width: 96px; height: 28px; border-radius: 20px; background: #101820"></div>
+          <div style="padding: 54px 18px 0; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; align-items: center; gap: 12px">
+              <span style="width: 36px; height: 36px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#101820" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></span>
+              <div><div class="sg" style="font-size: 20px; font-weight: 700">Reserve a bay</div><div style="font-size: 12px; color: #5B6470">Tata Power · Phoenix Mall · 2.1 km</div></div>
+            </div>
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6470">Pick a bay</div>
+            <div style="margin-top: -6px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+              <div style="height: 74px; border-radius: 14px; background: #E6E8E4; color: #6B7380; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><div class="sg" style="font-size: 18px; font-weight: 700">1</div><div style="font-size: 11px">In use</div></div>
+              <div style="height: 74px; border-radius: 14px; background: var(--lime); box-shadow: inset 0 0 0 2px #101820; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><div class="sg" style="font-size: 18px; font-weight: 700">2</div><div style="font-size: 11px; font-weight: 600">60 kW</div></div>
+              <div style="height: 74px; border-radius: 14px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><div class="sg" style="font-size: 18px; font-weight: 700">3</div><div style="font-size: 11px; color: #5B6470">60 kW</div></div>
+              <div style="height: 74px; border-radius: 14px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px"><div class="sg" style="font-size: 18px; font-weight: 700">4</div><div style="font-size: 11px; color: #5B6470">30 kW</div></div>
+            </div>
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6470">Charge to</div>
+            <div style="margin-top: -6px; padding: 4px; border-radius: 14px; background: #fff; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; font-size: 14px; font-weight: 600; text-align: center">
+              <span style="padding: 10px 0; border-radius: 10px; background: #101820; color: #fff">80%</span>
+              <span style="padding: 10px 0; color: #4A535E">90%</span>
+              <span style="padding: 10px 0; color: #4A535E">100%</span>
+            </div>
+            <div style="padding: 14px 16px; border-radius: 18px; background: #fff; display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+              <div style="display: flex; justify-content: space-between"><span style="color: #5B6470">Energy added</span><strong>~30 kWh</strong></div>
+              <div style="display: flex; justify-content: space-between"><span style="color: #5B6470">Time to 80%</span><strong>38 min</strong></div>
+              <div style="height: 1px; background: #E6E8E4"></div>
+              <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="color: #5B6470">Estimated cost</span><strong class="sg" style="font-size: 20px">₹630</strong></div>
+            </div>
+            <div style="padding: 12px 14px; border-radius: 16px; background: #E9F7D4; display: flex; gap: 10px; align-items: center; font-size: 13px; color: #1F4D12">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>Bay held free for <strong>15 min</strong> while you drive</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 13px"><span style="display: flex; align-items: center; gap: 8px"><span style="padding: 3px 6px; border-radius: 6px; background: #101820; color: #fff; font-size: 10px; font-weight: 700">UPI</span>arjun@okbank</span><span style="font-weight: 600">Change</span></div>
+          </div>
+          <a href="#" tabindex="-1" style="position: absolute; left: 18px; right: 18px; bottom: 22px; height: 54px; border-radius: 16px; background: #101820; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px">Hold Bay 2 and navigate<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div></div>
+    <div class="layer before"><div style="width: 360px; height: 740px; padding: 10px; border-radius: 52px; background: #101820; box-shadow: 0 30px 60px -20px rgba(16,24,32,.35)">
+        <div style="position: relative; width: 340px; height: 720px; border-radius: 42px; background: #fff; overflow: hidden">
+          <div style="position: absolute; top: 12px; left: 50%; margin-left: -48px; width: 96px; height: 28px; border-radius: 20px; background: #101820; z-index: 2"></div>
+          <div style="padding: 52px 18px 12px; display: flex; align-items: center; justify-content: space-between">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+            <div style="font-size: 16px; font-weight: 600">Station details</div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg>
+          </div>
+          <div style="height: 120px; background: #DDE2E8; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#9AA3AE" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l2-2h4l2 2"/></svg></div>
+          <div style="padding: 14px 18px 0; display: flex; flex-direction: column; gap: 10px">
+            <div><div style="font-size: 17px; font-weight: 700">Tata Power EZ Charge</div><div style="font-size: 12px; line-height: 1.4; color: #6B7380; margin-top: 2px">Phoenix Marketcity, Whitefield Main Rd, Mahadevapura, Bengaluru 560048</div><div style="font-size: 12px; color: #8A6100; margin-top: 4px">★★★★☆ 4.1 (230) <span style="color: #6B7380">· Open 24 hours</span></div></div>
+            <div style="display: flex; gap: 16px; border-bottom: 1px solid #E2E5EA; font-size: 13px; color: #6B7380">
+              <span style="padding-bottom: 8px; border-bottom: 2px solid #2456C8; color: #2456C8; font-weight: 600">Info</span><span>Connectors</span><span>Reviews</span><span>Photos</span>
+            </div>
+            <div style="border: 1px solid #E2E5EA; border-radius: 8px; font-size: 12px">
+              <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 7px 10px; background: #F4F6F8; color: #6B7380; font-weight: 600"><span>Type</span><span>Power</span><span>Status</span></div>
+              <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 7px 10px; border-top: 1px solid #E2E5EA"><span>CCS2 ×2</span><span>60 kW</span><span style="color: #6B7380">Unknown</span></div>
+              <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 7px 10px; border-top: 1px solid #E2E5EA"><span>Type 2</span><span>22 kW</span><span style="color: #6B7380">Unknown</span></div>
+              <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 7px 10px; border-top: 1px solid #E2E5EA"><span>CHAdeMO</span><span>50 kW</span><span style="color: #6B7380">Unknown</span></div>
+            </div>
+            <div style="font-size: 12px; color: #6B7380"><strong style="color: #333">Tariff:</strong> Varies by operator. See charger display.</div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px; color: #444">
+              <span style="padding: 4px 8px; border-radius: 6px; background: #F1F3F5">Restroom</span><span style="padding: 4px 8px; border-radius: 6px; background: #F1F3F5">Café</span><span style="padding: 4px 8px; border-radius: 6px; background: #F1F3F5">Paid parking</span><span style="padding: 4px 8px; border-radius: 6px; background: #F1F3F5">CCTV</span>
+            </div>
+          </div>
+          <div style="position: absolute; left: 18px; right: 18px; bottom: 22px; display: flex; gap: 8px">
+            <a href="#" tabindex="-1" style="flex: 1; height: 46px; border-radius: 8px; background: #2456C8; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Navigate</a>
+            <a href="#" tabindex="-1" style="width: 90px; height: 46px; border-radius: 8px; border: 1px solid #2456C8; color: #2456C8; text-decoration: none; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center">Share</a>
+          </div>
+        </div>
+      </div></div>
+    <span class="lbl lb">Before</span><span class="lbl la">After</span>
+    <div class="handle" aria-hidden="true"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#101820" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+    <input class="range" type="range" min="0" max="100" value="50" aria-label="Compare before and after for Reserve">
+  </div>
+</div>
+<div class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+  <div class="ptext">
+    <div class="law"><span>UX principle</span><strong>Tesler’s Law</strong><em>The system takes on the complexity</em></div>
+    <div class="ba"><i class="dot-b"></i><div><small>Before</small><p>Scan a QR, then top up ₹100.</p></div></div>
+    <div class="ba"><i class="dot-a"></i><div><small>After</small><p>Just plug in. Charging starts. UPI pays.</p></div></div>
+    <p class="hint">Drag the handle to compare</p>
+  </div>
+  <div class="cmp" style="--x:50%">
+    <div class="layer after"><div style="width: 360px; height: 740px; padding: 10px; border-radius: 52px; background: #101820; box-shadow: 0 30px 60px -20px rgba(16,24,32,.35)">
+        <div style="position: relative; width: 340px; height: 720px; border-radius: 42px; background: #F6F7F4; overflow: hidden">
+          <div style="position: absolute; top: 12px; left: 50%; margin-left: -48px; width: 96px; height: 28px; border-radius: 20px; background: #101820"></div>
+          <div style="padding: 54px 18px 0; display: flex; flex-direction: column; gap: 16px">
+            <div><div style="font-size: 13px; color: #5B6470">Tata Power · Phoenix Mall</div><div class="sg" style="font-size: 24px; font-weight: 700; letter-spacing: -0.01em">You’ve arrived</div></div>
+            <div style="padding: 20px; border-radius: 22px; background: #fff; display: flex; align-items: center; gap: 18px">
+              <div style="position: relative; width: 104px; height: 104px; flex: none">
+                <svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="44" fill="none" stroke="#ECEEEA" stroke-width="10"/><circle cx="52" cy="52" r="44" fill="none" stroke="#101820" stroke-width="10" stroke-linecap="round" stroke-dasharray="215 277" transform="rotate(-90 52 52)"/></svg>
+                <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center"><div class="sg" style="font-size: 22px; font-weight: 700">11:42</div><div style="font-size: 10px; color: #5B6470">left</div></div>
+              </div>
+              <div><div style="font-size: 12px; color: #5B6470">Held for you</div><div class="sg" style="font-size: 28px; font-weight: 700">Bay 2</div><div style="font-size: 13px; color: #4A535E">Level B1, next to the lift</div></div>
+            </div>
+            <div style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #5B6470">What happens next</div>
+            <div style="margin-top: -4px; padding: 6px 16px; border-radius: 20px; background: #fff; display: flex; flex-direction: column">
+              <div style="padding: 12px 0; display: flex; gap: 12px; align-items: center; border-bottom: 1px solid #ECEEEA">
+                <span style="width: 28px; height: 28px; border-radius: 50%; background: var(--lime); display: flex; align-items: center; justify-content: center; flex: none"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#101820" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>
+                <div><div style="font-size: 14px; font-weight: 600">Park at Bay 2</div><div style="font-size: 12px; color: #5B6470">Detected at the entrance</div></div>
+              </div>
+              <div style="padding: 12px 0; display: flex; gap: 12px; align-items: center; border-bottom: 1px solid #ECEEEA">
+                <span class="sg" style="width: 28px; height: 28px; border-radius: 50%; background: #101820; color: var(--lime); font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">2</span>
+                <div><div style="font-size: 14px; font-weight: 600">Plug in the CCS2 cable</div><div style="font-size: 12px; color: #5B6470">Charging starts on its own</div></div>
+              </div>
+              <div style="padding: 12px 0; display: flex; gap: 12px; align-items: center">
+                <span class="sg" style="width: 28px; height: 28px; border-radius: 50%; background: #ECEEEA; color: #4A535E; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none">3</span>
+                <div><div style="font-size: 14px; font-weight: 600">Unplug and go</div><div style="font-size: 12px; color: #5B6470">Paid by UPI when you finish</div></div>
+              </div>
+            </div>
+            <div style="padding: 12px 14px; border-radius: 16px; background: #101820; color: #fff; display: flex; gap: 10px; align-items: center; font-size: 13px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 21h-4"/><path d="M3 3l18 18"/></svg>
+              <span>No QR code, no card. Just plug in.</span>
+            </div>
+          </div>
+          <a href="#" tabindex="-1" style="position: absolute; left: 18px; right: 18px; bottom: 22px; height: 54px; border-radius: 16px; border: 1.5px solid #C9CEC6; background: #fff; color: #101820; text-decoration: none; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center">Charger not working?</a>
+        </div>
+      </div></div>
+    <div class="layer before"><div style="width: 360px; height: 740px; padding: 10px; border-radius: 52px; background: #101820; box-shadow: 0 30px 60px -20px rgba(16,24,32,.35)">
+        <div style="position: relative; width: 340px; height: 720px; border-radius: 42px; background: #2A2D31; color: #fff; overflow: hidden">
+          <div style="position: absolute; top: 12px; left: 50%; margin-left: -48px; width: 96px; height: 28px; border-radius: 20px; background: #000"></div>
+          <div style="padding: 52px 18px 0; display: flex; align-items: center; justify-content: space-between">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            <div style="font-size: 16px; font-weight: 600">Scan QR code</div>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+          </div>
+          <div style="position: relative; margin: 48px auto 0; width: 210px; height: 210px">
+            <div style="position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-left: 4px solid #fff; border-top: 4px solid #fff; border-radius: 8px 0 0 0"></div>
+            <div style="position: absolute; right: 0; top: 0; width: 40px; height: 40px; border-right: 4px solid #fff; border-top: 4px solid #fff; border-radius: 0 8px 0 0"></div>
+            <div style="position: absolute; left: 0; bottom: 0; width: 40px; height: 40px; border-left: 4px solid #fff; border-bottom: 4px solid #fff; border-radius: 0 0 0 8px"></div>
+            <div style="position: absolute; right: 0; bottom: 0; width: 40px; height: 40px; border-right: 4px solid #fff; border-bottom: 4px solid #fff; border-radius: 0 0 8px 0"></div>
+            <div style="position: absolute; left: 16px; right: 16px; top: 96px; height: 2px; background: #E0442A"></div>
+          </div>
+          <div style="margin-top: 22px; padding: 0 36px; text-align: center; font-size: 13px; line-height: 1.5; color: #D5D9DE">Point the camera at the QR code on the charger. Make sure the code is well lit.</div>
+          <div style="margin: 16px auto 0; width: 220px; height: 40px; border-radius: 8px; border: 1px solid #8A939C; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center">Enter charger ID manually</div>
+          <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 18px 26px; border-radius: 20px 20px 0 0; background: #fff; color: #101820; display: flex; flex-direction: column; gap: 12px">
+            <div style="padding: 10px 12px; border-radius: 8px; background: #FFF4D6; border: 1px solid #F0D27A; font-size: 12px; line-height: 1.45; color: #6B4E00"><strong>Minimum wallet balance ₹100 required.</strong> Your balance is ₹40.</div>
+            <div style="display: flex; justify-content: space-between; align-items: center"><div><div style="font-size: 12px; color: #6B7380">Wallet</div><div style="font-size: 18px; font-weight: 700">₹40.00</div></div><a href="#" tabindex="-1" style="padding: 10px 18px; border-radius: 8px; background: #2456C8; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600">Top up</a></div>
+          </div>
+        </div>
+      </div></div>
+    <span class="lbl lb">Before</span><span class="lbl la">After</span>
+    <div class="handle" aria-hidden="true"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#101820" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+    <input class="range" type="range" min="0" max="100" value="50" aria-label="Compare before and after for Start">
+  </div>
+</div>
+<div class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+  <div class="ptext">
+    <div class="law"><span>UX principle</span><strong>Visibility of status</strong><em>Always show what’s happening</em></div>
+    <div class="ba"><i class="dot-b"></i><div><small>Before</small><p>A spinner. No %, no time, no cost.</p></div></div>
+    <div class="ba"><i class="dot-a"></i><div><small>After</small><p>Live %, time to 80%, cost so far, alerts.</p></div></div>
+    <p class="hint">Drag the handle to compare</p>
+  </div>
+  <div class="cmp" style="--x:50%">
+    <div class="layer after"><div style="width: 360px; height: 740px; padding: 10px; border-radius: 52px; background: #101820; box-shadow: 0 30px 60px -20px rgba(16,24,32,.35)">
+        <div style="position: relative; width: 340px; height: 720px; border-radius: 42px; background: #0B1218; color: #fff; overflow: hidden">
+          <div style="position: absolute; top: 12px; left: 50%; margin-left: -48px; width: 96px; height: 28px; border-radius: 20px; background: #000"></div>
+          <div style="padding: 54px 18px 0; display: flex; flex-direction: column; gap: 16px">
+            <div style="display: flex; justify-content: space-between; align-items: center">
+              <div><div style="font-size: 13px; color: #A9B2BB">Bay 2 · Phoenix Mall</div><div class="sg" style="font-size: 22px; font-weight: 700">Charging</div></div>
+              <span style="padding: 6px 10px; border-radius: 999px; background: #1B2530; font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 50%; background: var(--lime)"></span>Live</span>
+            </div>
+            <div style="position: relative; width: 220px; height: 220px; align-self: center">
+              <svg width="220" height="220" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="94" fill="none" stroke="#1B2530" stroke-width="14"/><circle cx="110" cy="110" r="94" fill="none" stroke="var(--lime)" stroke-width="14" stroke-linecap="round" stroke-dasharray="366 591" transform="rotate(-90 110 110)"/></svg>
+              <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+                <div class="sg" style="font-size: 52px; font-weight: 700; line-height: 1">62%</div>
+                <div style="font-size: 13px; color: #A9B2BB">22 min to 80%</div>
+              </div>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+              <div style="padding: 12px 10px; border-radius: 14px; background: #1B2530"><div class="sg" style="font-size: 18px; font-weight: 700">48 kW</div><div style="font-size: 11px; color: #A9B2BB">power now</div></div>
+              <div style="padding: 12px 10px; border-radius: 14px; background: #1B2530"><div class="sg" style="font-size: 18px; font-weight: 700">+12.4</div><div style="font-size: 11px; color: #A9B2BB">kWh added</div></div>
+              <div style="padding: 12px 10px; border-radius: 14px; background: #1B2530"><div class="sg" style="font-size: 18px; font-weight: 700">₹260</div><div style="font-size: 11px; color: #A9B2BB">so far</div></div>
+            </div>
+            <div style="padding: 14px 16px; border-radius: 18px; background: #1B2530; display: flex; justify-content: space-between; align-items: center">
+              <div><div style="font-size: 14px; font-weight: 600">Notify me at 80%</div><div style="font-size: 12px; color: #A9B2BB">And 5 min before idle fees</div></div>
+              <span style="width: 46px; height: 28px; border-radius: 999px; background: var(--lime); padding: 3px; display: flex; justify-content: flex-end"><span style="width: 22px; height: 22px; border-radius: 50%; background: #101820"></span></span>
+            </div>
+            <div style="padding: 14px 16px; border-radius: 18px; background: #1B2530; display: flex; gap: 12px; align-items: center">
+              <span style="width: 36px; height: 36px; border-radius: 10px; background: #26323E; display: flex; align-items: center; justify-content: center; flex: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--lime)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM6 2v3M10 2v3M14 2v3"/></svg></span>
+              <div><div style="font-size: 14px; font-weight: 600">While you wait</div><div style="font-size: 12px; color: #A9B2BB">3 cafés within a 2 min walk</div></div>
+            </div>
+          </div>
+          <a href="#" tabindex="-1" style="position: absolute; left: 18px; right: 18px; bottom: 22px; height: 54px; border-radius: 16px; border: 1.5px solid #3A4652; color: #fff; text-decoration: none; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center">Stop charging</a>
+        </div>
+      </div></div>
+    <div class="layer before"><div style="width: 360px; height: 740px; padding: 10px; border-radius: 52px; background: #101820; box-shadow: 0 30px 60px -20px rgba(16,24,32,.35)">
+        <div style="position: relative; width: 340px; height: 720px; border-radius: 42px; background: #fff; overflow: hidden">
+          <div style="position: absolute; top: 12px; left: 50%; margin-left: -48px; width: 96px; height: 28px; border-radius: 20px; background: #101820"></div>
+          <div style="padding: 52px 18px 0; display: flex; flex-direction: column; gap: 16px">
+            <div style="text-align: center"><div style="font-size: 16px; font-weight: 600">Session #CF-48213</div><div style="font-size: 12px; color: #6B7380">Tata Power EZ Charge · Gun 1</div></div>
+            <div style="position: relative; width: 170px; height: 170px; margin: 18px auto 0">
+              <svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true"><circle cx="85" cy="85" r="70" fill="none" stroke="#E6EAF0" stroke-width="8"/><circle cx="85" cy="85" r="70" fill="none" stroke="#2456C8" stroke-width="8" stroke-linecap="round" stroke-dasharray="80 360" transform="rotate(-40 85 85)"/></svg>
+              <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; color: #2456C8">Charging…</div>
+            </div>
+            <div style="margin-top: 8px; border: 1px solid #E2E5EA; border-radius: 10px; font-size: 13px">
+              <div style="display: flex; justify-content: space-between; padding: 12px 14px"><span style="color: #6B7380">Energy delivered</span><strong>12.4 kWh</strong></div>
+              <div style="display: flex; justify-content: space-between; padding: 12px 14px; border-top: 1px solid #E2E5EA"><span style="color: #6B7380">Duration</span><strong>00:24:10</strong></div>
+              <div style="display: flex; justify-content: space-between; padding: 12px 14px; border-top: 1px solid #E2E5EA"><span style="color: #6B7380">Connector</span><strong>CCS2</strong></div>
+              <div style="display: flex; justify-content: space-between; padding: 12px 14px; border-top: 1px solid #E2E5EA"><span style="color: #6B7380">Amount</span><strong style="color: #6B7380">—</strong></div>
+            </div>
+            <div style="font-size: 12px; line-height: 1.45; color: #6B7380; text-align: center">Final amount will be calculated after the session ends. Do not close the app.</div>
+          </div>
+          <a href="#" tabindex="-1" style="position: absolute; left: 18px; right: 18px; bottom: 22px; height: 48px; border-radius: 8px; background: #C9341C; color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; display: flex; align-items: center; justify-content: center">STOP CHARGING</a>
+        </div>
+      </div></div>
+    <span class="lbl lb">Before</span><span class="lbl la">After</span>
+    <div class="handle" aria-hidden="true"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#101820" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6M15 6l6 6-6 6"/></svg></span></div>
+    <input class="range" type="range" min="0" max="100" value="50" aria-label="Compare before and after for Charge">
+  </div>
+</div></div>
+  </div>
+</section>
+
+<!-- UX PRINCIPLES -->
+<style>
+.subrow{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.replay.inl{position:static;background:var(--ink);color:var(--lime)}.replay.inl:hover{background:var(--lime);color:var(--ink)}.replay.dk{background:var(--lime);color:var(--ink)}
+.ux{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:48px}
+.ucard{background:var(--card);border-radius:26px;padding:26px;transition:transform .3s,box-shadow .3s}
+.ucard:hover{transform:translateY(-6px);box-shadow:0 24px 40px -26px rgba(16,24,32,.45)}
+.viz{height:130px;border-radius:18px;background:#EEF1EA;display:grid;place-items:center;margin-bottom:20px;overflow:hidden;position:relative}
+.ucard h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.ucard p{font-size:15px;color:var(--muted);margin-top:4px}
+/* hick */
+.hick{display:grid;grid-template-columns:repeat(4,22px);gap:10px}
+.hick i{width:22px;height:22px;border-radius:7px;background:#C5CCD3;transition:opacity .5s,transform .5s}
+.in .hick i:not(.k){opacity:0;transform:scale(.4);transition-delay:calc(var(--d)*60ms + .3s)}
+.hick i.k{background:var(--ink);transition:background .5s .9s,transform .5s .9s}
+.in .hick i.k{background:var(--lime);transform:scale(1.5);box-shadow:0 0 0 3px var(--ink)}
+/* recall */
+.carchip{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:600}
+.carchip em{font-style:normal;background:var(--lime);color:var(--ink);font-size:12px;padding:3px 8px;border-radius:999px;transform:scale(0);transition:transform .45s cubic-bezier(.3,1.6,.5,1) .5s}
+.in .carchip em{transform:scale(1)}
+/* tesler */
+.tes{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+.tes s{color:#9AA3AE;text-decoration-color:#E06A50;text-decoration-thickness:2px}
+.tes b{background:var(--lime);border-radius:10px;padding:6px 12px;text-align:center;opacity:0;transform:translateY(8px);transition:opacity .5s .6s,transform .5s .6s}
+.in .tes b{opacity:1;transform:none}
+/* status */
+.ring circle.p{stroke-dasharray:0 214;transition:stroke-dasharray 1.6s cubic-bezier(.3,.7,.2,1) .3s}
+.in .ring circle.p{stroke-dasharray:133 214}
+/* fitts */
+.fit{display:flex;flex-direction:column;align-items:center;gap:10px}
+.fit .s{font-size:10px;color:#6B7380;border:1px solid #C5CCD3;border-radius:4px;padding:2px 6px}
+.fit .l{background:var(--ink);color:#fff;font-size:13px;font-weight:600;border-radius:12px;padding:12px 34px;transition:transform .5s cubic-bezier(.3,1.6,.5,1) .4s;transform:scale(.6)}
+.in .fit .l{transform:scale(1)}
+/* disclosure */
+.disc{width:170px;display:flex;flex-direction:column;gap:6px}
+.disc div{background:#fff;border-radius:10px;height:26px;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.disc div:first-child{height:44px;background:var(--ink)}
+.disc span{font-size:12px;font-weight:600;align-self:flex-end;opacity:.3;transition:opacity .5s .6s}
+.in .disc span{opacity:1}
+@media(max-width:900px){.ux{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.ux{grid-template-columns:1fr}}
+</style>
+<section id="ux">
+  <div class="wrap">
+    <div class="kicker reveal"><i></i>UX principles</div>
+    <h2 class="reveal d1">The thinking behind every change</h2>
+    <p class="sub reveal d2">Six proven principles, each tied to a real decision in the app.</p>
+    <div class="ux">
+      <div class="ucard uxc tilt reveal d1"><div class="viz" aria-hidden="true"><div class="hick"><i style="--d:1"></i><i style="--d:2"></i><i style="--d:3"></i><i style="--d:4"></i><i style="--d:5"></i><i class="k"></i><i style="--d:6"></i><i style="--d:7"></i></div></div><h3>Hick’s Law</h3><p>Fewer choices → one best match.</p></div>
+      <div class="ucard uxc tilt reveal d2"><div class="viz" aria-hidden="true"><div class="carchip">Nexon EV · CCS2 <em>remembered</em></div></div><h3>Recognition over recall</h3><p>The app knows your plug, so no filters.</p></div>
+      <div class="ucard uxc tilt reveal d3"><div class="viz" aria-hidden="true"><div class="tes"><s>Scan QR → Top up → Start</s><b>Plug in</b></div></div><h3>Tesler’s Law</h3><p>The system absorbs the steps.</p></div>
+      <div class="ucard uxc tilt reveal d1"><div class="viz" aria-hidden="true"><svg class="ring" width="96" height="96" viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#D5DBD0" stroke-width="8"/><circle class="p" cx="40" cy="40" r="34" fill="none" stroke="#101820" stroke-width="8" stroke-linecap="round" transform="rotate(-90 40 40)"/><text x="40" y="45" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="16" fill="#101820">62%</text></svg></div><h3>Visibility of status</h3><p>Live %, time and cost while charging.</p></div>
+      <div class="ucard uxc tilt reveal d2"><div class="viz" aria-hidden="true"><div class="fit"><span class="s">tiny link</span><span class="l">Reserve and navigate</span></div></div><h3>Fitts’s Law</h3><p>Big, thumb-friendly main buttons.</p></div>
+      <div class="ucard uxc tilt reveal d3"><div class="viz" aria-hidden="true"><div class="disc"><div></div><div></div><div></div><span>See map ›</span></div></div><h3>Progressive disclosure</h3><p>Answer first, the full map one tap away.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<style>
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.impgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:48px}
+.race,.emo{background:var(--ink2);border:1px solid #26323E;border-radius:28px;padding:26px;display:flex;flex-direction:column}
+.emo svg{margin:auto 0}
+.rhead+.rlane{margin-top:0}
+.rhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.rhead b{font-size:20px;font-weight:700}.rhead span{font-size:13px;color:var(--soft)}
+.rlane{position:relative;background:#141E28;border-radius:20px;padding:16px;margin-top:12px;min-height:128px;flex:1 1 0}
+.lname{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.lname span{font-weight:700;font-size:15px}
+.taps{font-style:normal;font-size:13px;font-weight:600;color:#F2A08E;background:#3A2420;border-radius:999px;padding:4px 10px}
+.volt .taps{color:var(--ink);background:var(--lime)}
+.rchips{display:flex;flex-wrap:wrap;gap:6px}
+.rchips span{font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;background:#26323E;color:#C9D0D6;animation:chip .4s cubic-bezier(.3,1.5,.5,1) both}
+.volt .rchips span{background:#2F3D2A;color:var(--lime)}
+@keyframes chip{from{opacity:0;transform:translateY(10px) scale(.7)}}
+.win{position:absolute;right:16px;bottom:14px;font-size:13px;font-weight:700;background:var(--lime);color:var(--ink);padding:6px 12px;border-radius:999px;opacity:0;transform:scale(.4) rotate(-8deg);transition:opacity .3s,transform .5s cubic-bezier(.3,1.7,.5,1)}
+.win.show{opacity:1;transform:rotate(-4deg)}
+.lg{display:flex;align-items:center;gap:6px}.lg i{width:14px;height:4px;border-radius:2px;display:inline-block;margin-left:8px}.lb{background:#E06A50}.la{background:var(--lime)}
+.emo svg{width:100%;height:auto;display:block}
+.eb,.ea{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.4,0,.2,1)}
+.ea{transition-delay:.5s}
+.in .eb,.in .ea{stroke-dashoffset:0}
+.epts circle,.etag{opacity:0;transition:opacity .4s 1.8s}
+.in .epts circle,.in .etag{opacity:1}
+@media(max-width:900px){.impgrid{grid-template-columns:1fr}}
+.st{background:var(--ink2);border-radius:28px;padding:30px}
+.st .num{font-size:64px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--lime)}
+.st .num s{text-decoration:none;color:#5E6A76;font-size:40px}
+.st p{color:#C9D0D6;margin-top:10px}
+.blocks{display:flex;gap:6px;margin-top:22px}
+.blocks i{height:10px;flex:1;border-radius:4px;background:#3A4652;transition:background .4s}
+.in .blocks i.on{background:var(--lime)}
+.in .blocks i.off{background:#3A4652}
+.blocks i:nth-child(2){transition-delay:.1s}.blocks i:nth-child(3){transition-delay:.2s}.blocks i:nth-child(4){transition-delay:.3s}.blocks i:nth-child(5){transition-delay:.4s}.blocks i:nth-child(6){transition-delay:.5s}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+@media(max-width:900px){.stats{grid-template-columns:1fr}}
+</style>
+<section id="impact" class="dark">
+  <div class="wrap">
+    <div class="kicker reveal"><i></i>Impact</div>
+    <h2 class="reveal d1">Less effort, more confidence</h2>
+    <div class="impgrid">
+      <div class="race reveal d1" id="race" aria-label="Race between the old app and Volt: the old app needs 6 steps, Volt needs 2">
+        <div class="rhead"><b>The race</b><span>Same goal: start charging</span></div>
+        <div class="rlane" id="laneOld"><div class="lname"><span>Old app</span><em class="taps">6 steps</em></div><div class="rchips"><span>Open map</span><span>Set 6 filters</span><span>Pick a pin</span><span>Drive and hope</span><span>Scan QR</span><span>Top up ₹100</span></div></div>
+        <div class="rlane volt" id="laneNew"><div class="lname"><span>Volt</span><em class="taps">2 steps</em></div><div class="rchips"><span>Tap best match</span><span>Plug in</span></div><span class="win show">Done in 2</span></div>
+      </div>
+      <div class="emo reveal d2">
+        <div class="rhead"><b>How drivers feel</b><span class="lg"><i class="lb"></i>Before <i class="la"></i>After</span></div>
+        <svg viewBox="0 0 560 250" role="img" aria-label="Stress at each step: before it stays high and peaks at the charger, after it stays low">
+          <g stroke="#26323E" stroke-width="1"><line x1="40" y1="30" x2="540" y2="30"/><line x1="40" y1="100" x2="540" y2="100"/><line x1="40" y1="170" x2="540" y2="170"/></g>
+          <text x="40" y="20" fill="#8F9AA5" font-size="12" font-family="Poppins">Stress</text>
+          <path class="eb" pathLength="1" d="M70 90 C 140 70, 170 60, 220 70 S 330 40, 370 34 S 470 60, 510 80" fill="none" stroke="#E06A50" stroke-width="4" stroke-linecap="round"/>
+          <path class="ea" pathLength="1" d="M70 150 C 140 165, 170 180, 220 182 S 330 186, 370 190 S 470 196, 510 198" fill="none" stroke="#C8F25A" stroke-width="4" stroke-linecap="round"/>
+          <g class="epts"><circle cx="370" cy="34" r="7" fill="#E06A50"/><circle cx="510" cy="198" r="7" fill="#C8F25A"/></g>
+          <g class="etag"><rect x="300" y="44" width="140" height="26" rx="13" fill="#3A2420"/><text x="370" y="61" text-anchor="middle" fill="#F2A08E" font-size="12" font-weight="600" font-family="Poppins">Peak: at the charger</text></g>
+          <g fill="#AEB7C0" font-size="13" font-family="Poppins" font-weight="500" text-anchor="middle"><text x="70" y="236">Find</text><text x="220" y="236">Reserve</text><text x="370" y="236">Arrive</text><text x="510" y="236">Charge</text></g>
+        </svg>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="st spot reveal d1"><div class="num"><s>6→</s><span class="count" data-from="6" data-to="2">2</span></div><p>steps to start charging</p><div class="blocks"><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+      <div class="st spot reveal d2"><div class="num"><s>6→</s><span class="count" data-from="6" data-to="0">0</span></div><p>filters to set</p><div class="blocks"><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i><i class="off"></i></div></div>
+      <div class="st spot reveal d3"><div class="num"><s>5→</s><span class="count" data-from="5" data-to="3">3</span></div><p>tabs in navigation</p><div class="blocks"><i class="on"></i><i class="on"></i><i class="on"></i><i class="off"></i><i class="off"></i></div></div>
+    </div>
+    <p class="note reveal">Counted from the before and after flows. Next step: validate with usability tests.</p>
+  </div>
+</section>
+
+
+<!-- LEARNED -->
+<style>
+.learn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:48px}
+.lcard{background:var(--card);border:1px solid rgba(16,24,32,.06);border-radius:28px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.lcard .ln{font-size:56px;font-weight:800;line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px var(--ink)}
+.lcard h3{font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.01em;margin-top:8px}
+.lcard p{font-size:14px;color:var(--muted)}
+.lcard.hl{background:var(--ink);color:#fff;border-color:transparent}.lcard.hl .ln{-webkit-text-stroke:2px var(--lime)}.lcard.hl p{color:#AEB7C0}
+@media(max-width:1000px){.learn{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.learn{grid-template-columns:1fr}}
+</style>
+<section id="learned">
+  <div class="wrap">
+    <div class="kicker reveal"><i></i>What I learned</div>
+    <h2 class="reveal d1">Four lessons I’ll take to every project</h2>
+    <div class="learn">
+      <div class="lcard tilt reveal d1"><span class="ln">01</span><h3>Start with the question, not the screen</h3><p>Naming the one question drivers ask made it easy to cut what didn’t answer it.</p></div>
+      <div class="lcard hl spot tilt reveal d2"><span class="ln">02</span><h3>Removing beats adding</h3><p>The biggest wins came from taking away filters, the banner and the QR step.</p></div>
+      <div class="lcard tilt reveal d3"><span class="ln">03</span><h3>Design for the stressful moment</h3><p>Trust is won at the charger, not on the map, so that’s where I spent the most time.</p></div>
+      <div class="lcard tilt reveal d4"><span class="ln">04</span><h3>Every choice needs a reason</h3><p>Linking each change to a UX principle made my decisions easier to explain and defend.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN + PRODUCT -->
+<style>
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:48px}
+.box{background:var(--card);border-radius:28px;padding:32px}
+.box h3{font-size:20px;font-weight:700;margin-bottom:20px}
+.sw{display:flex;gap:10px}
+.sw div{flex:1;height:96px;border-radius:18px;padding:12px;display:flex;align-items:flex-end;font-size:12px;font-weight:600;transition:transform .3s}
+.sw div:hover{transform:translateY(-6px)}
+.type{display:flex;align-items:baseline;gap:18px;margin-top:22px}
+.type b{flex:none;font-size:72px;font-weight:700;line-height:1;letter-spacing:-.04em}
+.type p{font-size:14px;color:var(--muted)}
+.list{display:flex;flex-direction:column;gap:14px;list-style:none;margin:0;padding:0}
+.list li{display:flex;gap:14px;align-items:flex-start;font-size:15px}
+.list li b{flex:none;width:30px;height:30px;border-radius:10px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-size:13px}
+.list li span{color:var(--muted)}.list li strong{color:var(--ink);font-weight:600}
+.next{margin-top:18px;background:var(--lime);border-radius:28px;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.next h3{font-size:24px;font-weight:700}
+.next ul{display:flex;gap:8px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.next li{background:var(--ink);color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:500}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}}
+.outro{background:var(--ink);color:#fff;padding:120px 0 64px;margin-top:40px;text-align:center;border-radius:48px 48px 0 0;overflow:hidden}
+.otag{font-size:14px;font-weight:600;color:var(--soft)}
+.obig{font-size:clamp(48px,11vw,150px)!important;line-height:.95!important;font-weight:800!important;letter-spacing:-.05em!important;margin:18px 0 40px!important;color:transparent;-webkit-text-stroke:2px #6B7885}
+.js .obig.reveal{opacity:0;transform:translateY(40px)}.js .obig.reveal.in{opacity:1;transform:none}
+.obig em{font-style:normal;color:var(--lime);-webkit-text-stroke:0}
+.onote{font-size:13px;color:var(--soft)}
+.sign{display:inline-flex;align-items:center;gap:14px;text-align:left;background:var(--ink2);border:1px solid #26323E;border-radius:999px;padding:10px 26px 10px 10px;margin-bottom:28px}
+.sign .av{width:48px;height:48px;border-radius:50%;background:var(--lime);color:var(--ink);font-weight:700;display:grid;place-items:center}
+.sign small{display:block;font-size:12px;color:var(--soft)}.sign b{font-size:18px;font-weight:600}
+</style>
+<section>
+  <div class="wrap">
+    <div class="kicker reveal"><i></i>Design &amp; product thinking</div>
+    <h2 class="reveal d1">Built to look calm and work for the business</h2>
+    <div class="grid2">
+      <div class="box reveal d1">
+        <h3>Visual language</h3>
+        <div class="sw"><div style="background:#101820;color:#fff">Ink</div><div style="background:#C8F25A">Volt lime</div><div style="background:#F3F5F0;box-shadow:inset 0 0 0 1px #D9DDD6">Mist</div></div>
+        <div class="type"><b>Aa</b><p>Poppins<br>Bold numbers, friendly text. High contrast for dark car parks.</p></div>
+      </div>
+      <div class="box reveal d2">
+        <h3>Product decisions</h3>
+        <ul class="list">
+          <li><b>1</b><span><strong>Upsell moved</strong> to the receipt, after a good charge</span></li>
+          <li><b>2</b><span><strong>Idle-fee alerts</strong> free bays sooner for operators</span></li>
+          <li><b>3</b><span><strong>Track:</strong> time to charge, failed sessions, no-shows</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="next reveal"><h3>What’s next</h3><ul><li>Trip planning</li></ul></div>
+  </div>
+</section>
+<footer class="outro">
+  <div class="wrap">
+    <p class="otag reveal">Thanks for scrolling</p>
+    <h2 class="obig reveal d1">Charging, <em>decided.</em></h2>
+    <div class="sign reveal d2"><span class="av">SB</span><div><small>Designed by</small><b>Sabreen Banu</b></div></div>
+    <p class="onote reveal d2">Volt is a concept project. Station names and figures are sample data.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+
+  // split headings into words
+  document.querySelectorAll('h2:not(.obig)').forEach((h) => {
+    const words = h.textContent.trim().split(/\s+/); h.textContent = '';
+    words.forEach((w, i) => { const o = document.createElement('span'); o.className = 'w'; const n = document.createElement('span'); n.textContent = w; n.style.transitionDelay = (i * 55) + 'ms'; o.appendChild(n); h.appendChild(o); h.appendChild(document.createTextNode(' ')); });
+  });
+
+  // restart helper
+  function restart(el, cls) { el.classList.remove(cls, 'done'); void el.offsetWidth; el.classList.add(cls); }
+  const scene = document.getElementById('scene'), jr = document.getElementById('jr'), bp = document.getElementById('bpct');
+  let battT, battRaf;
+  function battCount() { cancelAnimationFrame(battRaf); clearTimeout(battT); if (reduce) { bp.textContent = '80%'; return; } bp.textContent = '34%'; battT = setTimeout(() => { const t0 = performance.now(); const f = (t) => { const k = Math.min(1, (t - t0) / 3200); bp.textContent = Math.round(34 + 46 * (1 - Math.pow(1 - k, 2))) + '%'; if (k < 1) battRaf = requestAnimationFrame(f); }; battRaf = requestAnimationFrame(f); }, 3200); }
+  let jrT;
+  function runJr() { restart(jr, 'run'); clearTimeout(jrT); jrT = setTimeout(() => jr.classList.add('done'), reduce ? 0 : 4800); }
+  function runScene() { restart(scene, 'run'); battCount(); }
+
+
+  // hero fan: cycle screens
+  const fan = [...document.querySelectorAll('.fphone')], fbtn = [...document.querySelectorAll('.fnav button')];
+  // fan order in DOM: [Find, Reserve, Charge]; front index
+  let front = 2, fanT;
+  function setFront(i) {
+    front = i;
+    fan.forEach((f, k) => { const pos = (k - i + 3) % 3; f.classList.remove('p0', 'p1', 'p2'); f.classList.add('p' + pos); });
+    fbtn.forEach((b, k) => b.setAttribute('aria-pressed', k === i ? 'true' : 'false'));
+  }
+  function autoFan() { clearInterval(fanT); if (!reduce) fanT = setInterval(() => setFront((front + 1) % 3), 3400); }
+  fbtn.forEach((b, k) => b.addEventListener('click', () => { setFront(k); autoFan(); }));
+  const stage = document.querySelector('.stage');
+  stage.addEventListener('mouseenter', () => clearInterval(fanT));
+  stage.addEventListener('mouseleave', autoFan);
+  setFront(2); autoFan();
+
+
+  // mini pins in bento
+  const mp = document.getElementById('minipins');
+  if (mp) { let h = ''; for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) { const x = 8 + c * 13 + ((r * 7 + c * 3) % 5), y = 10 + r * 18 + ((c * 5 + r) % 6); h += '<b' + (r === 2 && c === 4 ? ' class="win"' : '') + ' style="left:' + x + '%;top:' + y + '%;transition-delay:' + ((r * 7 + c) * 20) + 'ms"></b>'; } mp.innerHTML = h; }
+
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  // spotlight follows cursor
+  document.querySelectorAll('.spot').forEach((el) => el.addEventListener('pointermove', (e) => {
+    const r = el.getBoundingClientRect(); el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+  // 3D tilt
+  if (fine && !reduce) document.querySelectorAll('.tilt').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      if (!el.classList.contains('in')) return;
+      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.classList.add('tilting'); el.style.transform = 'perspective(900px) rotateX(' + (-y * 6).toFixed(2) + 'deg) rotateY(' + (x * 8).toFixed(2) + 'deg) translateY(-4px)';
+    });
+    el.addEventListener('pointerleave', () => { el.classList.remove('tilting'); el.style.transform = ''; });
+  });
+  // magnetic button
+  if (fine && !reduce) document.querySelectorAll('.mag').forEach((el) => {
+    el.addEventListener('pointermove', (e) => { const r = el.getBoundingClientRect(); el.style.transform = 'translate(' + ((e.clientX - r.left - r.width / 2) * .25).toFixed(1) + 'px,' + ((e.clientY - r.top - r.height / 2) * .35).toFixed(1) + 'px)'; });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+  });
+
+
+  // wireframes: pins on the old map + draw-in order
+  document.querySelectorAll('#wireframes .wdots').forEach((d) => { let h = ''; for (let i = 0; i < 22; i++) h += '<b style="left:' + (6 + (i * 37) % 88) + '%;top:' + (8 + (i * 53) % 80) + '%"></b>'; d.innerHTML = h; });
+  document.querySelectorAll('#wireframes .wf').forEach((w) => { [...w.children].forEach((c, i) => c.style.setProperty('--i', i)); w.querySelectorAll('.np').forEach((n, i) => n.style.setProperty('--i', i)); w.querySelectorAll('.wdots b').forEach((b, i) => b.style.setProperty('--i', 4 + i * .3)); });
+
+
+  // interactive prototype
+  const proto = document.getElementById('proto');
+  if (proto) {
+    const scr = [...proto.querySelectorAll('.pscreen')], sb = [...document.querySelectorAll('.psteps button')];
+    const hint = document.getElementById('phint'), pbar = document.getElementById('pbar');
+    const hints = ['Tap “Reserve and navigate”', 'Tap “Hold Bay 2 and navigate”', 'Tap “Plug in the cable”', 'Tap “Stop charging” when you’re done'];
+    const hot = [];
+    scr.forEach((sc, i) => {
+      const inner = sc.firstElementChild.firstElementChild; // phone screen
+      let h;
+      if (i === 2) { h = document.createElement('button'); h.type = 'button'; h.className = 'plug'; h.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="#101820" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Plug in the cable'; const col = inner.children[1], ban = col.lastElementChild; if (ban && /QR/.test(ban.textContent)) ban.remove(); col.appendChild(h); }
+      else { h = inner.querySelector('a'); h.setAttribute('role', 'button'); h.removeAttribute('tabindex'); }
+      h.classList.add('hot'); hot.push(h);
+      h.addEventListener('click', (e) => { e.preventDefault(); if (i < 3) go(i + 1); else receipt(true); });
+    });
+    // receipt on the charge screen
+    const last = scr[3].firstElementChild.firstElementChild, rc = document.createElement('div');
+    rc.className = 'receipt'; rc.setAttribute('role', 'dialog'); rc.setAttribute('aria-label', 'Session complete');
+    rc.innerHTML = '<div class="rcard"><div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#101820" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><h3>Session complete</h3><p>Tata Power · Bay 2 · Phoenix Mall</p><div class="rrows"><div><span>Charged to</span><b>80%</b></div><div><span>Energy</span><b>30.1 kWh</b></div><div><span>Time</span><b>38 min</b></div><div><span>Paid via UPI</span><b>₹632</b></div></div><button type="button" class="again">Start over</button></div>';
+    last.appendChild(rc);
+    rc.querySelector('.again').addEventListener('click', () => { receipt(false); go(0); });
+    function receipt(on) { rc.classList.toggle('show', on); hint.textContent = on ? 'Charged and paid, no QR, no top-up.' : hints[3]; if (on) rc.querySelector('.again').focus({ preventScroll: true }); }
+    let cur = -1;
+    function go(i) {
+      cur = i; receipt(false);
+      scr.forEach((sc, k) => { sc.classList.toggle('on', k === i); sc.classList.toggle('past', k < i); sc.setAttribute('aria-hidden', k === i ? 'false' : 'true'); hot[k].tabIndex = k === i ? 0 : -1; });
+      sb.forEach((b, k) => { if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.classList.toggle('done', k < i); });
+      pbar.style.width = ((i + 1) * 25) + '%'; hint.textContent = hints[i];
+    }
+    sb.forEach((b, k) => b.addEventListener('click', () => go(k)));
+    go(0);
+  }
+
+  // race: old app vs Volt
+  const race = document.getElementById('race'); let raceT = [];
+  function runRace() {
+    raceT.forEach(clearTimeout); raceT = [];
+    const L = [['laneOld', ['Open map', 'Set 6 filters', 'Pick a pin', 'Drive and hope', 'Scan QR', 'Top up ₹100']], ['laneNew', ['Tap best match', 'Plug in']]];
+    L.forEach(([id, steps]) => {
+      const lane = document.getElementById(id), box = lane.querySelector('.rchips'), t = lane.querySelector('.taps'), w = lane.querySelector('.win');
+      box.innerHTML = ''; t.textContent = '0 steps'; if (w) w.classList.remove('show');
+      steps.forEach((st, k) => raceT.push(setTimeout(() => {
+        const c = document.createElement('span'); c.textContent = st; box.appendChild(c); t.textContent = (k + 1) + (k ? ' steps' : ' step');
+        if (w && k === steps.length - 1) raceT.push(setTimeout(() => w.classList.add('show'), 300));
+      }, reduce ? 0 : 500 + k * 750)));
+    });
+  }
+
+  // pins for the problem visual
+  const pins = document.getElementById('pins');
+  const P = [[8,12],[18,26],[30,10],[44,20],[56,8],[68,24],[82,14],[90,32],[12,44],[26,52],[40,40],[52,50],[64,42],[78,52],[88,60],[6,70],[20,78],[34,64],[48,72],[60,80],[72,68],[86,82],[16,90],[44,88]];
+  pins.innerHTML = P.map((p, i) => '<svg class="pin' + (i === 11 ? ' win' : '') + '" style="left:' + p[0] + '%;top:' + p[1] + '%;transition-delay:' + (i * 25) + 'ms" viewBox="0 0 20 26" aria-hidden="true"><path d="M10 25s8-8.2 8-14.5A8 8 0 0 0 2 10.5C2 16.8 10 25 10 25z" stroke="#fff" stroke-width="1.5"/><circle cx="10" cy="10.5" r="3" fill="#fff"/></svg>').join('');
+  const map = document.getElementById('mapviz');
+
+  // count up
+  function count(el) {
+    const a = +el.dataset.from, b = +el.dataset.to;
+    if (reduce) { el.textContent = b; return; }
+    const t0 = performance.now(), dur = 1200;
+    const step = (t) => { const k = Math.min(1, (t - t0) / dur); el.textContent = Math.round(a + (b - a) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+
+  // reveal on scroll, replay every time a section comes back into view
+  const timers = new WeakMap();
+  function later(el, fn, ms) { clearTimeout(timers.get(el)); timers.set(el, setTimeout(fn, ms)); }
+  const io = new IntersectionObserver((es) => {
+    es.forEach((e) => {
+      const el = e.target;
+      if (e.isIntersecting) {
+        el.classList.add('in');
+        if (el.id === 'scene') runScene();
+        if (el.id === 'jr') runJr();
+        if (el.id === 'race') runRace();
+        if (el.id === 'mapviz') { map.classList.remove('go'); later(map, () => map.classList.add('go'), reduce ? 0 : 1000); }
+        el.querySelectorAll('.count').forEach(count);
+        if (el.classList.contains('panels')) demo();
+      } else if (e.boundingClientRect.top > innerHeight || e.boundingClientRect.bottom < 0) {
+        el.classList.remove('in');
+        if (el.id === 'scene') { scene.classList.remove('run'); clearTimeout(battT); }
+        if (el.id === 'jr') { jr.classList.remove('run', 'done'); clearTimeout(jrT); }
+        if (el.id === 'race') raceT.forEach(clearTimeout);
+        if (el.id === 'mapviz') { clearTimeout(timers.get(map)); map.classList.remove('go'); }
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // tabs
+  const tabs = [...document.querySelectorAll('.tab')];
+  function select(i, focus) {
+    tabs.forEach((t, k) => {
+      const on = k === i, p = document.getElementById(t.getAttribute('aria-controls'));
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1;
+      p.hidden = !on; p.classList.toggle('show', on);
+    });
+    if (focus) tabs[i].focus();
+    demo();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(i));
+    t.addEventListener('keydown', (e) => {
+      const n = tabs.length, m = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+      if (m !== undefined) { e.preventDefault(); select(m, true); }
+    });
+  });
+
+  // compare sliders
+  document.querySelectorAll('.cmp').forEach((c) => {
+    const r = c.querySelector('.range');
+    r.addEventListener('input', () => { demoId++; c.style.setProperty('--x', r.value + '%'); });
+    r.addEventListener('pointerdown', () => { demoId++; });
+  });
+  let demoId = 0;
+  function demo() {
+    if (reduce) return;
+    const id = ++demoId;
+    const c = document.querySelector('.panel:not([hidden]) .cmp'), r = c.querySelector('.range');
+    const keys = [50, 12, 88, 50], seg = 900; let t0 = 0;
+    const step = (t) => {
+      if (id !== demoId) return;
+      if (!t0) t0 = t;
+      const e = (t - t0) / seg, i = Math.floor(e);
+      if (i >= keys.length - 1) { r.value = 50; c.style.setProperty('--x', '50%'); return; }
+      const k = e - i, s = k * k * (3 - 2 * k), v = keys[i] + (keys[i + 1] - keys[i]) * s;
+      r.value = v; c.style.setProperty('--x', v + '%'); requestAnimationFrame(step);
+    };
+    setTimeout(() => requestAnimationFrame(step), 500);
+  }
+
+  // progress bar + active nav
+  const bar = document.getElementById('bar'), links = [...document.querySelectorAll('body>nav ul a')];
+  const secs = links.map((a) => document.querySelector(a.getAttribute('href')));
+  function onScroll() {
+    const h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+    let cur = -1; secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 140) cur = i; });
+    links.forEach((a, i) => a.classList.toggle('on', i === cur));
+  }
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+}
+</script>
+</body>
+</html>

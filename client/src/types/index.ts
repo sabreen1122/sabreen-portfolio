@@ -71,7 +71,6 @@ export interface SkillGroup {
 export interface ProcessStep {
   title: string;
   description: string;
-  example: string;
 }
 
 export interface Stat {

@@ -565,14 +565,51 @@
 .intro-night { transition: opacity 0.7s ease, visibility 0s linear 0.7s; }
 .intro-teaser[data-lit='true'],
 .intro-night[data-lit='true'] { opacity: 0; visibility: hidden; }
-.intro-clip { --torch: 0; --peek: 0; --r: max(var(--torch), var(--peek)); }
-.intro-clip > div {
-  filter: blur(calc((1 - var(--r)) * 7px)) grayscale(calc((1 - var(--r)) * 0.8)) brightness(calc(0.32 + var(--r) * 0.6));
-  opacity: calc(0.45 + var(--r) * 0.55);
-  transition: filter 0.6s ease, opacity 0.6s ease;
+.intro-clip {
+  --torch: 0;
+  --peek: 0;
+  --glow: #a99cff;
+  --r: max(var(--torch), var(--peek));
+  /* --s flips from 0 to 1 once a clip is more than half revealed: it swaps the caption cleanly */
+  --s: clamp(0, (var(--r) - 0.45) * 100, 1);
 }
-.intro-clip-q { opacity: calc(1 - var(--r)); transition: opacity 0.5s ease; }
-.intro-clip-name { opacity: var(--r); transition: opacity 0.5s ease; }
+/* The screen itself: blurred and dim in the dark, sharp and bright when revealed */
+.intro-clip-card {
+  border-color: color-mix(in oklab, var(--glow) calc(22% + var(--r) * 50%), transparent);
+  filter: blur(calc((1 - var(--r)) * 6px)) grayscale(calc((1 - var(--r)) * 0.6)) brightness(calc(0.45 + var(--r) * 0.55));
+  opacity: calc(0.55 + var(--r) * 0.45);
+  transition: filter 0.6s ease, opacity 0.6s ease, border-color 0.6s ease;
+}
+/* A coloured halo behind each screen, as if it were switched on in the dark room */
+.intro-clip-glow {
+  position: absolute;
+  inset: -18px;
+  border-radius: 32px;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+  filter: blur(16px);
+  opacity: calc(0.3 + var(--r) * 0.55);
+  transition: opacity 0.6s ease;
+  animation: clip-breathe 5s ease-in-out var(--d, 0s) infinite;
+}
+@keyframes clip-breathe {
+  50% { transform: scale(1.07); }
+}
+.intro-clip-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.22) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: clip-sheen 6s ease-in-out var(--d, 0s) infinite;
+}
+@keyframes clip-sheen {
+  0%, 70% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+/* Caption: "Case 01 · ???" slides out as the project's name slides in, never both at once */
+.intro-clip-q,
+.intro-clip-name { transition: opacity 0.3s ease, transform 0.3s ease; }
+.intro-clip-q { opacity: calc(1 - var(--s)); transform: translateY(calc(var(--s) * -8px)); }
+.intro-clip-name { opacity: var(--s); transform: translateY(calc((1 - var(--s)) * 8px)); }
 .intro-torch { background: radial-gradient(260px circle at var(--mx) var(--my), rgb(255 226 170 / 0.09), transparent 70%); }
 .intro-hint-touch { display: none; }
 @media (hover: none) {
@@ -582,6 +619,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .intro-clip { --r: 0.6; }
+  .intro-clip-glow,
+  .intro-clip-sheen { animation: none; }
 }
 
 /* ---- Page-wide scroll motion (added by useScrollFx; off for reduced motion) ---- */

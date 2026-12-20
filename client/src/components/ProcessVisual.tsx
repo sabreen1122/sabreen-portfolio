@@ -14,21 +14,22 @@ const PINK = '#e0579f';
 const WARM = 'var(--warm)';
 const MINT = '#10b981';
 
-/** Research (Medely): the questions people asked themselves appear while a magnifier scans them. */
+/** Research: the questions every project starts with appear while a magnifier scans them. */
 function Research({ reduce }: { reduce: boolean }) {
   return (
     <>
       {[
-        { x: 14, y: 16, w: 104, c: ACCENT, t: 'Did I take it?' },
-        { x: 96, y: 50, w: 108, c: PINK, t: 'Refill again?' },
-        { x: 26, y: 84, w: 98, c: WARM, t: 'Is Mum okay?' },
+        { x: 14, y: 16, w: 92, c: ACCENT, t: 'Who is it for?' },
+        { x: 92, y: 50, w: 114, c: PINK, t: 'What frustrates them?' },
+        { x: 26, y: 84, w: 112, c: WARM, t: 'What already exists?' },
       ].map((b, i) => (
         <motion.g key={i} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={VIEW} transition={{ delay: 0.15 + i * 0.25, duration: 0.5, ease }}>
           <rect x={b.x} y={b.y} width={b.w} height="26" rx="13" fill={b.c} opacity=".16" />
-          {/* a little capsule instead of an avatar dot */}
-          <rect x={b.x + 6} y={b.y + 9} width="15" height="8" rx="4" fill={b.c} />
-          <line x1={b.x + 13.5} y1={b.y + 9} x2={b.x + 13.5} y2={b.y + 17} stroke="#fff" strokeWidth="1.4" />
-          <text x={b.x + 27} y={b.y + 16.5} fontSize="8.5" fontWeight="700" fill={FG} opacity=".75">
+          {/* a little person avatar */}
+          <circle cx={b.x + 13} cy={b.y + 13} r="7" fill={b.c} />
+          <circle cx={b.x + 13} cy={b.y + 11} r="2.4" fill="#fff" />
+          <path d={`M${b.x + 9} ${b.y + 17.5} q4 -4.5 8 0`} fill="#fff" />
+          <text x={b.x + 25} y={b.y + 16.5} fontSize="8.5" fontWeight="700" fill={FG} opacity=".75">
             {b.t}
           </text>
         </motion.g>
@@ -44,7 +45,7 @@ function Research({ reduce }: { reduce: boolean }) {
   );
 }
 
-/** Storytelling (Medely): Meera's three-panel story — a forgotten pill, a gentle reminder, relief. */
+/** Storytelling: a three-panel story — a person stuck on a problem, the product steps in, relief. */
 function Storytelling({ reduce }: { reduce: boolean }) {
   const ORANGE = '#f97316';
   const panels = [8, 79, 150];
@@ -66,13 +67,12 @@ function Storytelling({ reduce }: { reduce: boolean }) {
         </motion.g>
       ))}
 
-      {/* Panel 1: Meera, unsure whether she took her pill */}
+      {/* Panel 1: someone stuck and unsure */}
       <motion.g initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={VIEW} transition={{ delay: 0.45 }}>
         <circle cx="39" cy="66" r="9" fill={ORANGE} />
         <path d="M24 104 C 24 86, 54 86, 54 104 Z" fill={ORANGE} opacity=".85" />
         <path d="M18 30 h28 a6 6 0 0 1 6 6 v12 a6 6 0 0 1 -6 6 h-16 l-6 5 v-5 h-6 a6 6 0 0 1 -6 -6 v-12 a6 6 0 0 1 6 -6 z" fill={FG} opacity=".1" />
-        <rect x="21" y="36" width="16" height="8" rx="4" fill={PINK} />
-        <line x1="29" y1="36" x2="29" y2="44" stroke="#fff" strokeWidth="1.4" />
+        <rect x="21" y="38" width="14" height="3" rx="1.5" fill={FG} opacity=".35" />
         <motion.g animate={reduce ? undefined : { y: [0, -3, 0] }} transition={{ duration: 1.4, repeat: Infinity }}>
           <text x="40" y="45" fontSize="12" fontWeight="900" fill={FG}>
             ?
@@ -80,7 +80,7 @@ function Storytelling({ reduce }: { reduce: boolean }) {
         </motion.g>
       </motion.g>
 
-      {/* Panel 2: the phone gently reminds her */}
+      {/* Panel 2: the product helps at the right moment */}
       <motion.g initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={VIEW} transition={{ delay: 0.8 }}>
         <rect x="96" y="40" width="28" height="52" rx="5" fill={FG} />
         <rect x="99" y="46" width="22" height="38" rx="2" fill={RAISED} />
@@ -91,16 +91,15 @@ function Storytelling({ reduce }: { reduce: boolean }) {
         >
           <rect x="88" y="27" width="44" height="15" rx="4" fill={MINT} />
           <text x="110" y="38" textAnchor="middle" fontSize="8.5" fontWeight="900" fill="#fff">
-            8:00 AM
+            Aha!
           </text>
         </motion.g>
-        <rect x="102" y="56" width="16" height="8" rx="4" fill={PINK} />
-        <line x1="110" y1="56" x2="110" y2="64" stroke="#fff" strokeWidth="1.4" />
+        <rect x="102" y="56" width="16" height="6" rx="3" fill={PINK} />
         <rect x="102" y="70" width="16" height="6" rx="3" fill={MINT} />
         <path d="M89 98 l4 -6 M131 98 l-4 -6 M110 102 v-6" stroke={MINT} strokeWidth="2" strokeLinecap="round" />
       </motion.g>
 
-      {/* Panel 3: dose taken, and a smile */}
+      {/* Panel 3: task done, and a smile */}
       <motion.g initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={VIEW} transition={{ delay: 1.15 }}>
         <circle cx="181" cy="66" r="9" fill={MINT} />
         <path d="M177 67 q4 4 8 0" stroke="#fff" strokeWidth="1.6" fill="none" strokeLinecap="round" />
@@ -132,7 +131,7 @@ function Storytelling({ reduce }: { reduce: boolean }) {
   );
 }
 
-/** Journey map (Medely): a day of doses as an emotion line, dipping at the missed dose. */
+/** Journey map: the user's feelings across each step, dipping at the pain point. */
 function Journey({ reduce }: { reduce: boolean }) {
   const grad = useGrad();
   const pts = [
@@ -186,19 +185,19 @@ function Journey({ reduce }: { reduce: boolean }) {
         />
       ) : null}
       <motion.text x="132" y="112" fontSize="10" fontWeight="700" fill={PINK} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={VIEW} transition={{ delay: 1.3 }}>
-        missed dose
+        pain point
       </motion.text>
     </>
   );
 }
 
-/** Information architecture (Medely): the app's sections grow from Home. */
+/** Information architecture: a product's main sections grow from Home. */
 function Architecture() {
   const kids = [
-    { x: 31, label: 'Reminders', c: ACCENT },
-    { x: 85, label: 'Health', c: PINK },
-    { x: 139, label: 'Caregiver', c: MINT },
-    { x: 193, label: 'Shop', c: WARM },
+    { x: 31, label: 'Explore', c: ACCENT },
+    { x: 85, label: 'Search', c: PINK },
+    { x: 139, label: 'Saved', c: MINT },
+    { x: 193, label: 'Profile', c: WARM },
   ];
   return (
     <>
@@ -239,7 +238,7 @@ function Architecture() {
   );
 }
 
-/** Wireframes (Medely): three low-fi phone screens snap into a row, their blocks sketching in. */
+/** Wireframes: three low-fi phone screens snap into a row, their blocks sketching in. */
 function Wireframes({ reduce }: { reduce: boolean }) {
   return (
     <>
@@ -284,7 +283,7 @@ function Wireframes({ reduce }: { reduce: boolean }) {
   );
 }
 
-/** High-fidelity (Medely): the polished dose card, with today's medicines and a Taken button. */
+/** High-fidelity: a polished card with a header, toggles and a primary button. */
 function HighFidelity({ reduce }: { reduce: boolean }) {
   const grad = useGrad();
   return (
@@ -293,16 +292,17 @@ function HighFidelity({ reduce }: { reduce: boolean }) {
         <rect x="48" y="8" width="124" height="110" rx="14" fill={RAISED} stroke={FG} strokeOpacity=".12" />
         <rect x="56" y="16" width="108" height="40" rx="9" fill={grad} />
         <circle cx="72" cy="36" r="9" fill="#fff" opacity=".9" />
-        <rect x="66" y="32" width="12" height="7" rx="3.5" fill={PINK} />
+        <circle cx="72" cy="33.5" r="3" fill={ACCENT} />
+        <path d="M67 41 q5 -5.5 10 0" fill={ACCENT} />
         <text x="86" y="34" fontSize="8" fontWeight="800" fill="#fff">
-          Metformin 500mg
+          Welcome back
         </text>
         <text x="86" y="45" fontSize="6.8" fontWeight="600" fill="#fff" opacity=".85">
-          8:00 AM · Today
+          Your dashboard
         </text>
         {[
-          { y: 64, t: 'Vitamin D' },
-          { y: 80, t: 'Aspirin 75mg' },
+          { y: 64, t: 'Notifications' },
+          { y: 80, t: 'Dark mode' },
         ].map((row, i) => (
           <g key={row.y}>
             <text x="58" y={row.y + 6} fontSize="7.4" fontWeight="700" fill={FG} opacity=".7">
@@ -321,7 +321,7 @@ function HighFidelity({ reduce }: { reduce: boolean }) {
         ))}
         <rect x="58" y="96" width="104" height="15" rx="7.5" fill={MINT} />
         <text x="110" y="106.5" textAnchor="middle" fontSize="8" fontWeight="800" fill="#fff">
-          Taken
+          Get started
         </text>
       </motion.g>
       {[
@@ -345,7 +345,7 @@ function HighFidelity({ reduce }: { reduce: boolean }) {
   );
 }
 
-/** Prototype (Medely): tap Taken on the reminder, a connector flows, the dose is checked off. */
+/** Prototype: tap the button on one screen, a connector flows, the next screen shows success. */
 function Prototype({ reduce }: { reduce: boolean }) {
   return (
     <>
@@ -355,7 +355,7 @@ function Prototype({ reduce }: { reduce: boolean }) {
           <rect x={x + 7} y="20" width="40" height="20" rx="4" fill={i === 0 ? ACCENT : MINT} opacity=".9" />
           {i === 0 ? (
             <text x={x + 27} y="33" textAnchor="middle" fontSize="7.5" fontWeight="800" fill="#fff">
-              8:00 AM
+              Home
             </text>
           ) : (
             <path d={`M${x + 19} 30 l5 5 l10 -10`} fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -365,7 +365,7 @@ function Prototype({ reduce }: { reduce: boolean }) {
           ))}
           <rect x={x + 7} y="90" width="40" height="14" rx="7" fill={i === 0 ? MINT : FG} opacity={i === 0 ? 1 : 0.15} />
           <text x={x + 27} y="99.5" textAnchor="middle" fontSize="6.8" fontWeight="800" fill={i === 0 ? '#fff' : FG} opacity={i === 0 ? 1 : 0.6}>
-            {i === 0 ? 'Taken' : 'Done'}
+            {i === 0 ? 'Continue' : 'Done'}
           </text>
         </g>
       ))}
@@ -386,12 +386,12 @@ function Prototype({ reduce }: { reduce: boolean }) {
   );
 }
 
-/** Testing (Medely): before-and-after bars rise — task completion 58% → 75%, satisfaction 32% → 80%. */
+/** Testing: before-and-after bars rise as each round of fixes makes the design easier to use. */
 function Testing() {
   const grad = useGrad();
   const groups = [
-    { x: 30, label: 'Task completion', before: 58, after: 75 },
-    { x: 124, label: 'Satisfaction', before: 32, after: 80 },
+    { x: 30, label: 'Task success', before: 50, after: 85 },
+    { x: 124, label: 'Satisfaction', before: 40, after: 90 },
   ];
   const base = 100;
   const k = 0.82;
@@ -423,7 +423,7 @@ function Testing() {
                   x={x + 13}
                   y={base - h - 5}
                   textAnchor="middle"
-                  fontSize="9"
+                  fontSize="7.5"
                   fontWeight="800"
                   fill={FG}
                   opacity={i === 1 ? 1 : 0.55}
@@ -432,7 +432,7 @@ function Testing() {
                   viewport={VIEW}
                   transition={{ delay: 0.9 + gi * 0.3 + i * 0.2 }}
                 >
-                  {v}%
+                  {i === 0 ? 'before' : 'after'}
                 </motion.text>
               </g>
             );

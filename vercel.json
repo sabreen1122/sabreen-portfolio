@@ -6,6 +6,11 @@
   "outputDirectory": "client/dist",
   "redirects": [
     {
+      "source": "/case-studies/volt",
+      "destination": "/case-studies/volt/",
+      "permanent": true
+    },
+    {
       "source": "/case-studies/hando",
       "destination": "/case-studies/hando/",
       "permanent": true

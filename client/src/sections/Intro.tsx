@@ -32,12 +32,13 @@ const BURST = [
  * Positions are percentages of the room; `hideSm` cards are left out on phones.
  */
 const TEASER = [
-  { id: 'medely', title: 'Medely', tag: 'Healthcare app', src: '/images/medely/dashboard.webp', tall: true, bg: '#E3F4F0', x: 7, y: 16, r: -8, hideSm: false },
-  { id: 'noctra', title: 'Noctra', tag: 'OTT discovery', src: '/images/noctra/cover.webp', tall: false, bg: '#2A1030', x: 4, y: 50, r: 5, hideSm: true, lgOnly: true },
-  { id: 'hando', title: 'Hando', tag: 'Parcel hand-off', src: '/images/hando/cover.webp', tall: true, bg: '#EEEAFE', x: 15, y: 70, r: -4, hideSm: true },
-  { id: 'owlbee', title: 'OwlBee', tag: 'Student web app', src: '/images/owlbee/cover.webp', tall: false, bg: '#E6EEFF', x: 76, y: 12, r: 6, hideSm: true },
-  { id: 'finvora', title: 'Finvora', tag: 'Brand identity', src: '/images/finvora/cover.webp', tall: false, bg: '#0E1F3A', x: 82, y: 47, r: -6, hideSm: true, lgOnly: true },
-  { id: 'grab-and-go', title: 'Grab & Go', tag: 'Packaging', src: '/images/grab-and-go/cover.webp', tall: false, bg: '#FFF1C9', x: 70, y: 74, r: 4, hideSm: true },
+  { id: 'medely', title: 'Medely', tag: 'Healthcare app', src: '/images/medely/dashboard.webp', tall: true, bg: '#E3F4F0', glow: '#7ee0c3', x: 7, y: 16, r: -8, hideSm: false },
+  { id: 'noctra', title: 'Noctra', tag: 'OTT discovery', src: '/images/noctra/cover.webp', tall: false, bg: '#2A1030', glow: '#ff7ac8', x: 4, y: 50, r: 5, hideSm: true, lgOnly: true },
+  { id: 'hando', title: 'Hando', tag: 'Parcel hand-off', src: '/images/hando/cover.webp', tall: true, bg: '#EEEAFE', glow: '#a99cff', x: 15, y: 70, r: -4, hideSm: true },
+  { id: 'owlbee', title: 'OwlBee', tag: 'Student web app', src: '/images/owlbee/cover.webp', tall: false, bg: '#E6EEFF', glow: '#8fb4ff', x: 76, y: 12, r: 6, hideSm: true },
+  { id: 'finvora', title: 'Finvora', tag: 'Brand identity', src: '/images/finvora/cover.webp', tall: false, bg: '#0E1F3A', glow: '#ffd98a', x: 82, y: 47, r: -6, hideSm: true, lgOnly: true },
+  { id: 'grab-and-go', title: 'Grab & Go', tag: 'Packaging', src: '/images/grab-and-go/cover.webp', tall: false, bg: '#FFF1C9', glow: '#ffb066', x: 70, y: 74, r: 4, hideSm: true },
+  { id: 'volt', title: 'Volt', tag: 'EV charging app', src: '/images/volt/cover.webp', tall: false, bg: '#C8F25A', glow: '#c8f25a', x: 23, y: 5, r: -5, hideSm: true, lgOnly: true },
 ] as const;
 
 /**
@@ -45,13 +46,11 @@ const TEASER = [
  * `sm: 'only'` ones show on phones only; the rest on larger screens. They fade away with the project clips when the light comes on.
  */
 const NIGHT_DOODLES = [
-  { kind: 'sparkle', x: 30, y: 9, w: 'w-8', c: '#ffd98a', sm: false },
+  { kind: 'sparkle', x: 40, y: 5, w: 'w-8', c: '#ffd98a', sm: false },
   { kind: 'star', x: 69, y: 4, w: 'w-7', c: '#ff9ec7', sm: false },
   { kind: 'star', x: 86, y: 13, w: 'w-7', c: '#ff9ec7', sm: 'only' },
   { kind: 'sparkle', x: 8, y: 6, w: 'w-6', c: '#7ee0c3', sm: 'only' },
-  { kind: 'loop', x: 36, y: 13, w: 'w-24', c: '#a99cff', sm: false },
   { kind: 'spiral', x: 28, y: 86, w: 'w-10', c: '#7ee0c3', sm: false },
-  { kind: 'zigzag', x: 25, y: 27, w: 'w-16', c: '#ffd98a', sm: false },
   { kind: 'heart', x: 6, y: 88, w: 'w-8', c: '#ff9ec7', sm: false },
   { kind: 'squiggle', x: 88, y: 71, w: 'w-24', c: '#a99cff', sm: false },
   { kind: 'sparkle', x: 92, y: 33, w: 'w-6', c: '#7ee0c3', sm: false },
@@ -80,7 +79,7 @@ const QUESTION_MARKS = [
   { x: 94, y: 5, r: 12, c: '#ffd98a' },
   { x: 95, y: 38, r: -10, c: '#ff9ec7' },
   { x: 90, y: 92, r: 8, c: '#7ee0c3' },
-  { x: 31, y: 24, r: -8, c: '#a99cff' },
+  { x: 42, y: 22, r: -8, c: '#a99cff' },
 ] as const;
 
 /** Tiny stars that twinkle across the wall (deterministic positions). */
@@ -96,7 +95,7 @@ const TWINKLES = Array.from({ length: 48 }, (_, i) => ({
 }));
 
 /** What the site holds, shown as chips under the greeting while it is still dark. */
-const INSIDE = ['6 case studies', `${processSteps.length}-step process`, 'A design quiz', 'Certificates', 'Resume'];
+const INSIDE = [`${TEASER.length} case studies`, `${processSteps.length}-step process`, 'A design quiz', 'Certificates', 'Resume'];
 
 /**
  * The opening screen, shown before the hero: a dark room with a hanging lamp.
@@ -313,6 +312,9 @@ export function Intro() {
                 // On phones a clip can sit somewhere else, so it stays clear of the cord.
                 '--xs': `${'xs' in t ? t.xs : t.x}%`,
                 '--ys': `${'ys' in t ? t.ys : t.y}%`,
+                // Each screen glows in its project's own colour, breathing slightly out of step with the others.
+                '--glow': t.glow,
+                '--d': `${-i * 0.7}s`,
               } as CSSProperties
             }
             initial={{ opacity: 0, y: 30, rotate: t.r }}
@@ -331,11 +333,16 @@ export function Intro() {
                   }
             }
           >
+            <div className="relative">
+            <span className="intro-clip-glow" />
             <div
-              className={`overflow-hidden rounded-2xl border border-white/15 shadow-[0_30px_60px_-20px_rgb(0_0_0/0.8)] ${t.tall ? 'h-[clamp(130px,19vw,230px)] w-[clamp(72px,10vw,120px)]' : 'h-[clamp(88px,10vw,140px)] w-[clamp(120px,15vw,200px)]'}`}
+              className={`intro-clip-card relative overflow-hidden rounded-2xl border shadow-[0_30px_60px_-20px_rgb(0_0_0/0.8)] ${t.tall ? 'h-[clamp(130px,19vw,230px)] w-[clamp(72px,10vw,120px)]' : 'h-[clamp(88px,10vw,140px)] w-[clamp(120px,15vw,200px)]'}`}
               style={{ background: t.bg }}
             >
               <img src={t.src} alt="" loading="lazy" decoding="async" className={`size-full ${t.tall ? 'object-contain p-1.5' : 'object-cover'}`} />
+              {/* a soft sheen sweeping across the screen now and then */}
+              <span className="intro-clip-sheen" />
+            </div>
             </div>
             {/* "Case 01 · ???" until it is revealed, then the project's name */}
             <figcaption className="relative mt-2 hidden h-4 text-[0.7rem] sm:block font-semibold tracking-[0.18em] uppercase">
@@ -501,7 +508,7 @@ export function Intro() {
                 transition={{ delay: 2.4, duration: 0.8 }}
                 className="mx-auto mt-7 max-w-[22rem] font-hand text-2xl leading-snug text-[#ffd98a]/80"
               >
-                psst… 6 projects are hiding in the dark.{' '}
+                psst… {TEASER.length} projects are hiding in the dark.{' '}
                 <span className="intro-hint-hover">Move your cursor to peek 👀</span>
                 <span className="intro-hint-touch">Pull the cord to see them 👀</span>
               </motion.p>

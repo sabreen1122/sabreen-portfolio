@@ -16,6 +16,8 @@ const dist = path.join(root, 'client', 'dist');
 
 /** Same decks as server/src/routes/caseStudies.ts. */
 const DECKS = {
+  // Volt is a single self-contained page (fonts from Google, no image files).
+  volt: { dir: 'Noob VS Pro/Volt case study', allow: ['assets/'] },
   hando: { dir: 'hando portfolio', allow: ['assets/'] },
   medely: { dir: 'Medely portfolio', allow: ['assets/'] },
   noctra: { dir: 'Noctra portfolio', allow: ['assets/'] },

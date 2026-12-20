@@ -37,8 +37,8 @@ export const navItems: NavItem[] = [
 ];
 
 export const stats: Stat[] = [
-  { value: 6, label: 'end-to-end case studies' },
-  { value: 36, suffix: '+', label: 'high-fidelity screens' },
+  { value: 7, label: 'end-to-end case studies' },
+  { value: 40, suffix: '+', label: 'high-fidelity screens' },
   { value: 9, label: 'stage design process' },
 ];
 
@@ -80,47 +80,38 @@ export const processSteps: ProcessStep[] = [
   {
     title: 'Research',
     description: 'Interviews, surveys and competitor reviews to understand the real problem before proposing anything.',
-    example: 'Medely: patients, older adults and caregivers kept asking "Did I take my medicine or not?"',
   },
   {
     title: 'Storytelling',
     description: 'Turn the research into a story with a real person at its centre, so everyone feels the problem before seeing a solution.',
-    example: 'Medely: the story of Meera, 58, who manages 2–3 daily medicines from memory.',
   },
   {
     title: 'Journey mapping',
     description: 'Map each step, feeling and workaround so the pain points become visible and specific.',
-    example: 'Medely: a day of doses mapped step by step, down to the missed dose and the forgotten refill.',
   },
   {
     title: 'Information architecture',
     description: 'Organise content and navigation so people find things where they expect them.',
-    example: 'Medely: everything grouped into Reminders, Health, Caregiver and Shop.',
   },
   {
     title: 'Wireframes',
     description: 'Low-fidelity layouts to test structure and flow quickly, without visual polish getting in the way.',
-    example: 'Medely: low-fidelity screens to settle the home and dose flow before any colour.',
   },
   {
     title: 'High-fidelity design',
     description: 'Type, colour, components and real content — built as a consistent system.',
-    example: 'Medely: 14 calm, consistent screens, from splash and onboarding to caregiver and shop.',
   },
   {
     title: 'Prototype',
     description: 'Clickable flows in Figma that feel close enough to real to test honestly.',
-    example: 'Medely: the reminder flow with one-tap Taken, Skip and Snooze.',
   },
   {
     title: 'Testing',
     description: 'Watch real people use it, measure what happens, and iterate on what trips them up.',
-    example: 'Medely: task completion rose from 58% to 75%, satisfaction from 32% to 80%.',
   },
   {
     title: 'AI-Assisted Product Development',
     description: 'Use AI tools like Claude and ChatGPT to speed up research synthesis, explore ideas and turn tested designs into working code, with a designer checking every output.',
-    example: 'Medely: tested screens turned into a coded, interactive case study with AI-assisted development.',
   },
 ];
 
@@ -139,7 +130,7 @@ export const certifications: Certification[] = [
     file: '/certificates/ovi-design-academy-ux-ui-master-course.webp',
     thumb: '/certificates/ovi-design-academy-ux-ui-master-course-thumb.webp',
     url: '',
-    skills: ['User research', 'Information architecture', 'Interactive prototypes', 'Usability & accessibility'],
+    skills: ['UX research', 'UI design', 'Prototyping', 'Accessibility', 'Usability', 'Testing'],
   },
   {
     title: 'Designing User Interfaces and Experiences (UI/UX)',

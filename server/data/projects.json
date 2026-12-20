@@ -1,5 +1,92 @@
 [
   {
+    "id": "volt",
+    "title": "Volt",
+    "tagline": "EV charging, decided in two taps.",
+    "categories": [
+      "UI/UX",
+      "Web design"
+    ],
+    "summary": "A redesign of how EV drivers in India find, reserve and use a public charger, so the app gives one clear answer instead of a map of 48 pins to decode.",
+    "year": "2026",
+    "role": "UI/UX Designer",
+    "platform": "Mobile app (concept)",
+    "tags": [
+      "UX research",
+      "UX laws",
+      "Wireframes",
+      "Interactive prototype",
+      "Before & after"
+    ],
+    "theme": {
+      "accent": "#4D7C0F",
+      "surface": "#EEF8D3",
+      "surfaceDark": "#101820"
+    },
+    "cover": {
+      "src": "/images/volt/cover.webp",
+      "alt": "Volt app screens on a lime background: reserving a charging bay, with the home and live charging screens behind"
+    },
+    "images": [
+      {
+        "src": "/images/volt/find.webp",
+        "alt": "Home screen showing the car's battery and one best-match charger with free bays, price and time to 80%",
+        "caption": "Find: one best match"
+      },
+      {
+        "src": "/images/volt/reserve.webp",
+        "alt": "Reserve a bay screen with free bays, charge target and estimated cost",
+        "caption": "Reserve a bay"
+      },
+      {
+        "src": "/images/volt/arrive.webp",
+        "alt": "Arrival screen with the held bay, a countdown and plug-in steps",
+        "caption": "Arrive and plug in"
+      },
+      {
+        "src": "/images/volt/charge.webp",
+        "alt": "Live charging screen with 62% progress, power, energy added and cost so far",
+        "caption": "Live charging"
+      },
+      {
+        "src": "/images/volt/problem.webp",
+        "alt": "The problem: a crowded map of 48 pins, the How Might We question and real EV charging statistics from India",
+        "caption": "The problem",
+        "wide": true
+      },
+      {
+        "src": "/images/volt/impact.webp",
+        "alt": "Impact: steps to start charging cut from 6 to 2, filters from 6 to 1 and tabs from 5 to 3",
+        "caption": "Impact",
+        "wide": true
+      }
+    ],
+    "links": {
+      "live": "",
+      "github": "",
+      "caseStudy": "/case-studies/volt/"
+    },
+    "problem": "EV drivers wanted to know where they could charge right now, but the app gave them a map of 48 identical pins and 6 filters with no sign of which charger was free or fit their car, so many drove over only to find it busy.",
+    "process": [
+      "Started with secondary research: surveys, industry reports and news on India's EV charging, plus a UX heuristic review of common charging apps.",
+      "Found three insights: drivers think in their car, not plug types; 'is it free?' matters more than 'is it close?'; and stress peaks at the charger, at the QR code and top-up.",
+      "Wireframed the home screen before and after in grey boxes to fix the hierarchy: car status replaces the filters, one best match takes the focus, three tabs instead of five.",
+      "Redesigned four moments (find, reserve, arrive, charge) and tied every change to a UX principle such as Hick's Law, Fitts's Law and Tesler's Law, then built a working prototype."
+    ],
+    "solution": "Volt knows your car and plug, so it opens on one best-match charger with free bays, speed, price and time to 80%. Drivers hold a bay for 15 minutes with the cost shown upfront, arrive and simply plug in (no QR code or top-up), then follow live progress while UPI payment happens automatically.",
+    "outcome": "Steps to start charging cut from 6 to 2, filters from 6 to 1 and navigation tabs from 5 to 3, counted from the before and after flows. Next step: validate with usability tests.",
+    "metrics": [
+      {
+        "value": "6→2",
+        "label": "steps to start charging"
+      },
+      {
+        "value": "6",
+        "label": "UX principles applied"
+      }
+    ]
+  },
+  {
     "id": "hando",
     "title": "Hando",
     "tagline": "Every parcel, in trusted hands.",
