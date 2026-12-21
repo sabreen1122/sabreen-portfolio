@@ -602,7 +602,7 @@
   animation: card-float 6s ease-in-out infinite;
   transition: box-shadow 0.3s ease;
 }
-@keyframes card-float { 50% { transform: translateY(-7px); } }
+@keyframes card-float { 50% { translate: 0 -7px; } }
 .intro-card-float img {
   width: 100%;
   height: 100%;
@@ -657,6 +657,103 @@
 .intro-card:focus-visible img { transform: scale(1.06); }
 .intro-card:hover .intro-card-cta,
 .intro-card:focus-visible .intro-card-cta { opacity: 1; translate: -50% 0; }
+.intro-select {
+  position: absolute;
+  inset: 0.06em -0.1em -0.02em -0.08em;
+  border: 1.5px solid #7c5cff;
+  pointer-events: none;
+}
+.intro-select i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--bg);
+  border: 1.5px solid #7c5cff;
+}
+.intro-select .tl { left: -5px; top: -5px; }
+.intro-select .tr { right: -5px; top: -5px; }
+.intro-select .bl { left: -5px; bottom: -5px; }
+.intro-select .br { right: -5px; bottom: -5px; }
+.intro-select b {
+  position: absolute;
+  left: -1.5px;
+  bottom: calc(100% + 4px);
+  padding: 3px 7px;
+  border-radius: 4px 4px 4px 0;
+  background: #7c5cff;
+  color: #fff;
+  font: 600 11px/1.2 var(--font-sans, system-ui);
+  letter-spacing: 0;
+}
+.intro-arrow {
+  position: absolute;
+  left: calc(100% + 6px);
+  top: 40%;
+  width: 64px;
+  height: 58px;
+}
+.intro-sticker {
+  position: absolute;
+}
+.intro-float {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--bg-raised) 88%, transparent);
+  border: 1px solid var(--line, rgb(127 127 160 / 0.2));
+  box-shadow: 0 14px 30px -14px rgb(16 22 46 / 0.35);
+  backdrop-filter: blur(8px);
+  color: var(--fg);
+  animation: card-float 7s ease-in-out infinite;
+}
+/* card tilt + glare (vars set by Intro.tsx on mouse move) */
+.intro-card { perspective: 900px; }
+.intro-card-float {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+}
+.intro-card:hover .intro-card-float { transition: transform 0.12s linear, box-shadow 0.3s ease; }
+.intro-card-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgb(255 255 255 / 0.45), transparent 55%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.intro-card:hover .intro-card-glare { opacity: 1; }
+/* a soft glow that follows the pointer */
+.intro-glow {
+  position: absolute;
+  left: -260px;
+  top: -260px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--accent, #6a4cff) 22%, transparent), transparent 65%);
+  pointer-events: none;
+}
+/* the rotating word keeps its line height steady */
+.intro-word { position: relative; display: inline-grid; overflow: clip; overflow-clip-margin: 0.1em; }
+.intro-word > b { grid-area: 1 / 1; }
+/* Step inside: a light sweeps across, the arrow nudges down */
+.intro-cta { position: relative; overflow: hidden; }
+.intro-cta::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.35) 50%, transparent 70%);
+  translate: -120% 0;
+  animation: cta-sweep 3.6s ease-in-out 2.5s infinite;
+}
+.dark .intro-cta::after { background: linear-gradient(100deg, transparent 30%, rgb(106 76 255 / 0.25) 50%, transparent 70%); }
+@keyframes cta-sweep { 0% { translate: -120% 0; } 40%, 100% { translate: 120% 0; } }
+.intro-cta-arrow { animation: cta-nudge 1.8s ease-in-out infinite; }
+@keyframes cta-nudge { 50% { translate: 0 3px; } }
+@media (max-width: 899px) {
+  .intro-arrow { display: none; }
+}
 @media (max-width: 639px) {
   .intro-hand { --cw: min(33vw, 150px, 22svh); }
   .intro-card-label { padding: 20px 9px 8px; }
@@ -664,7 +761,10 @@
   .intro-card-cta { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .intro-card-float { animation: none; }
+  .intro-card-float,
+  .intro-float,
+  .intro-cta::after,
+  .intro-cta-arrow { animation: none; }
 }
 
 /* ---- Page-wide scroll motion (added by useScrollFx; off for reduced motion) ---- */
