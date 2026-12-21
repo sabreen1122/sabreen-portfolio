@@ -557,85 +557,47 @@
   }
 }
 
-/* Intro teaser: project clips hide in the dark (blurred, dim, "Case 01 · ???"). Each one sharpens
-   and shows its name as the pointer comes near (--torch, 0–1) or during a brief random glimpse
-   (--peek, 0 or 1); both are set by Intro.tsx. When the lamp comes on the clips fade away. */
-#intro { --mx: 50%; --my: 40%; }
-.intro-teaser,
-.intro-night { transition: opacity 0.7s ease, visibility 0s linear 0.7s; }
-.intro-teaser[data-lit='true'],
-.intro-night[data-lit='true'] { opacity: 0; visibility: hidden; }
-.intro-clip {
-  --torch: 0;
-  --peek: 0;
-  --glow: #a99cff;
-  --r: max(var(--torch), var(--peek));
-  /* --s flips from 0 to 1 once a clip is more than half revealed: it swaps the caption cleanly */
-  --s: clamp(0, (var(--r) - 0.45) * 100, 1);
+/* Intro: the name is a stencil cut out of the page; a wall of project screens drifts behind it */
+.intro-stencil-text { font-size: min(26vw, 38svh); font-weight: 800; letter-spacing: -0.045em; }
+.intro-chip { margin-top: calc(50svh - min(10.5vw, 15svh) - 4.5rem); }
+.intro-after { margin-top: calc(min(20.3vw, 29.6svh) + 3.8rem); }
+@media (max-width: 639px) {
+  .intro-stencil-text { font-size: min(44vw, 25svh); letter-spacing: -0.05em; }
+  .intro-chip { margin-top: calc(50svh - min(35vw, 20svh) - 4rem); }
+  .intro-after { margin-top: calc(min(70vw, 40svh) + 2rem); }
 }
-/* The screen itself: blurred and dim in the dark, sharp and bright when revealed */
-.intro-clip-card {
-  border-color: color-mix(in oklab, var(--glow) calc(22% + var(--r) * 50%), transparent);
-  filter: blur(calc((1 - var(--r)) * 6px)) grayscale(calc((1 - var(--r)) * 0.6)) brightness(calc(0.45 + var(--r) * 0.55));
-  opacity: calc(0.55 + var(--r) * 0.45);
-  transition: filter 0.6s ease, opacity 0.6s ease, border-color 0.6s ease;
-}
-/* A coloured halo behind each screen, as if it were switched on in the dark room */
-.intro-clip-glow {
+.intro-stencil-page { fill: var(--bg); }
+.intro-stencil-shadow { filter: drop-shadow(0 6px 10px rgb(16 22 46 / 0.4)) drop-shadow(0 1px 1.5px rgb(16 22 46 / 0.5)); }
+.intro-wall { background: radial-gradient(120% 90% at 50% 40%, #2a2470, #12132b 70%); }
+/* a brand-colour wash over the screens, so white screens still read as letters */
+.intro-wash {
   position: absolute;
-  inset: -18px;
-  border-radius: 32px;
-  background: radial-gradient(closest-side, var(--glow), transparent);
-  filter: blur(16px);
-  opacity: calc(0.3 + var(--r) * 0.55);
-  transition: opacity 0.6s ease;
-  animation: clip-breathe 5s ease-in-out var(--d, 0s) infinite;
-}
-@keyframes clip-breathe {
-  50% { transform: scale(1.07); }
-}
-.intro-clip-sheen {
-  position: absolute;
+  pointer-events: none;
   inset: 0;
-  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.22) 50%, transparent 65%);
-  transform: translateX(-120%);
-  animation: clip-sheen 6s ease-in-out var(--d, 0s) infinite;
+  background: linear-gradient(115deg, rgb(75 59 201 / 0.55), rgb(224 87 159 / 0.35) 55%, rgb(240 162 59 / 0.4));
+  mix-blend-mode: multiply;
 }
-@keyframes clip-sheen {
-  0%, 70% { transform: translateX(-120%); }
-  100% { transform: translateX(120%); }
-}
-/* Caption: "Case 01 · ???" slides out as the project's name slides in, never both at once */
-.intro-clip-q,
-.intro-clip-name { transition: opacity 0.3s ease, transform 0.3s ease; }
-.intro-clip-q { opacity: calc(1 - var(--s)); transform: translateY(calc(var(--s) * -8px)); }
-.intro-clip-name { opacity: var(--s); transform: translateY(calc((1 - var(--s)) * 8px)); }
-.intro-torch { background: radial-gradient(260px circle at var(--mx) var(--my), rgb(255 226 170 / 0.09), transparent 70%); }
-/* Intro wall of work: a tilted wall of project screens scrolling in the dark (ProjectWall.tsx).
-   --mx/--my is the spotlight. Phases: dark → flicker → reveal (all lit) → settle (behind the greeting). */
-.intro-wall { overflow: hidden; }
 .intro-wall-plane {
   position: absolute;
   left: 50%;
   top: 50%;
   display: flex;
-  gap: 22px;
+  gap: 20px;
   height: 230%;
-  transform: translate(-50%, -50%) perspective(1700px) rotateX(24deg) rotateZ(-11deg);
-  transition: transform 2.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s ease, filter 1.2s ease;
+  transform: translate(-50%, -50%) perspective(1700px) rotateX(20deg) rotateZ(-10deg);
 }
-.intro-wall-col { width: clamp(132px, 13vw, 196px); flex: none; overflow: visible; }
-.intro-wall-track { animation: wall-scroll var(--dur, 80s) linear infinite var(--dir, normal); will-change: transform; }
+.intro-wall-col { width: clamp(120px, 12.5vw, 190px); flex: none; }
+.intro-wall-track { animation: wall-scroll var(--dur, 70s) linear infinite var(--dir, normal); will-change: transform; }
 @keyframes wall-scroll { to { transform: translateY(-50%); } }
-.intro-wall-tile { position: relative; margin: 0 0 22px; }
+.intro-wall-tile { position: relative; margin: 0 0 20px; }
 .intro-wall-tile img {
   display: block;
   width: 100%;
   height: auto;
   border-radius: 16px;
-  border: 1px solid rgb(255 255 255 / 0.12);
-  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.7);
-  background: #12142c;
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.6);
+  background: #1c1d3f;
 }
 .intro-wall-tile figcaption {
   position: absolute;
@@ -646,64 +608,19 @@
   gap: 6px;
   padding: 4px 10px 4px 8px;
   border-radius: 999px;
-  background: rgb(7 8 26 / 0.78);
+  background: rgb(10 11 30 / 0.78);
   border: 1px solid rgb(255 255 255 / 0.14);
-  backdrop-filter: blur(6px);
   font: 600 12px/1.2 var(--font-sans, system-ui);
   color: #fff;
   white-space: nowrap;
 }
 .intro-wall-tile figcaption i { width: 7px; height: 7px; border-radius: 50%; }
-.intro-wall-dark {
-  position: absolute;
-  inset: 0;
-  background: #07081a;
-  opacity: 0.93;
-  -webkit-mask-image: radial-gradient(250px circle at var(--mx) var(--my), transparent 0%, rgb(0 0 0 / 0.35) 45%, #000 100%);
-  mask-image: radial-gradient(250px circle at var(--mx) var(--my), transparent 0%, rgb(0 0 0 / 0.35) 45%, #000 100%);
-  transition: opacity 0.9s ease;
-}
-.intro-wall-hush {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 34rem 15rem at 50% 47%, rgb(7 8 26 / 0.88), transparent 75%);
-  transition: opacity 0.9s ease;
-}
-.intro-wall[data-phase='flicker'] .intro-wall-dark { animation: wall-flicker 0.52s steps(1) both; }
-@keyframes wall-flicker {
-  0% { opacity: 0.4; } 20% { opacity: 0.9; } 40% { opacity: 0.25; } 60% { opacity: 0.8; } 80% { opacity: 0.15; }
-}
-.intro-wall[data-phase='reveal'] .intro-wall-dark { opacity: 0; }
-.intro-wall[data-phase='reveal'] .intro-wall-hush { opacity: 0.4; }
-.intro-wall[data-phase='reveal'] .intro-wall-plane { transform: translate(-50%, -50%) perspective(1700px) rotateX(18deg) rotateZ(-8deg) scale(1.04); }
-.intro-wall[data-phase='settle'] .intro-wall-dark,
-.intro-wall[data-phase='settle'] .intro-wall-hush { opacity: 0; }
-.intro-wall[data-phase='settle'] .intro-wall-plane {
-  opacity: 0.2;
-  filter: blur(3px) saturate(0.8);
-  transform: translate(-50%, -50%) perspective(1700px) rotateX(16deg) rotateZ(-7deg) scale(1.08);
-}
-@media (hover: none) {
-  .intro-wall-dark {
-    -webkit-mask-image: radial-gradient(190px circle at var(--mx) var(--my), transparent 0%, rgb(0 0 0 / 0.35) 45%, #000 100%);
-    mask-image: radial-gradient(190px circle at var(--mx) var(--my), transparent 0%, rgb(0 0 0 / 0.35) 45%, #000 100%);
-  }
-}
+.intro-ticker { mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.intro-ticker-track { display: flex; width: max-content; animation: ticker 38s linear infinite; }
+@keyframes ticker { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
-  .intro-wall-track { animation: none; }
-  .intro-wall-dark { opacity: 0.78; -webkit-mask-image: none; mask-image: none; }
-}
-.intro-hint-hover { display: block; }
-.intro-hint-touch { display: none; }
-@media (hover: none) {
-  .intro-torch { display: none; }
-  .intro-hint-hover { display: none; }
-  .intro-hint-touch { display: block; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .intro-clip { --r: 0.6; }
-  .intro-clip-glow,
-  .intro-clip-sheen { animation: none; }
+  .intro-wall-track,
+  .intro-ticker-track { animation: none; }
 }
 
 /* ---- Page-wide scroll motion (added by useScrollFx; off for reduced motion) ---- */
