@@ -2,7 +2,7 @@ import { AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform
 import { ArrowDown } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
 import { Doodle } from '../components/Doodles';
-import { processSteps, profile } from '../data/site';
+import { profile } from '../data/site';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -32,13 +32,10 @@ const BURST = [
  * Positions are percentages of the room; `hideSm` cards are left out on phones.
  */
 const TEASER = [
-  { id: 'medely', title: 'Medely', tag: 'Healthcare app', src: '/images/medely/dashboard.webp', tall: true, bg: '#E3F4F0', glow: '#7ee0c3', x: 7, y: 16, r: -8, hideSm: false },
-  { id: 'noctra', title: 'Noctra', tag: 'OTT discovery', src: '/images/noctra/cover.webp', tall: false, bg: '#2A1030', glow: '#ff7ac8', x: 4, y: 50, r: 5, hideSm: true, lgOnly: true },
-  { id: 'hando', title: 'Hando', tag: 'Parcel hand-off', src: '/images/hando/cover.webp', tall: true, bg: '#EEEAFE', glow: '#a99cff', x: 15, y: 70, r: -4, hideSm: true },
-  { id: 'owlbee', title: 'OwlBee', tag: 'Student web app', src: '/images/owlbee/cover.webp', tall: false, bg: '#E6EEFF', glow: '#8fb4ff', x: 76, y: 12, r: 6, hideSm: true },
-  { id: 'finvora', title: 'Finvora', tag: 'Brand identity', src: '/images/finvora/cover.webp', tall: false, bg: '#0E1F3A', glow: '#ffd98a', x: 82, y: 47, r: -6, hideSm: true, lgOnly: true },
-  { id: 'grab-and-go', title: 'Grab & Go', tag: 'Packaging', src: '/images/grab-and-go/cover.webp', tall: false, bg: '#FFF1C9', glow: '#ffb066', x: 70, y: 74, r: 4, hideSm: true },
-  { id: 'volt', title: 'Volt', tag: 'EV charging app', src: '/images/volt/cover.webp', tall: false, bg: '#C8F25A', glow: '#c8f25a', x: 23, y: 5, r: -5, hideSm: true, lgOnly: true },
+  { id: 'volt', title: 'Volt', tag: 'EV charging app', src: '/images/volt/cover.webp', tall: false, bg: '#C8F25A', glow: '#c8f25a', x: 6, y: 12, r: -5, hideSm: true },
+  { id: 'medely', title: 'Medely', tag: 'Healthcare app', src: '/images/medely/dashboard.webp', tall: true, bg: '#E3F4F0', glow: '#7ee0c3', x: 84, y: 9, r: 6, hideSm: false, xs: 7, ys: 16 },
+  { id: 'hando', title: 'Hando', tag: 'Parcel hand-off', src: '/images/hando/cover.webp', tall: true, bg: '#EEEAFE', glow: '#a99cff', x: 9, y: 58, r: -4, hideSm: true },
+  { id: 'grab-and-go', title: 'Grab & Go', tag: 'Packaging', src: '/images/grab-and-go/cover.webp', tall: false, bg: '#FFF1C9', glow: '#ffb066', x: 76, y: 66, r: 4, hideSm: true },
 ] as const;
 
 /**
@@ -46,10 +43,9 @@ const TEASER = [
  * `sm: 'only'` ones show on phones only; the rest on larger screens. They fade away with the project clips when the light comes on.
  */
 const NIGHT_DOODLES = [
-  { kind: 'star', x: 69, y: 4, w: 'w-7', c: '#ff9ec7', sm: false },
+  { kind: 'star', x: 66, y: 6, w: 'w-7', c: '#ff9ec7', sm: false },
+  { kind: 'sparkle', x: 30, y: 84, w: 'w-6', c: '#7ee0c3', sm: false },
   { kind: 'star', x: 86, y: 13, w: 'w-7', c: '#ff9ec7', sm: 'only' },
-  { kind: 'spiral', x: 28, y: 86, w: 'w-10', c: '#7ee0c3', sm: false },
-  { kind: 'sparkle', x: 92, y: 33, w: 'w-6', c: '#7ee0c3', sm: false },
 ] as const;
 
 /** Soft colour glows in the night sky (size in px, centre in %). */
@@ -66,11 +62,6 @@ const SHOOTING = [
   { x: 8, y: 60, r: 20, dx: 220, dy: 80, delay: 13, wait: 14 },
 ] as const;
 
-/** Glowing question marks floating near the hidden clips (desktop). */
-const QUESTION_MARKS = [
-  { x: 94, y: 5, r: 12, c: '#ffd98a' },
-  { x: 90, y: 92, r: 8, c: '#7ee0c3' },
-] as const;
 
 /** Tiny stars that twinkle across the wall (deterministic positions). */
 const TWINKLE_COLOURS = ['#ffffff', '#ffffff', '#ffffff', '#ffd98a', '#ff9ec7', '#7ee0c3', '#c3b8ff'];
@@ -85,7 +76,6 @@ const TWINKLES = Array.from({ length: 24 }, (_, i) => ({
 }));
 
 /** What the site holds, shown as chips under the greeting while it is still dark. */
-const INSIDE = [`${TEASER.length} case studies`, `${processSteps.length}-step process`, 'A design quiz', 'Certificates', 'Resume'];
 
 /**
  * The opening screen, shown before the hero: a dark room with a hanging lamp.
@@ -365,18 +355,6 @@ export function Intro() {
             <Doodle kind={d.kind} className="inset-0 size-full" color={d.c} stroke={3} delay={0.6 + i * 0.25} />
           </div>
         ))}
-        {QUESTION_MARKS.map((q, i) => (
-          <motion.span
-            key={i}
-            className="absolute hidden font-hand text-4xl font-bold md:block"
-            style={{ left: `${q.x}%`, top: `${q.y}%`, color: q.c, textShadow: `0 0 14px ${q.c}`, rotate: q.r }}
-            initial={{ opacity: 0, scale: 0.6 }}
-            animate={reduce ? { opacity: 0.7, scale: 1 } : { opacity: [0.25, 0.85, 0.25], scale: [0.95, 1.1, 0.95], y: [0, -6, 0] }}
-            transition={reduce ? { duration: 0.6 } : { duration: 3.2 + i * 0.5, repeat: Infinity, delay: 1 + i * 0.7, ease: 'easeInOut' }}
-          >
-            ?
-          </motion.span>
-        ))}
       </div>
 
       {/* The torch itself: a soft glow that follows the pointer while it is dark */}
@@ -478,27 +456,13 @@ export function Intro() {
             >
               <p className="font-display text-[clamp(2rem,1.4rem+3vw,3.5rem)] leading-tight font-bold text-white/85">It&apos;s a little dark in here…</p>
               <p className="mt-3 text-lg text-white/50">Pull the cord to switch on the light.</p>
-              <p className="mt-10 text-xs font-semibold tracking-[0.3em] text-white/35 uppercase">A glimpse of what&apos;s inside</p>
-              <ul className="mx-auto mt-4 flex max-w-xl flex-wrap justify-center gap-2" aria-label="What's inside">
-                {INSIDE.map((item, i) => (
-                  <motion.li
-                    key={item}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1.2 + i * 0.12, duration: 0.5, ease }}
-                    className="rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-sm text-white/70 backdrop-blur"
-                  >
-                    {item}
-                  </motion.li>
-                ))}
-              </ul>
               <motion.p
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 2.4, duration: 0.8 }}
-                className="mx-auto mt-7 max-w-[22rem] font-hand text-2xl leading-snug text-[#ffd98a]/80"
+                className="mx-auto mt-10 max-w-[24rem] font-hand text-2xl leading-snug text-[#ffd98a]/80"
               >
-                psst… {TEASER.length} projects are hiding in the dark.{' '}
+                psst… my projects are hiding in the dark.{' '}
                 <span className="intro-hint-hover">Move your cursor to peek 👀</span>
                 <span className="intro-hint-touch">Pull the cord to see them 👀</span>
               </motion.p>
