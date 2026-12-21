@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform, type PanInfo } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ProjectWall } from '../components/ProjectWall';
 import { Doodle } from '../components/Doodles';
 import { profile } from '../data/site';
 
@@ -31,22 +32,11 @@ const BURST = [
  * comes on they fade away, leaving the greeting on its own.
  * Positions are percentages of the room; `hideSm` cards are left out on phones.
  */
-const TEASER = [
-  { id: 'volt', title: 'Volt', tag: 'EV charging app', src: '/images/volt/cover.webp', tall: false, bg: '#C8F25A', glow: '#c8f25a', x: 6, y: 12, r: -5, hideSm: true },
-  { id: 'medely', title: 'Medely', tag: 'Healthcare app', src: '/images/medely/dashboard.webp', tall: true, bg: '#E3F4F0', glow: '#7ee0c3', x: 84, y: 9, r: 6, hideSm: false, xs: 7, ys: 16 },
-  { id: 'hando', title: 'Hando', tag: 'Parcel hand-off', src: '/images/hando/cover.webp', tall: true, bg: '#EEEAFE', glow: '#a99cff', x: 9, y: 58, r: -4, hideSm: true },
-  { id: 'grab-and-go', title: 'Grab & Go', tag: 'Packaging', src: '/images/grab-and-go/cover.webp', tall: false, bg: '#FFF1C9', glow: '#ffb066', x: 76, y: 66, r: 4, hideSm: true },
-] as const;
 
 /**
  * Chalk doodles glowing on the dark wall, kept to the edges so they never cover the text.
  * `sm: 'only'` ones show on phones only; the rest on larger screens. They fade away with the project clips when the light comes on.
  */
-const NIGHT_DOODLES = [
-  { kind: 'star', x: 66, y: 6, w: 'w-7', c: '#ff9ec7', sm: false },
-  { kind: 'sparkle', x: 30, y: 84, w: 'w-6', c: '#7ee0c3', sm: false },
-  { kind: 'star', x: 86, y: 13, w: 'w-7', c: '#ff9ec7', sm: 'only' },
-] as const;
 
 /** Soft colour glows in the night sky (size in px, centre in %). */
 const NEBULAE = [
@@ -86,6 +76,7 @@ export function Intro() {
   const reduce = useReducedMotion();
   const [lit, setLit] = useState(false);
   const [flicker, setFlicker] = useState(false);
+  const [settled, setSettled] = useState(false);
   const busy = useRef(false);
 
   const glide = useCallback(() => {
@@ -108,16 +99,17 @@ export function Intro() {
       }, 900);
       return;
     }
-    // A little flicker, then the light holds, then we glide down.
+    // The bulb stutters, the whole wall of work lights up, it settles behind the greeting, then we glide down.
     setFlicker(true);
     window.setTimeout(() => {
       setFlicker(false);
       setLit(true);
     }, 520);
+    window.setTimeout(() => setSettled(true), 1450);
     window.setTimeout(() => {
       glide();
       busy.current = false;
-    }, 3300);
+    }, 3600);
   }, [lit, glide, reduce]);
 
   useEffect(() => {
@@ -140,65 +132,12 @@ export function Intro() {
   const cordY = useMotionValue(0);
   const cordHeight = useTransform(cordY, (v) => `calc(12vh + ${Math.max(0, v)}px)`);
   const roomRef = useRef<HTMLElement>(null);
-  // The project clips hide in the dark. Each one sharpens as the pointer comes near (--torch)
-  // or when it gets a brief random glimpse (--peek); index.css turns those into blur and light.
-  const clipRefs = useRef<(HTMLElement | null)[]>([]);
-  const onPointerMove = (e: PointerEvent<HTMLElement>) => {
-    const r = roomRef.current?.getBoundingClientRect();
-    if (!r || reduce || lit) return;
-    roomRef.current!.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    roomRef.current!.style.setProperty('--my', `${e.clientY - r.top}px`);
-    for (const el of clipRefs.current) {
-      if (!el) continue;
-      const b = el.getBoundingClientRect();
-      const d = Math.hypot(e.clientX - (b.left + b.width / 2), e.clientY - (b.top + b.height / 2));
-      el.style.setProperty('--torch', Math.min(1, Math.max(0, 1 - (d - 70) / 230)).toFixed(2));
-    }
-  };
 
-  // When the pointer leaves the room, every clip sinks back into the dark.
-  const hideAll = () => {
-    for (const el of clipRefs.current) el?.style.setProperty('--torch', '0');
-  };
-  useEffect(() => {
-    const reset = () => {
-      for (const el of clipRefs.current) el?.style.setProperty('--torch', '0');
-    };
-    document.documentElement.addEventListener('mouseleave', reset);
-    window.addEventListener('blur', reset);
-    return () => {
-      document.documentElement.removeEventListener('mouseleave', reset);
-      window.removeEventListener('blur', reset);
-    };
-  }, []);
-
-  // Every couple of seconds one clip flickers into focus, then sinks back into the dark.
-  useEffect(() => {
-    if (reduce || lit) return;
-    let n = -1;
-    let off = 0;
-    const tick = window.setInterval(() => {
-      const visible = clipRefs.current.filter((el): el is HTMLElement => Boolean(el?.offsetParent));
-      if (!visible.length) return;
-      // A random clip each time (never the same one twice in a row), so no project is favoured.
-      let k = Math.floor(Math.random() * visible.length);
-      if (visible.length > 1 && k === n) k = (k + 1) % visible.length;
-      n = k;
-      const el = visible[k]!;
-      el.style.setProperty('--peek', '1');
-      off = window.setTimeout(() => el.style.setProperty('--peek', '0'), 1300);
-    }, 2600);
-    return () => {
-      window.clearInterval(tick);
-      window.clearTimeout(off);
-    };
-  }, [reduce, lit]);
+  const phase = flicker ? 'flicker' : !lit ? 'dark' : settled || reduce ? 'settle' : 'reveal';
 
   return (
     <section
       ref={roomRef}
-      onPointerMove={onPointerMove}
-      onPointerLeave={hideAll}
       id="intro"
       aria-label={`Welcome to ${profile.name}'s portfolio`}
       className="relative flex min-h-[100svh] flex-col items-center overflow-hidden bg-[#07081a] text-white"
@@ -272,69 +211,7 @@ export function Intro() {
             ))}
       </div>
 
-      {/* A glimpse of the work: clips hiding in the dark, revealed by the torch or a brief glimpse, gone once the light is on */}
-      <div
-        aria-hidden
-        className="intro-teaser pointer-events-none absolute inset-0"
-        data-lit={lit ? 'true' : 'false'}
-      >
-        {TEASER.map((t, i) => (
-          <motion.figure
-            key={t.id}
-            ref={(el: HTMLElement | null) => {
-              clipRefs.current[i] = el;
-            }}
-            className={`intro-clip absolute m-0 top-[var(--ys)] left-[var(--xs)] sm:top-[var(--y)] sm:left-[var(--x)] ${t.hideSm ? ('lgOnly' in t && t.lgOnly ? 'hidden lg:block' : 'hidden md:block') : ''}`}
-            style={
-              {
-                '--x': `${t.x}%`,
-                '--y': `${t.y}%`,
-                // On phones a clip can sit somewhere else, so it stays clear of the cord.
-                '--xs': `${'xs' in t ? t.xs : t.x}%`,
-                '--ys': `${'ys' in t ? t.ys : t.y}%`,
-                // Each screen glows in its project's own colour, breathing slightly out of step with the others.
-                '--glow': t.glow,
-                '--d': `${-i * 0.7}s`,
-              } as CSSProperties
-            }
-            initial={{ opacity: 0, y: 30, rotate: t.r }}
-            animate={
-              reduce
-                ? { opacity: 1, y: 0, rotate: t.r }
-                : { opacity: 1, y: [0, -12, 0], rotate: [t.r, t.r + 1.5, t.r] }
-            }
-            transition={
-              reduce
-                ? { duration: 0.6 }
-                : {
-                    opacity: { duration: 1.2, delay: 0.6 + i * 0.18 },
-                    y: { duration: 7 + i, repeat: Infinity, ease: 'easeInOut', delay: i * 0.4 },
-                    rotate: { duration: 9 + i, repeat: Infinity, ease: 'easeInOut' },
-                  }
-            }
-          >
-            <div className="relative">
-            <span className="intro-clip-glow" />
-            <div
-              className={`intro-clip-card relative overflow-hidden rounded-2xl border shadow-[0_30px_60px_-20px_rgb(0_0_0/0.8)] ${t.tall ? 'h-[clamp(130px,19vw,230px)] w-[clamp(72px,10vw,120px)]' : 'h-[clamp(88px,10vw,140px)] w-[clamp(120px,15vw,200px)]'}`}
-              style={{ background: t.bg }}
-            >
-              <img src={t.src} alt="" loading="lazy" decoding="async" className={`size-full ${t.tall ? 'object-contain p-1.5' : 'object-cover'}`} />
-              {/* a soft sheen sweeping across the screen now and then */}
-              <span className="intro-clip-sheen" />
-            </div>
-            </div>
-            {/* "Case 01 · ???" until it is revealed, then the project's name */}
-            <figcaption className="relative mt-2 hidden h-4 text-[0.7rem] sm:block font-semibold tracking-[0.18em] uppercase">
-              <span className="intro-clip-q absolute left-0 whitespace-nowrap text-white/45">Case {String(i + 1).padStart(2, '0')} · ???</span>
-              <span className="intro-clip-name absolute left-0 whitespace-nowrap text-[#ffd98a]">
-                {t.title} <span className="font-normal tracking-normal text-white/60 normal-case">· {t.tag}</span>
-              </span>
-            </figcaption>
-          </motion.figure>
-        ))}
-      </div>
-      {/* Chalk doodles, question marks and twinkling stars on the dark wall */}
+      {/* Twinkling stars on the dark wall */}
       <div aria-hidden className="intro-night pointer-events-none absolute inset-0" data-lit={lit ? 'true' : 'false'}>
         {TWINKLES.map((t) => (
           <motion.span
@@ -346,16 +223,10 @@ export function Intro() {
             transition={{ duration: t.dur, repeat: Infinity, delay: t.d, ease: 'easeInOut' }}
           />
         ))}
-        {NIGHT_DOODLES.map((d, i) => (
-          <div
-            key={d.kind + i}
-            className={`absolute ${d.w} aspect-square ${d.sm === 'only' ? 'sm:hidden' : d.sm ? '' : 'hidden sm:block'}`}
-            style={{ left: `${d.x}%`, top: `${d.y}%`, filter: `drop-shadow(0 0 6px ${d.c})`, opacity: 0.75 }}
-          >
-            <Doodle kind={d.kind} className="inset-0 size-full" color={d.c} stroke={3} delay={0.6 + i * 0.25} />
-          </div>
-        ))}
       </div>
+
+      {/* A glimpse of the work: real project screens on a wall, found with a spotlight in the dark */}
+      <ProjectWall roomRef={roomRef} phase={phase} reduce={!!reduce} />
 
       {/* The torch itself: a soft glow that follows the pointer while it is dark */}
       {!lit && !reduce ? <div aria-hidden className="intro-torch pointer-events-none absolute inset-0" /> : null}
@@ -462,9 +333,9 @@ export function Intro() {
                 transition={{ delay: 2.4, duration: 0.8 }}
                 className="mx-auto mt-10 max-w-[24rem] font-hand text-2xl leading-snug text-[#ffd98a]/80"
               >
-                psst… my projects are hiding in the dark.{' '}
-                <span className="intro-hint-hover">Move your cursor to peek 👀</span>
-                <span className="intro-hint-touch">Pull the cord to see them 👀</span>
+                psst… my work is hiding in the dark.{' '}
+                <span className="intro-hint-hover">Move your cursor to shine a light 🔦</span>
+                <span className="intro-hint-touch">Pull the cord to switch it all on 💡</span>
               </motion.p>
             </motion.div>
           ) : (
