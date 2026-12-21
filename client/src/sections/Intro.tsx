@@ -1,32 +1,28 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion';
-import { ProjectWall } from '../components/ProjectWall';
+import { useCallback, useEffect, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { profile } from '../data/site';
 
 /**
- * The opening screen, shown before the hero. Sabreen's name is cut out of the page like a
- * stencil, and through its letters you can see a wall of real screens from her projects,
- * drifting slowly. Scrolling (or "Step inside") zooms through the letters into the work,
- * and the hero follows. With reduced motion it is a still stencil and a plain scroll.
+ * The opening screen, shown before the hero: a friendly hello and a hand of project cards.
+ * The cards are dealt into a fan when the page opens and float gently. Hovering (or focusing)
+ * a card lifts it out of the hand and shows what it is; clicking opens that case study.
+ * "Step inside" glides down to the hero. Uses the site's colour tokens, so it reads the same
+ * in the light and the dark theme. With reduced motion the fan simply appears.
  */
 
-const TICKER = [
-  { name: 'Volt', tag: 'EV charging app', c: '#8fbf1f' },
-  { name: 'Medely', tag: 'Medication care', c: '#22a884' },
-  { name: 'Hando', tag: 'Parcel hand-off', c: '#e39a1d' },
-  { name: 'Noctra', tag: 'OTT discovery', c: '#e0579f' },
-  { name: 'OwlBee', tag: 'Learning community', c: '#d4a300' },
-  { name: 'Finvora', tag: 'Brand identity', c: '#4b7bec' },
-  { name: 'Grab & Go', tag: 'Packaging design', c: '#ec5b33' },
+const CARDS = [
+  { id: 'medely', name: 'Medely', tag: 'Medication care app', c: '#14b38a' },
+  { id: 'noctra', name: 'Noctra', tag: 'OTT discovery app', c: '#e0579f' },
+  { id: 'hando', name: 'Hando', tag: 'Parcel hand-off app', c: '#f0a020' },
+  { id: 'volt', name: 'Volt', tag: 'EV charging app', c: '#7fb800' },
+  { id: 'owlbee', name: 'OwlBee', tag: 'Student blogging web app', c: '#d9a400' },
+  { id: 'finvora', name: 'Finvora', tag: 'Brand identity', c: '#4b7bec' },
+  { id: 'grab-and-go', name: 'Grab & Go', tag: 'Packaging design', c: '#ec5b33' },
 ];
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-export function Intro() {
-  const reduce = useReducedMotion();
-  const roomRef = useRef<HTMLElement>(null);
-  const name = profile.firstName;
-  // On phones the name sits on two lines, so the letters stay big enough to see through.
+function useNarrow() {
   const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 639px)').matches);
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 639px)');
@@ -34,15 +30,29 @@ export function Intro() {
     mq.addEventListener('change', on);
     return () => mq.removeEventListener('change', on);
   }, []);
-  const cut = Math.floor(name.length / 2);
-  const letters = narrow ? (
-    <>
-      <tspan x="50%" dy="-0.34em">{name.slice(0, cut)}</tspan>
-      <tspan x="50%" dy="0.76em">{name.slice(cut)}</tspan>
-    </>
-  ) : (
-    name
-  );
+  return narrow;
+}
+
+export function Intro() {
+  const reduce = useReducedMotion();
+  const narrow = useNarrow();
+  const [active, setActive] = useState<number | null>(null);
+  // On phones the hand holds five cards, with Volt in the middle.
+  const cards = narrow ? CARDS.slice(1, 6) : CARDS;
+  const n = cards.length;
+  const mid = (n - 1) / 2;
+  const spread = narrow ? 30 : 38;
+
+  // On touch screens there is no hover, so the hand lifts each card in turn by itself.
+  useEffect(() => {
+    if (reduce || window.matchMedia('(hover: hover)').matches) return;
+    let i = 0;
+    const t = window.setInterval(() => {
+      setActive(i % n);
+      i += 1;
+    }, 2200);
+    return () => window.clearInterval(t);
+  }, [reduce, n]);
 
   const glide = useCallback(() => {
     const hero = document.getElementById('top');
@@ -59,126 +69,132 @@ export function Intro() {
     return () => window.removeEventListener('keydown', onKey);
   }, [glide]);
 
-  // Scroll drives the zoom: 0 when the intro fills the screen, 1 when its pinned part ends.
-  const { scrollYProgress } = useScroll({ target: roomRef, offset: ['start start', 'end end'] });
-  const p = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.4 });
-  const stencilScale = useTransform(p, [0, 0.8], [1, 11], { ease: (t) => t * t * t });
-  const stencilOpacity = useTransform(p, [0.45, 0.8], [1, 0]);
-  const copyOpacity = useTransform(p, [0, 0.18], [1, 0]);
-  const copyY = useTransform(p, [0, 0.18], [0, -40]);
-  const washOpacity = useTransform(p, [0.4, 0.8], [1, 0]);
-  const wallScroll = useTransform(p, [0, 0.8, 1], [1.22, 1, 0.96]);
-
-  // The wall leans a little towards the pointer, so the letters feel like a window.
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const wallX = useSpring(mx, { stiffness: 50, damping: 18 });
-  const wallY = useSpring(my, { stiffness: 50, damping: 18 });
-  const onPointerMove = (e: React.PointerEvent) => {
-    if (reduce || e.pointerType !== 'mouse') return;
-    mx.set((e.clientX / window.innerWidth - 0.5) * -60);
-    my.set((e.clientY / window.innerHeight - 0.5) * -40);
+  const place = (i: number) => {
+    const o = i - mid;
+    let rotate = (o / (mid || 1)) * (spread / 2);
+    let x = o * (narrow ? 31 : 58);
+    let y = Math.abs(o) ** 1.6 * (narrow ? 3 : 3.2);
+    let scale = 1;
+    if (active !== null) {
+      if (i === active) {
+        rotate *= 0.25;
+        y -= narrow ? 14 : 24;
+        scale = 1.1;
+      } else {
+        x += Math.sign(i - active) * (narrow ? 10 : 16);
+      }
+    }
+    return { opacity: 1, rotate, x: `${x}%`, y: `${y}%`, scale };
   };
 
   return (
     <section
-      ref={roomRef}
       id="intro"
       aria-label={`Welcome to ${profile.name}'s portfolio`}
-      className="relative h-[220svh] bg-[#12132b] text-fg motion-reduce:h-[100svh]"
-      onPointerMove={onPointerMove}
+      className="relative flex min-h-[100svh] flex-col items-center justify-between overflow-hidden bg-bg px-6 pt-[11svh] pb-8 text-fg"
     >
-      <div className="sticky top-0 h-[100svh] overflow-hidden">
-        {/* The work, seen through the letters */}
-        <ProjectWall scale={reduce ? 1.1 : wallScroll} x={wallX} y={wallY} />
-        <motion.div aria-hidden className="intro-wash" style={reduce ? undefined : { opacity: washOpacity }} />
-
-        {/* The page itself, with the name cut out of it; its shadow falls into the letters like cut paper */}
-        <motion.svg
-          aria-hidden
-          className="pointer-events-none absolute inset-0 h-full w-full"
-          style={reduce ? undefined : { scale: stencilScale, opacity: stencilOpacity }}
-        >
-          <defs>
-            <mask id="intro-stencil" maskUnits="userSpaceOnUse">
-              <rect width="100%" height="100%" fill="white" />
-              <motion.text
-                x="50%"
-                y="50%"
-                textAnchor="middle"
-                dominantBaseline="central"
-                className="intro-stencil-text font-display"
-                initial={reduce ? false : { opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 1.1, ease, delay: 0.15 }}
-              >
-                {letters}
-              </motion.text>
-            </mask>
-          </defs>
-          <g className="intro-stencil-shadow">
-            <rect width="100%" height="100%" mask="url(#intro-stencil)" className="intro-stencil-page" />
-          </g>
-        </motion.svg>
-
-        {/* Words around the name; they drift away as you scroll in */}
-        <motion.div className="relative z-10 flex h-full flex-col items-center px-6 text-center" style={reduce ? undefined : { opacity: copyOpacity, y: copyY }}>
-          <motion.p
-            className="intro-chip inline-flex items-center gap-2 rounded-full border border-line bg-raised/80 px-4 py-1.5 text-sm font-medium text-muted backdrop-blur"
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease }}
-          >
-            <span className="size-2 rounded-full bg-accent" />
-            Hello, I'm a UI/UX Designer
-          </motion.p>
-
-          <p className="sr-only">{profile.name}, UI/UX Designer</p>
-
-          <motion.div
-            className="intro-after flex flex-col items-center gap-5"
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease, delay: 0.6 }}
-          >
-            <p className="max-w-[30rem] text-lg text-muted">
-              Seven projects are hiding <span className="font-hand text-2xl text-accent">inside my name.</span>
-            </p>
-            <button
-              type="button"
-              onClick={glide}
-              className="group inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-semibold text-bg shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-            >
-              Step inside
-              <svg viewBox="0 0 24 24" className="size-4 transition group-hover:translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M12 5v14M6 13l6 6 6-6" />
-              </svg>
-            </button>
-          </motion.div>
-
-          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-            <div className="mesh-blob top-[-30%] left-[-15%] size-[34rem] bg-[#b9b0ff] opacity-50" />
-            <div className="mesh-blob right-[-15%] bottom-[-35%] size-[30rem] bg-[#ffd29a] opacity-50" style={{ animationDelay: '-8s' }} />
-          </div>
-
-          {/* The projects, named, sliding past along the bottom */}
-          <motion.div
-            className="intro-ticker absolute inset-x-0 bottom-6 overflow-hidden"
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 1 }}
-          >
-            <div className="intro-ticker-track">
-              {[...TICKER, ...TICKER].map((t, i) => (
-                <span key={i} aria-hidden={i >= TICKER.length} className="inline-flex items-center gap-2 px-6 text-sm whitespace-nowrap text-muted">
-                  <i className="size-2 rounded-full" style={{ background: t.c }} />
-                  <b className="font-semibold text-fg">{t.name}</b> {t.tag}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-        </motion.div>
+      {/* Soft colour in the background and a fine dot grid */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        <div className="mesh-blob top-[-25%] left-[-12%] size-[36rem] bg-[#b9b0ff] opacity-50" />
+        <div className="mesh-blob right-[-14%] bottom-[-30%] size-[32rem] bg-[#ffc9a3] opacity-45" style={{ animationDelay: '-8s' }} />
+        <div className="intro-dots absolute inset-0" />
       </div>
+
+      {/* Hello */}
+      <div className="relative z-10 flex flex-col items-center text-center">
+        <motion.p
+          className="inline-flex items-center gap-2 rounded-full border border-line bg-raised/80 px-4 py-1.5 text-sm font-medium text-muted shadow-sm backdrop-blur"
+          initial={reduce ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease }}
+        >
+          <span className="relative flex size-2">
+            <span className="absolute inset-0 animate-ping rounded-full bg-[#22c55e] opacity-60 motion-reduce:hidden" />
+            <span className="relative size-2 rounded-full bg-[#22c55e]" />
+          </span>
+          Open to UI/UX roles
+        </motion.p>
+        <motion.p
+          className="mt-6 font-display text-[clamp(2.6rem,7.5vw,6rem)] leading-[0.95] font-extrabold tracking-[-0.035em]"
+          initial={reduce ? false : { opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease, delay: 0.1 }}
+        >
+          Hi, I'm <span className="intro-name">{profile.firstName}</span>
+          <motion.span
+            aria-hidden
+            className="ml-2 inline-block origin-[70%_80%]"
+            animate={reduce ? undefined : { rotate: [0, 16, -8, 14, 0] }}
+            transition={{ duration: 1.6, delay: 1.2, repeat: Infinity, repeatDelay: 4 }}
+          >
+            👋
+          </motion.span>
+        </motion.p>
+        <motion.p
+          className="mt-4 max-w-[34rem] text-[clamp(1rem,1.6vw,1.2rem)] text-muted"
+          initial={reduce ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease, delay: 0.25 }}
+        >
+          A <b className="font-semibold text-fg">UI/UX Designer</b> who turns messy problems into apps people enjoy.{' '}
+          <span className="font-hand text-[1.35em] text-accent">Pick a card, any card.</span>
+        </motion.p>
+      </div>
+
+      {/* The hand of cards */}
+      <div className="intro-hand relative z-10 my-4 w-full flex-1" onMouseLeave={() => setActive(null)}>
+        {cards.map((p, i) => {
+          const z = active === i ? 50 : 20 - Math.round(Math.abs(i - mid) * 2);
+          return (
+            <motion.a
+              key={p.id}
+              href={`/case-studies/${p.id}/`}
+              className="intro-card"
+              style={{ zIndex: z, ['--c' as string]: p.c }}
+              initial={reduce ? false : { opacity: 0, y: '70%', rotate: 0, x: '0%', scale: 0.9 }}
+              animate={place(i)}
+              transition={
+                active === null && !reduce
+                  ? { type: 'spring', stiffness: 120, damping: 16, delay: 0.45 + i * 0.08 }
+                  : { type: 'spring', stiffness: 260, damping: 24 }
+              }
+              onMouseEnter={() => setActive(i)}
+              onFocus={() => setActive(i)}
+              onBlur={() => setActive(null)}
+              aria-label={`${p.name}, ${p.tag}. Open the case study`}
+            >
+              <span className="intro-card-float" style={{ animationDelay: `${-i * 0.7}s` }}>
+                <img src={`/images/${p.id}/cover.webp`} alt="" loading="eager" decoding="async" draggable={false} />
+                <span className="intro-card-label">
+                  <i />
+                  <b>{p.name}</b>
+                  <small>{p.tag}</small>
+                </span>
+                <span className="intro-card-cta">View case study →</span>
+              </span>
+            </motion.a>
+          );
+        })}
+      </div>
+
+      {/* In */}
+      <motion.div
+        className="relative z-10 flex flex-col items-center gap-2"
+        initial={reduce ? false : { opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, ease, delay: 1.2 }}
+      >
+        <button
+          type="button"
+          onClick={glide}
+          className="group inline-flex items-center gap-2 rounded-full bg-fg px-6 py-3 text-sm font-semibold text-bg shadow-lg transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+        >
+          Step inside
+          <svg viewBox="0 0 24 24" className="size-4 transition group-hover:translate-y-0.5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M12 5v14M6 13l6 6 6-6" />
+          </svg>
+        </button>
+      </motion.div>
     </section>
   );
 }

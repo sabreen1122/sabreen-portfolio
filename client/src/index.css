@@ -557,70 +557,114 @@
   }
 }
 
-/* Intro: the name is a stencil cut out of the page; a wall of project screens drifts behind it */
-.intro-stencil-text { font-size: min(26vw, 38svh); font-weight: 800; letter-spacing: -0.045em; }
-.intro-chip { margin-top: calc(50svh - min(10.5vw, 15svh) - 4.5rem); }
-.intro-after { margin-top: calc(min(20.3vw, 29.6svh) + 3.8rem); }
-@media (max-width: 639px) {
-  .intro-stencil-text { font-size: min(44vw, 25svh); letter-spacing: -0.05em; }
-  .intro-chip { margin-top: calc(50svh - min(35vw, 20svh) - 4rem); }
-  .intro-after { margin-top: calc(min(70vw, 40svh) + 2rem); }
+/* Intro: a hello and a hand of project cards (Intro.tsx) */
+.intro-dots {
+  background-image: radial-gradient(color-mix(in oklab, var(--fg) 14%, transparent) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 80%);
 }
-.intro-stencil-page { fill: var(--bg); }
-.intro-stencil-shadow { filter: drop-shadow(0 6px 10px rgb(16 22 46 / 0.4)) drop-shadow(0 1px 1.5px rgb(16 22 46 / 0.5)); }
-.intro-wall { background: radial-gradient(120% 90% at 50% 40%, #2a2470, #12132b 70%); }
-/* a brand-colour wash over the screens, so white screens still read as letters */
-.intro-wash {
-  position: absolute;
-  pointer-events: none;
-  inset: 0;
-  background: linear-gradient(115deg, rgb(75 59 201 / 0.55), rgb(224 87 159 / 0.35) 55%, rgb(240 162 59 / 0.4));
-  mix-blend-mode: multiply;
+.intro-name {
+  background: linear-gradient(100deg, #6a4cff 0%, #c64fd6 45%, #ff6a7a 75%, #ff9a3c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.04em;
 }
-.intro-wall-plane {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  display: flex;
-  gap: 20px;
-  height: 230%;
-  transform: translate(-50%, -50%) perspective(1700px) rotateX(20deg) rotateZ(-10deg);
+.dark .intro-name { background-image: linear-gradient(100deg, #a594ff 0%, #e27ae8 45%, #ff8a96 75%, #ffb46a 100%); }
+.intro-hand {
+  --cw: clamp(104px, min(14.5vw, 23svh), 205px);
+  min-height: calc(var(--cw) * 1.55 + 2rem);
+  display: grid;
+  place-items: center;
+  padding-bottom: calc(var(--cw) * 0.12);
 }
-.intro-wall-col { width: clamp(120px, 12.5vw, 190px); flex: none; }
-.intro-wall-track { animation: wall-scroll var(--dur, 70s) linear infinite var(--dir, normal); will-change: transform; }
-@keyframes wall-scroll { to { transform: translateY(-50%); } }
-.intro-wall-tile { position: relative; margin: 0 0 20px; }
-.intro-wall-tile img {
+.intro-card {
+  grid-area: 1 / 1;
+  width: var(--cw);
+  aspect-ratio: 3 / 4;
+  transform-origin: 50% 120%;
+  border-radius: 22px;
+  outline: none;
+  cursor: pointer;
+}
+.intro-card-float {
+  position: relative;
   display: block;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  background: var(--bg-raised);
+  border: 1px solid color-mix(in oklab, var(--c) 45%, transparent);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.25) inset,
+    0 24px 48px -18px color-mix(in oklab, var(--c) 55%, rgb(16 22 46 / 0.55)),
+    0 10px 20px -12px rgb(16 22 46 / 0.35);
+  animation: card-float 6s ease-in-out infinite;
+  transition: box-shadow 0.3s ease;
+}
+@keyframes card-float { 50% { transform: translateY(-7px); } }
+.intro-card-float img {
   width: 100%;
-  height: auto;
-  border-radius: 16px;
-  border: 1px solid rgb(255 255 255 / 0.14);
-  box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.6);
-  background: #1c1d3f;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.intro-wall-tile figcaption {
+.intro-card-label {
   position: absolute;
-  left: 10px;
-  bottom: 10px;
-  display: flex;
+  inset: auto 0 0 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
   align-items: center;
-  gap: 6px;
-  padding: 4px 10px 4px 8px;
-  border-radius: 999px;
-  background: rgb(10 11 30 / 0.78);
-  border: 1px solid rgb(255 255 255 / 0.14);
-  font: 600 12px/1.2 var(--font-sans, system-ui);
+  column-gap: 7px;
+  padding: 26px 12px 11px;
+  background: linear-gradient(to top, rgb(10 12 30 / 0.88), rgb(10 12 30 / 0.55) 60%, transparent);
   color: #fff;
-  white-space: nowrap;
+  text-align: left;
 }
-.intro-wall-tile figcaption i { width: 7px; height: 7px; border-radius: 50%; }
-.intro-ticker { mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-.intro-ticker-track { display: flex; width: max-content; animation: ticker 38s linear infinite; }
-@keyframes ticker { to { transform: translateX(-50%); } }
+.intro-card-label i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); box-shadow: 0 0 10px var(--c); }
+.intro-card-label b { font: 700 clamp(13px, 1.15vw, 16px)/1.15 var(--font-sans, system-ui); }
+.intro-card-label small {
+  grid-column: 1 / -1;
+  margin-top: 2px;
+  font-size: 11.5px;
+  opacity: 0.8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.intro-card-cta {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  translate: -50% -6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--c);
+  color: #0b0c1e;
+  font: 700 11.5px/1 var(--font-sans, system-ui);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.25s ease, translate 0.25s ease;
+}
+.intro-card:hover .intro-card-float,
+.intro-card:focus-visible .intro-card-float {
+  box-shadow:
+    0 0 0 2px var(--c),
+    0 34px 60px -20px color-mix(in oklab, var(--c) 70%, rgb(16 22 46 / 0.6));
+}
+.intro-card:hover img,
+.intro-card:focus-visible img { transform: scale(1.06); }
+.intro-card:hover .intro-card-cta,
+.intro-card:focus-visible .intro-card-cta { opacity: 1; translate: -50% 0; }
+@media (max-width: 639px) {
+  .intro-hand { --cw: min(33vw, 150px, 22svh); }
+  .intro-card-label { padding: 20px 9px 8px; }
+  .intro-card-label small { display: none; }
+  .intro-card-cta { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .intro-wall-track,
-  .intro-ticker-track { animation: none; }
+  .intro-card-float { animation: none; }
 }
 
 /* ---- Page-wide scroll motion (added by useScrollFx; off for reduced motion) ---- */
