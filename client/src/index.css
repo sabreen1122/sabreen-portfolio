@@ -71,8 +71,11 @@
   --text-h3--letter-spacing: -0.015em;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --shadow-soft: 0 1px 2px rgb(16 22 46 / 0.04), 0 12px 32px -12px rgb(16 22 46 / 0.16);
-  --shadow-lift: 0 2px 4px rgb(16 22 46 / 0.05), 0 28px 56px -20px rgb(16 22 46 / 0.28);
+  /* layered like real light: a contact shadow, a close shadow and a long soft one */
+  --shadow-soft: 0 1px 1px rgb(16 22 46 / 0.05), 0 3px 6px -2px rgb(16 22 46 / 0.07), 0 14px 28px -12px rgb(16 22 46 / 0.18),
+    0 36px 64px -32px rgb(16 22 46 / 0.24);
+  --shadow-lift: 0 2px 3px rgb(16 22 46 / 0.06), 0 8px 16px -6px rgb(16 22 46 / 0.1), 0 28px 48px -18px rgb(16 22 46 / 0.26),
+    0 60px 100px -40px rgb(16 22 46 / 0.3);
 }
 
 @layer base {
@@ -892,4 +895,98 @@ footer ul[aria-label='Social links'] a:hover svg,
   main p[data-shine]:has(> .eyebrow-dot)::after,
   main p[data-shine] > .eyebrow-dot { animation: none; }
   .footer-cup .steam { opacity: 0.6; }
+}
+
+/* ───────── Depth layer: everything a little more physical (no content changes) ───────── */
+@property --enter-rx {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --enter-z {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.dark {
+  --shadow-soft: 0 1px 1px rgb(0 0 0 / 0.35), 0 4px 8px -2px rgb(0 0 0 / 0.35), 0 18px 34px -14px rgb(0 0 0 / 0.55),
+    0 44px 70px -34px rgb(0 0 0 / 0.6);
+  --shadow-lift: 0 2px 3px rgb(0 0 0 / 0.4), 0 10px 20px -6px rgb(0 0 0 / 0.4), 0 32px 56px -20px rgb(0 0 0 / 0.6),
+    0 70px 110px -40px rgb(0 0 0 / 0.65);
+}
+
+/* Cards: a lit top edge, a slightly shaded bottom, and a gentle 3D tilt toward the pointer */
+.spotlight {
+  --tw-inset-shadow: inset 0 1px 0 rgb(255 255 255 / 0.75), inset 0 -1px 0 rgb(16 22 46 / 0.05);
+}
+.dark .spotlight {
+  --tw-inset-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08), inset 0 -1px 0 rgb(0 0 0 / 0.35);
+}
+.spotlight:not(.contact-glow) {
+  transform: perspective(1100px) rotateX(calc(var(--rx, 0deg) + var(--enter-rx))) rotateY(var(--ry, 0deg)) translateZ(var(--enter-z));
+  transform-style: preserve-3d;
+}
+.spotlight[data-tilt] {
+  transition-property: transform, box-shadow, translate, scale, opacity;
+  transition-duration: 0.18s, 0.5s, 0.5s, 0.5s, 0.5s;
+  transition-timing-function: var(--ease-out-soft);
+}
+.spotlight[data-tilt='off'] {
+  transition-duration: 0.7s, 0.5s, 0.5s, 0.5s, 0.5s;
+}
+/* cards swing up into place as they scroll into view */
+@supports (animation-timeline: view()) {
+  .spotlight:not(.contact-glow) {
+    animation: depth-enter linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 85%;
+  }
+}
+@keyframes depth-enter {
+  from {
+    --enter-rx: 16deg;
+    --enter-z: -60px;
+  }
+}
+
+/* Buttons: a lit top, a shaded base and a real press */
+.btn {
+  --tw-inset-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3), inset 0 -2px 0 rgb(0 0 0 / 0.14);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+  --tw-inset-shadow: inset 0 2px 4px rgb(0 0 0 / 0.18);
+  transition-duration: 0.08s;
+}
+
+/* Section titles sit a little off the page */
+main h2 {
+  text-shadow:
+    0 1px 0 rgb(255 255 255 / 0.7),
+    0 2px 2px rgb(16 22 46 / 0.06),
+    0 12px 28px rgb(16 22 46 / 0.12);
+}
+.dark main h2 {
+  text-shadow:
+    0 2px 2px rgb(0 0 0 / 0.45),
+    0 14px 32px rgb(0 0 0 / 0.5);
+}
+main h2 .text-shimmer,
+main h2 .text-transparent,
+main h2 [class*='bg-clip-text'],
+main h2 [class*='text-outline'] {
+  text-shadow: none;
+}
+
+/* Pictures in cards get a soft inner frame, like a printed photo under glass */
+.spotlight img {
+  box-shadow: inset 0 0 0 1px rgb(16 22 46 / 0.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight:not(.contact-glow) {
+    animation: none;
+    transform: none;
+  }
 }

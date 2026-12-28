@@ -2783,6 +2783,194 @@
         scroll-behavior: auto !important;
       }
     }
+  
+    /* ---------- Slide 05: persona beside the competitor analysis ---------- */
+    .persona-compare-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: 18px;
+      height: 100%;
+    }
+
+    #slide-5 .persona-view-card {
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 18px;
+      padding: 20px;
+    }
+
+    #slide-5 .persona-avatar-box {
+      height: 132px;
+    }
+
+    #slide-5 .persona-avatar-box img {
+      object-position: 30% center;
+    }
+
+    /* the details column's parts become rows of the card, so the four boxes can use its full width */
+    #slide-5 .persona-details-col {
+      display: contents;
+    }
+
+    #slide-5 .persona-view-card.active {
+      grid-template-rows: auto auto 1fr;
+      row-gap: 12px;
+      align-content: start;
+    }
+
+    #slide-5 .persona-profile-col {
+      grid-row: 1 / span 2;
+    }
+
+    #slide-5 .persona-header-meta,
+    #slide-5 .persona-quote-callout {
+      grid-column: 2;
+      align-self: start;
+    }
+
+    #slide-5 .persona-name-title {
+      font-size: 22px;
+    }
+
+    #slide-5 .persona-header-meta {
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+
+    #slide-5 .persona-header-meta .panel-badge {
+      margin-bottom: 0;
+    }
+
+    #slide-5 .persona-quad-grid {
+      grid-column: 1 / -1;
+      gap: 10px;
+      align-content: start;
+    }
+
+    #slide-5 .empathy-sub-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .competitor-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      min-width: 0;
+    }
+
+    .competitor-card .panel-badge {
+      margin-bottom: 0;
+      align-self: flex-start;
+    }
+
+    .competitor-card h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .competitor-table-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: zoom-in;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px -18px rgba(124, 92, 255, 0.55);
+      transition: transform 0.35s var(--ease-apple), box-shadow 0.35s var(--ease-apple);
+    }
+
+    .competitor-table-btn:hover,
+    .competitor-table-btn:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 50px -18px rgba(124, 92, 255, 0.75);
+    }
+
+    .competitor-table-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* on shorter screens the table shrinks so the slide still fits */
+    @media (min-width: 1081px) {
+      .competitor-table-btn {
+        width: auto;
+        max-width: 100%;
+        align-self: center;
+      }
+
+      .competitor-table-btn img {
+        width: auto;
+        max-width: 100%;
+        max-height: calc(100svh - 380px);
+      }
+    }
+
+    .competitor-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 12px;
+    }
+
+    .competitor-hint {
+      font-family: var(--font-secondary);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .competitor-gap {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #ccc6d6;
+    }
+
+    .competitor-gap strong {
+      color: #d8c9ff;
+    }
+
+    @media (max-width: 1080px) {
+      .persona-compare-grid {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+    }
+
+    @media (max-width: 560px) {
+      #slide-5 .persona-view-card,
+      #slide-5 .persona-view-card.active {
+        grid-template-columns: 1fr;
+      }
+
+      #slide-5 .persona-profile-col {
+        grid-row: auto;
+      }
+
+      #slide-5 .persona-header-meta,
+      #slide-5 .persona-quote-callout {
+        grid-column: 1;
+      }
+
+      #slide-5 .persona-avatar-box {
+        height: 160px;
+      }
+
+      #slide-5 .persona-quad-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 
@@ -3165,12 +3353,13 @@
       <!-- ======================================================================
            SLIDE 05: USER PERSONAS & EMPATHY MAP
            ====================================================================== -->
-      <section class="slide" id="slide-5" data-title="Personas &amp; Empathy"
-        data-notes="Persona: Sree, a software professional and single viewer seeking a faster way to discover content.">
+      <section class="slide" id="slide-5" data-title="Persona &amp; Competitor Analysis"
+        data-notes="Persona: Sree, a software professional and single viewer seeking a faster way to discover content. Competitor analysis: JustWatch, Reelgood and Trakt cover search, discovery and watchlists, but none track subscriptions, renewals or spending, and none offer AI recommendations.">
         <div class="slide-content-wrap">
-          <div class="eyebrow-tag reveal delay-1">05 · User Personas &amp; Empathy Mapping</div>
+          <div class="eyebrow-tag reveal delay-1">05 · User Persona &amp; Competitor Analysis</div>
           <div class="persona-interactive-deck">
             <div class="persona-cards-container reveal delay-2">
+              <div class="persona-compare-grid">
               <!-- SREE PERSONA -->
               <div class="persona-view-card active" id="cardPersonaSree">
                 <div class="persona-profile-col">
@@ -3231,6 +3420,23 @@
                     </div>
                   </div>
                 </div>
+              </div>
+
+              <!-- COMPETITOR ANALYSIS -->
+              <div class="competitor-card">
+                <span class="panel-badge purple">Competitor Analysis</span>
+                <div class="competitor-head">
+                  <h3>How Noctra compares</h3>
+                  <span class="competitor-hint">Click the table to enlarge 🔍</span>
+                </div>
+                <button class="competitor-table-btn" type="button" data-lightbox="assets/competitor-analysis.webp"
+                  data-caption="Competitor analysis: JustWatch, Reelgood and Trakt compared feature by feature">
+                  <img src="assets/competitor-analysis.webp" loading="lazy"
+                    alt="Competitor analysis table comparing JustWatch, Reelgood and Trakt. All three offer cross-OTT search, content discovery, a unified watchlist and viewing history. None offer AI recommendations, subscription tracking, renewal reminders or subscription spending. Only Trakt offers social viewing, and only JustWatch and Reelgood show OTT availability.">
+                </button>
+                <p class="competitor-gap"><strong>The gap Noctra fills:</strong> all three help people find where to watch,
+                  but none offer AI recommendations, subscription tracking, renewal reminders or spending insights.</p>
+              </div>
               </div>
 
             </div>

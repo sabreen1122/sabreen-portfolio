@@ -259,3 +259,53 @@ export function SeamDoodle({ shape, side, color }: { shape: DoodleShape; side: '
     </div>
   );
 }
+
+/**
+ * Cards lean toward the mouse in 3D. Works on every `.spotlight` card except ones that
+ * already tilt themselves (project cards) and the large quiz panel.
+ */
+export function DepthTilt() {
+  useEffect(() => {
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let current: HTMLElement | null = null;
+    let offTimer = 0;
+    const release = (el: HTMLElement) => {
+      el.style.setProperty('--rx', '0deg');
+      el.style.setProperty('--ry', '0deg');
+      el.dataset.tilt = 'off';
+      window.clearTimeout(offTimer);
+      offTimer = window.setTimeout(() => {
+        if (el.dataset.tilt === 'off') delete el.dataset.tilt;
+      }, 700);
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return;
+      const card = (e.target as Element | null)?.closest?.('.spotlight') as HTMLElement | null;
+      const ok = card && !card.classList.contains('contact-glow') && !card.style.transform && card.offsetWidth < 900;
+      const next = ok ? card : null;
+      if (current && current !== next) release(current);
+      current = next;
+      if (!next) return;
+      const r = next.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      const k = Math.min(1, 420 / Math.max(r.width, r.height));
+      next.dataset.tilt = 'on';
+      next.style.setProperty('--ry', `${(x * 9 * k).toFixed(2)}deg`);
+      next.style.setProperty('--rx', `${(-y * 7 * k).toFixed(2)}deg`);
+    };
+    const onLeaveDoc = () => {
+      if (current) release(current);
+      current = null;
+    };
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.documentElement.addEventListener('pointerleave', onLeaveDoc);
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      document.documentElement.removeEventListener('pointerleave', onLeaveDoc);
+      window.clearTimeout(offTimer);
+    };
+  }, []);
+  return null;
+}

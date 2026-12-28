@@ -1,6 +1,6 @@
 import { MotionConfig } from 'framer-motion';
 import { CursorGlow, ScrollProgress } from './components/Ambient';
-import { Bokeh, ClickBurst, CursorRing, SeamDoodle } from './components/Delight';
+import { Bokeh, ClickBurst, CursorRing, DepthTilt, SeamDoodle } from './components/Delight';
 import { useShineOnView } from './hooks/useShineOnView';
 import { ToastProvider } from './components/Toast';
 import { Navbar } from './sections/Navbar';
@@ -35,6 +35,7 @@ export default function App() {
         <CursorGlow />
         <CursorRing />
         <ClickBurst />
+        <DepthTilt />
         <Navbar />
         <main id="main" tabIndex={-1} className="relative z-[1] outline-none">
           <Intro />
