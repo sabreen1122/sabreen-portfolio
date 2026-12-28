@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { GraduationCap, Sparkles } from 'lucide-react';
 import { CountUp } from '../components/CountUp';
-import { StickerBoard } from '../components/StickerBoard';
+import { IdBadge3D } from '../components/IdBadge3D';
 import { Reveal, RevealGroup, RevealItem } from '../components/Reveal';
 import { DoodleLayer, ScribbleUnderline } from '../components/Doodles';
 import { Eyebrow } from '../components/SectionHeading';
@@ -45,15 +45,14 @@ export function About() {
       />
 
       <div className="relative container-page grid items-center gap-16 md:grid-cols-[minmax(0,26rem)_1fr] md:gap-16 lg:gap-24">
-        {/* Portrait */}
+        {/* A name badge on a lanyard: it sways, leans toward the pointer, can be dragged and flipped */}
         <Reveal>
-          <figure className="relative mx-auto mt-6 w-[86%] max-w-[25rem] md:mt-0 md:w-full">
-            {/* Spinning gradient ring + its glow */}
-            <div aria-hidden className="ring-spin absolute -inset-8 rounded-full opacity-40 blur-3xl" />
-            <div aria-hidden className="ring-spin absolute -inset-[3px] rounded-[2.2rem]" />
+          <figure className="relative mx-auto mt-6 w-[92%] max-w-[25rem] md:mt-0 md:w-full">
+            {/* soft glow behind it */}
+            <div aria-hidden className="ring-spin absolute -inset-8 rounded-full opacity-30 blur-3xl" />
 
             <div className="relative">
-              <StickerBoard />
+              <IdBadge3D />
             </div>
 
             <SpinBadge />
