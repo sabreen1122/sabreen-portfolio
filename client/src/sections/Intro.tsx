@@ -280,7 +280,7 @@ export function Intro() {
             <span className="absolute inset-0 animate-ping rounded-full bg-[#22c55e] opacity-60 motion-reduce:hidden" />
             <span className="relative size-2 rounded-full bg-[#22c55e]" />
           </span>
-          Open to UI/UX roles
+          Open to internships and junior roles
         </motion.p>
         <motion.p
           className="mt-6 font-display text-[clamp(2.6rem,7.5vw,6rem)] leading-[0.95] font-extrabold tracking-[-0.035em]"
